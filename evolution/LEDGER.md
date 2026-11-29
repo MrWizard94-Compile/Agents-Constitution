@@ -2,6 +2,46 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-11-29 — Add Antigravity mirror target and Gemini adoption-audit coverage
+
+**Observed gap:** onboarding an Antigravity workstation exposed two concrete
+gaps in v6.24.0. First, `SOURCE.json` and `tools/validate-source.py` listed
+only `~/.grok/skills/wpai-constitution` and `~/.codex/skills/wpai-constitution`
+in `default_mirror_paths`, so running `python distribution/sync.py --ref main`
+left Antigravity's cross-surface global skill directory
+(`~/.gemini/config/skills/wpai-constitution`, shared by Antigravity App, CLI,
+and IDE) unsynced or stale. Second, `tools/check-adoption.py` inspected only
+`.agents`, `.claude`, `.codex`, and `.grok` with `INSTRUCTION_NAMES` limited to
+`agents.md` and `claude.md` and backup detection limited to `soul|agents`,
+while `tools/inventory_copies.py` omitted `claude.md` and `gemini.md` filename
+and pre-pack backup markers; a gitignored `.gemini/GEMINI.md`,
+`.agents/GEMINI.md`, `.agent/AGENTS.md`, `_agents/SOUL.md`, `.agent/AGENTS Constitution`,
+or `GEMINI.md.legacy-pre-pack-*` declaring active `SOUL.md` law or legacy packs
+passed `check-adoption.py` undetected.
+
+**Meaningful change:** add `~/.gemini/config/skills/wpai-constitution` to
+`SOURCE.json` default mirrors and `tools/validate-source.py` guards, synchronize
+`README.md` recovery/audit docs and `MIG-CLEAN-001` in `law/OPERATIONS.md`, and
+extend `tools/check-adoption.py` and `tools/inventory_copies.py` to cover
+bounded `.gemini`, `.agent`, `_agents`, and `_agent` directories, `GEMINI.md`
+instructions, and `CLAUDE.md`/`GEMINI.md` pre-pack backups without crawling
+nested ignored runtime caches.
+
+**Falsification:** remove `.gemini/config/skills/wpai-constitution` from
+`SOURCE.json` and verify `tools/validate-source.py` fails; run
+`tools/check-adoption.py` on a Git fixture containing gitignored
+`.gemini/GEMINI.md` active `SOUL.md` declarations, `.agents/GEMINI.md` legacy
+references, `.agent/AGENTS Constitution` packs, `_agent` symlinks, and
+`GEMINI.md.legacy-pre-pack-*` / `CLAUDE.md.legacy-pre-pack-*` backups while
+ensuring nested ignored runtime paths such as `.gemini/sandbox/SOUL.md` remain
+uncrawled; verify `tools/inventory_copies.py` flags `GEMINI.md`, `CLAUDE.md`,
+and their pre-pack backups even without body signatures.
+
+**Boundary:** prepared under frozen v6.24.0 (`0adf5ecee5f7f96ce3749944dc097a003731a6e9`);
+no protected rules changed, no duplicate rule IDs introduced, and staged
+evolution does not retroactively govern this invocation or claim remote SSOT
+publication without Director authorization.
+
 ## 2026-11-23 — Always execute an accountable start-to-finish SOP
 
 **Observed gap:** the loader required reading the SOP but said to execute the

@@ -33,13 +33,13 @@ TEXT_SUFFIXES = {
     ".java", ".kt", ".kts", ".scala", ".groovy", ".gradle", ".swift", ".dart",
     ".rb", ".php", ".lua", ".sh", ".bash", ".zsh", ".fish", ".cmd", ".bat",
 }
-AGENT_CONFIG_DIRS = (".agents", ".claude", ".codex", ".grok")
+AGENT_CONFIG_DIRS = (".agents", ".agent", "_agents", "_agent", ".claude", ".codex", ".gemini", ".grok")
 RETIRED_SOUL_NAMES = {"soul.md", "soulv2.0.0.md", "soulv2.md", "soul-v2.md"}
-INSTRUCTION_NAMES = {"agents.md", "claude.md"}
+INSTRUCTION_NAMES = {"agents.md", "claude.md", "gemini.md"}
 AUDITED_NAMES = RETIRED_SOUL_NAMES | INSTRUCTION_NAMES
 LEGACY = re.compile(r"AGENTS Constitution|skills[\\/]+agents-constitution|name:\s*agents-constitution|SOULv2\.0\.0\.md|verify-pack\.ps1|gate_check\.py", re.IGNORECASE)
 FULL_SOUL = re.compile(r"(?:^# SOUL\.md\s*[—-]\s*The Constitution of an AI Empire|^## 40\. Constitutional Integrity)", re.MULTILINE)
-RETIRED_LAW_BACKUP = re.compile(r"^(?:soul|agents)\.md\.legacy-pre-pack-[\w.-]+$", re.IGNORECASE)
+RETIRED_LAW_BACKUP = re.compile(r"^(?:soul|agents|claude|gemini)\.md\.legacy-pre-pack-[\w.-]+$", re.IGNORECASE)
 ACTIVE_SOUL_LAW = re.compile(
     r"(?:\b(?:law|binding\s+constitution|governing\s+standard)\s*:\s*[\s*`]*\bSOUL\.md\b"
     r"|\bSOUL\.md\b[`*\s]*(?:is|remains)\s+(?:the\s+)?(?:immutable\s+)?law\b)",

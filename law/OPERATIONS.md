@@ -121,7 +121,7 @@ pack. Do not follow links or recursively delete a broad workspace target.
 Record what was removed and how to recover it.
 
 Before declaring project adoption complete, inspect every consumer of the
-retired pack—not only `AGENTS.md`: CI jobs, build/generator scripts, manifests,
+retired pack—not only `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`: CI jobs, build/generator scripts, manifests,
 format exclusions, active verification commands, product UI routes, agent
 hooks, and tool-provided onboarding responses can keep an old copy operational.
 Pin a verified canonical source snapshot in reproducible CI, update those

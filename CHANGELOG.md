@@ -1,5 +1,18 @@
 # Changelog
 
+## 6.25.0 — 2026-11-29 (candidate)
+
+- Add Antigravity's shared global skill target (`~/.gemini/config/skills/wpai-constitution`)
+  to `SOURCE.json` default mirrors, recovery examples, architecture notes, and
+  `tools/validate-source.py` guards so `python distribution/sync.py --ref main`
+  updates Grok, Codex, and Antigravity mirrors together without leaving
+  Antigravity stale.
+- Extend `tools/check-adoption.py` (`MIG-CLEAN-001`) and `tools/inventory_copies.py`
+  to cover Antigravity and Claude instruction/config surfaces: bounded ignored
+  `.gemini`, `.agent`, `_agents`, and `_agent` directories, `GEMINI.md`
+  instruction files, and `CLAUDE.md`/`GEMINI.md` pre-pack backups, without
+  recursing into ignored runtime caches.
+
 ## 6.24.0 — 2026-11-23 (proposal)
 
 - Make the existing SOP explicitly mandatory in every invocation and mode,
