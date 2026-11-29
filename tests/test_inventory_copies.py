@@ -38,7 +38,14 @@ class InventoryCopiesTests(unittest.TestCase):
     def test_detects_pre_pack_backup_without_constitution_content_marker(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for filename in ("SOUL.md.legacy-pre-pack-20260727-205752", "AGENTS.md.legacy-pre-pack-local"):
+            for filename in (
+                "SOUL.md.legacy-pre-pack-20260727-205752",
+                "AGENTS.md.legacy-pre-pack-local",
+                "CLAUDE.md.legacy-pre-pack-local",
+                "GEMINI.md.legacy-pre-pack-local",
+                "CLAUDE.md",
+                "GEMINI.md",
+            ):
                 candidate = root / filename
                 candidate.write_text("Distinct historical wording without scanner signatures.\n", encoding="utf-8")
                 hit = inspect_file(candidate, 1024)

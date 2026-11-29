@@ -167,10 +167,10 @@ If GitHub is unavailable after an interruption, recover the existing batch
 offline by supplying its original ordered targets explicitly:
 
 ```powershell
-python distribution/sync.py --recover-only "$HOME\.grok\skills\wpai-constitution" "$HOME\.codex\skills\wpai-constitution"
+python distribution/sync.py --recover-only "$HOME\.grok\skills\wpai-constitution" "$HOME\.codex\skills\wpai-constitution" "$HOME\.gemini\config\skills\wpai-constitution"
 ```
 
-This example uses the default target order in `SOURCE.json`; replace both
+This example uses the default target order in `SOURCE.json`; replace all
 paths if the interrupted install used explicit targets. For a single-target
 install, supply only that target. Recovery completes the recorded rollback or
 committed cleanup; it does not fetch or install new law. If recovery reports
@@ -227,8 +227,9 @@ nested Git repositories, and scan limits prevent a clean result. Do not use
 a parent repository scan as proof that an ignored child was inspected.
 
 The default Git mode checks tracked and unignored project files plus bounded
-ignored `.agents`, `.claude`, `.codex`, and `.grok` locations for retired SOUL
-files, pre-pack backups, old-pack loaders, and old packs. It does not crawl
+ignored `.agents`, `.agent`, `_agents`, `_agent`, `.claude`, `.codex`, `.gemini`,
+and `.grok` locations for retired SOUL files, instruction files (`AGENTS.md`,
+`CLAUDE.md`, `GEMINI.md`), pre-pack backups, old-pack loaders, and old packs. It does not crawl
 arbitrary ignored dependency trees. Before inspecting each file, it checks
 every path component from the project root outward. A linked file or parent
 directory (including a Windows junction) is reported as unresolved coverage,
@@ -272,8 +273,8 @@ their error list to assess gaps, never interpret `status: complete` as full-PC
 coverage. The checkpoint is intentionally retained as recovery evidence. Use
 a new output name for a new scan, rather than replacing a prior report.
 
-The scanner now recognizes pre-pack `SOUL.md` and `AGENTS.md` backups by
-filename even if their bodies contain no known Constitution signature. Older
+The scanner now recognizes pre-pack `SOUL.md`, `AGENTS.md`, `CLAUDE.md`, and
+`GEMINI.md` backups by filename even if their bodies contain no known Constitution signature. Older
 reports may have omitted such copies. Re-scan relevant roots with this version
 before claiming their backups absent; do not rewrite a dated report in place.
 

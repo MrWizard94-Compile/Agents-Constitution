@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import re
 import shutil
 import tempfile
@@ -119,6 +120,32 @@ class SourceValidationTests(unittest.TestCase):
                 shutil.copy2(ROOT / rel, dest)
             (target / "law/SECURITY.md").unlink()
             self.assertIn("missing required file: law/SECURITY.md", VALIDATOR.validate(target))
+
+    def test_default_mirrors_require_codex_grok_and_antigravity(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "source"
+            shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            self.assertEqual(VALIDATOR.validate(target), [])
+            source_path = target / "SOURCE.json"
+            original = json.loads(source_path.read_text(encoding="utf-8"))
+            for required_fragment in (
+                ".codex/skills/wpai-constitution",
+                ".grok/skills/wpai-constitution",
+                ".gemini/config/skills/wpai-constitution",
+            ):
+                with self.subTest(required_fragment=required_fragment):
+                    mutated = dict(
+                        original,
+                        default_mirror_paths=[
+                            entry for entry in original["default_mirror_paths"]
+                            if required_fragment not in entry
+                        ],
+                    )
+                    source_path.write_text(json.dumps(mutated, indent=2) + "\n", encoding="utf-8")
+                    self.assertIn(
+                        "default Codex, Grok, and Antigravity WPAI mirrors required",
+                        VALIDATOR.validate(target),
+                    )
 
     def test_resourcefulness_rule_requires_a_detailed_core_home(self):
         agents, skill, sop = self.resourcefulness_source()

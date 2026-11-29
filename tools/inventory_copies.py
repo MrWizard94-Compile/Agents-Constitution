@@ -39,13 +39,15 @@ CONTENT_MARKERS = (
 )
 EXACT_NAMES = {
     "agents.md",
+    "claude.md",
+    "gemini.md",
     "skill.md",
     "soul.md",
     "soulv2.md",
     "soul-v2.md",
     "soulv2.0.0.md",
 }
-RETIRED_LAW_BACKUP = re.compile(r"^(?:soul|agents)\.md\.legacy-pre-pack-[\w.-]+$", re.IGNORECASE)
+RETIRED_LAW_BACKUP = re.compile(r"^(?:soul|agents|claude|gemini)\.md\.legacy-pre-pack-[\w.-]+$", re.IGNORECASE)
 TEXT_SUFFIXES = {
     ".md",
     ".mdc",

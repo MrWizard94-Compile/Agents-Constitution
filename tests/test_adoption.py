@@ -262,6 +262,53 @@ class AdoptionCheckTests(unittest.TestCase):
             self.assertIn(("RETIRED_LAW_BACKUP", "SOUL.md.legacy-pre-pack-local", 0), findings)
             self.assertFalse(any(path == "node_modules/SOUL.md" for _, path, _ in findings))
 
+    def test_detects_ignored_antigravity_and_gemini_surfaces_without_crawling_runtime_caches(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            parent = Path(temporary)
+            root = parent / "repo"
+            outside = parent / "outside"
+            root.mkdir()
+            outside.mkdir()
+            self.make_repo(root)
+            (root / ".gitignore").write_text(
+                "/.agents/\n/.agent/\n/_agents/\n/_agent/\n/.gemini/\n"
+                "/GEMINI.md.legacy-pre-pack-local\n/CLAUDE.md.legacy-pre-pack-local\n",
+                encoding="utf-8",
+            )
+            for relative, body in (
+                (".gemini/GEMINI.md", "Law: SOUL.md\n"),
+                (".agents/GEMINI.md", "Load skills/agents-constitution\n"),
+                (".agent/AGENTS Constitution/PACK.md", "old pack\n"),
+                ("_agents/SOUL.md", "retired soul\n"),
+                ("_agent/GEMINI.md.legacy-pre-pack-20261129", "pre-pack gemini backup\n"),
+                ("GEMINI.md.legacy-pre-pack-local", "root gemini backup\n"),
+                ("CLAUDE.md.legacy-pre-pack-local", "root claude backup\n"),
+                (".gemini/sandbox/SOUL.md", "runtime sandbox cache\n"),
+                (".gemini/antigravity-cli/brain/notes.md", "AGENTS Constitution\n"),
+            ):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(body, encoding="utf-8")
+
+            findings = ADOPTION.inspect(root)
+            self.assertIn(("ACTIVE_LEGACY_LAW", ".gemini/GEMINI.md", 1), findings)
+            self.assertIn(("LEGACY_REFERENCE", ".agents/GEMINI.md", 1), findings)
+            self.assertIn(("OLD_PACK_DIRECTORY", ".agent/AGENTS Constitution", 0), findings)
+            self.assertIn(("RETIRED_SOUL_FILE", "_agents/SOUL.md", 0), findings)
+            self.assertIn(("RETIRED_LAW_BACKUP", "_agent/GEMINI.md.legacy-pre-pack-20261129", 0), findings)
+            self.assertIn(("RETIRED_LAW_BACKUP", "GEMINI.md.legacy-pre-pack-local", 0), findings)
+            self.assertIn(("RETIRED_LAW_BACKUP", "CLAUDE.md.legacy-pre-pack-local", 0), findings)
+            self.assertFalse(any(path.startswith(".gemini/sandbox/") for _, path, _ in findings))
+            self.assertFalse(any(path.startswith(".gemini/antigravity-cli/") for _, path, _ in findings))
+
+            (root / "_agent" / "GEMINI.md.legacy-pre-pack-20261129").unlink()
+            (root / "_agent").rmdir()
+            (outside / "GEMINI.md").write_text("Law: SOUL.md\n", encoding="utf-8")
+            with self.directory_link(root / "_agent", outside):
+                linked_findings = ADOPTION.inspect(root)
+            self.assertIn(("AGENT_DIR_SYMLINK_UNINSPECTED", "_agent", 0), linked_findings)
+            self.assertNotIn(("ACTIVE_LEGACY_LAW", "_agent/GEMINI.md", 1), linked_findings)
+
     def test_explicit_filesystem_mode_audits_ignored_subproject_and_built_output(self):
         with tempfile.TemporaryDirectory() as temporary:
             parent = Path(temporary)

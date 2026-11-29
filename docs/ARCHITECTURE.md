@@ -4,7 +4,7 @@ The canonical GitHub repository's accepted `main` is the only editable law
 source. A full commit SHA identifies an immutable snapshot. `SKILL.md`
 loads `AGENTS.md`, `SOP.md`, governance, and applicable `law/*` from that
 snapshot. Project pointers supply project-specific facts. Generated Codex,
-Grok, or other installs carry a source SHA and file hashes, not authority.
+Grok, Antigravity, or other installs carry a source SHA and file hashes, not authority.
 
 ```text
 accepted main commit

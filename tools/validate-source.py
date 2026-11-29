@@ -366,8 +366,13 @@ def validate(root: Path = ROOT) -> list[str]:
         if source.get(field) is not expected:
             errors.append(f"SOURCE.json {field} mismatch")
     mirrors = source.get("default_mirror_paths", [])
-    if not isinstance(mirrors, list) or not any(".codex/skills/wpai-constitution" in str(p) for p in mirrors) or not any(".grok/skills/wpai-constitution" in str(p) for p in mirrors):
-        errors.append("default Codex and Grok WPAI mirrors required")
+    if (
+        not isinstance(mirrors, list)
+        or not any(".codex/skills/wpai-constitution" in str(p) for p in mirrors)
+        or not any(".grok/skills/wpai-constitution" in str(p) for p in mirrors)
+        or not any(".gemini/config/skills/wpai-constitution" in str(p) for p in mirrors)
+    ):
+        errors.append("default Codex, Grok, and Antigravity WPAI mirrors required")
     files = source.get("mirror_files", [])
     if not isinstance(files, list) or any(not isinstance(p, str) or p.startswith("/") or "\\" in p or ".." in p.split("/") for p in files):
         errors.append("unsafe or invalid mirror_files")
