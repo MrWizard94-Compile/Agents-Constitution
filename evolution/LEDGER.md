@@ -2,6 +2,38 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-11-29 — Require per-executable subprocess environment allow-lists under SEC-PRIV-001
+
+**Observed gap:** during SEF Stage 2.0 implementation inside a multi-tool agent
+host session, the parent `os.environ` carried unrelated third-party and host
+tokens alongside GitHub CLI credentials. Legacy subprocess helpers copied
+`os.environ` with a narrow `GIT_*` denylist, forwarding unrelated host tokens
+into every child process and exposing remote API credentials to local-only VCS
+subprocesses. `SEC-PRIV-001` stated least privilege in general terms without
+forbidding denylist environment inheritance across child-process profiles, and
+`tools/validate-source.py` had no structural guard on `SEC-PRIV-001`.
+
+**Meaningful change:** add an operational clause to `SEC-PRIV-001` in
+`law/SECURITY.md` requiring subprocess wrappers and execution hosts to build
+child environments from explicit per-executable allow-list profiles rather than
+copying the parent environment with a denylist, so ambient host secrets are
+excluded by default and credentials required by one profile are withheld from
+sibling profiles that do not need them; guard the clauses in
+`tools/validate-source.py` and `tests/test_source_validation.py`.
+
+**Falsification:** mutate or delete any of the four operational clauses in
+`SEC-PRIV-001`, or move them into another rule section, and verify
+`tools/validate-source.py` and `tests/test_source_validation.py` fail while
+whitespace/case reflow continues to pass; audit subprocess runners to confirm
+synthetic `HF_TOKEN`, `OPENAI_API_KEY`, and sibling-profile `GH_TOKEN` values
+in `os.environ` never appear in local `git` child environments.
+
+**Boundary:** authored under frozen v6.25.0
+(`8c5c2f48f0344f5e2dbbde265624704e4f891cc4`) during SEF Stage 2.0 and
+submitted through `codex/constitution-review` after explicit Director
+publication authorization; no protected rules changed and frozen v6.25.0
+governed the originating invocation.
+
 ## 2026-11-29 — Add Antigravity mirror target and Gemini adoption-audit coverage
 
 **Observed gap:** onboarding an Antigravity workstation exposed two concrete

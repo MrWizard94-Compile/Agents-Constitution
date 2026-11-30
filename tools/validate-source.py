@@ -220,6 +220,29 @@ def unread_input_contract_errors(collaboration: str) -> list[str]:
     return [f"CTX-ASSUME-001 missing unread-input safeguard: {term}" for term in required if term not in normalized]
 
 
+def subprocess_env_contract_errors(security: str) -> list[str]:
+    """Guard per-executable subprocess environment allow-list isolation in SEC-PRIV-001."""
+    section = re.search(
+        r"^### SEC-PRIV-001\b[^\n]*\n(.*?)(?=^#{2,3} |\Z)",
+        security,
+        re.MULTILINE | re.DOTALL,
+    )
+    if section is None:
+        return ["SEC-PRIV-001 detailed rule missing"]
+    normalized = " ".join(section.group(1).casefold().split())
+    required = (
+        "explicit per-executable allow-list profiles",
+        "rather than copying the parent environment with a denylist",
+        "ambient host or sibling-tool secrets are excluded by default",
+        "withheld from sibling profiles that do not need them",
+    )
+    return [
+        f"SEC-PRIV-001 missing subprocess-env safeguard: {term}"
+        for term in required
+        if term not in normalized
+    ]
+
+
 def freeze_contract_errors(evolution: str, skill: str) -> list[str]:
     """Guard the frozen-load integrity contract, not just the freeze heading."""
     section = re.search(
@@ -410,6 +433,7 @@ def validate(root: Path = ROOT) -> list[str]:
     errors.extend(quality_contract_errors(agents, skill, sop))
     errors.extend(completeness_contract_errors(agents, skill, sop))
     errors.extend(freeze_contract_errors(evolution, skill))
+    errors.extend(subprocess_env_contract_errors((root / "law/SECURITY.md").read_text(encoding="utf-8-sig")))
     errors.extend(unread_input_contract_errors((root / "law/COLLABORATION.md").read_text(encoding="utf-8-sig")))
     errors.extend(cache_link_contract_errors((root / "law/SPECIALIST.md").read_text(encoding="utf-8-sig")))
     errors.extend(integrated_resource_contract_errors((root / "law/ENGINEERING.md").read_text(encoding="utf-8-sig")))
