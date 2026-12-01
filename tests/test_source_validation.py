@@ -479,6 +479,25 @@ class SourceValidationTests(unittest.TestCase):
                 VALIDATOR.validate(target),
             )
 
+    def test_gov_change_001_requires_completing_eligible_green_review_slot_prs(self):
+        evolution = (ROOT / "governance" / "EVOLUTION.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.review_slot_closeout_errors(evolution), [])
+        for term in (
+            "do not leave an eligible green review-slot pr open",
+            "blocks `codex/constitution-review`",
+            "confirm `codex/constitution-review` retirement",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(w) for w in term.split())
+                mutated, count = re.subn(pattern, "removed clause", evolution, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                self.assertIn(
+                    f"GOV-CHANGE-001 missing review-slot closeout safeguard: {term}",
+                    VALIDATOR.review_slot_closeout_errors(mutated),
+                )
+        reflowed = evolution.replace("eligible green review-slot", "eligible\ngreen review-slot")
+        self.assertEqual(VALIDATOR.review_slot_closeout_errors(reflowed), [])
+
     @staticmethod
     def quality_source():
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))

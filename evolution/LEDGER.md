@@ -2,6 +2,32 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-01 — Complete eligible green review-slot PR merges in-invocation under GOV-CHANGE-001
+
+**Observed gap:** during SEF Stage 2.0 closeout, PR #54 on
+`codex/constitution-review` passed all five required validation jobs and
+touched no protected rules, yet was left open across subsequent invocations,
+occupying the single review slot and forcing later evolutions to queue as
+local patches until the Human Director corrected the practice (`Stop leaving
+open PRs`). `GOV-CHANGE-001` permitted routine merges when checks passed,
+but did not explicitly forbid leaving an eligible green review-slot PR
+unmerged across closeout.
+
+**Meaningful change:** require `GOV-CHANGE-001` (`governance/EVOLUTION.md`),
+`SOP.md` Stage 10, and `SKILL.md` to complete `--merge` integration, branch
+retirement confirmation, accepted-`main` check verification, and mirror
+sync within the same invocation whenever an authorized routine review-slot
+PR passes required checks without modifying protected rules; add structural
+guards in `tools/validate-source.py` and mutation/reflow tests in
+`tests/test_source_validation.py`.
+
+**Falsification:** mutate any guarded review-slot closeout clause in
+`governance/EVOLUTION.md` or Stage 10 of `SOP.md` and verify
+`tools/validate-source.py` fails while line-wrap reflow continues to pass.
+
+**Boundary:** authored from accepted v6.26.0 (`99006d9b435a3bf0fe307506032467d912e64f26`)
+at the Human Director's instruction; no protected rules changed.
+
 ## 2026-11-29 — Require per-executable subprocess environment allow-lists under SEC-PRIV-001
 
 **Observed gap:** during SEF Stage 2.0 implementation inside a multi-tool agent

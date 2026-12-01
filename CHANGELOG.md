@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.27.0 — 2026-12-01 (candidate)
+
+- Clarify `GOV-CHANGE-001` (`governance/EVOLUTION.md`), `SOP.md` Stage 10,
+  `SKILL.md`, and `tools/validate-source.py` at the Human Director's
+  direction: when a routine review-slot PR passes required `validate`
+  status checks without changing any protected rule, complete its `--merge`
+  integration, `codex/constitution-review` retirement, accepted-`main`
+  verification, and mirror sync in the same invocation instead of leaving
+  an open PR blocking the review slot.
+
 ## 6.26.0 — 2026-11-29 (candidate)
 
 - Strengthen `SEC-PRIV-001` in `law/SECURITY.md` with an operational

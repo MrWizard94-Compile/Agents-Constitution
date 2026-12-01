@@ -7,7 +7,7 @@ description: >
   Each top-level call must produce one meaningful Constitution improvement.
 metadata:
   short-description: "Apply and evolve WPAI Constitution"
-  skill-version: "6.26.0"
+  skill-version: "6.27.0"
   canonical-source: "MrWizard94-Compile/Agents-Constitution"
 ---
 
@@ -85,7 +85,10 @@ under `GOV-CHANGE-001` and `VCS-CLEAN-001`; an occupied slot requires a queued
 apply-ready proposal, not another branch. Update the ledger
 and version as supporting evidence. Submit a PR to the canonical repository;
 do not race direct edits to `main`. Merge only under the review conditions in
-`governance/EVOLUTION.md`, then verify the accepted SHA and sync mirrors.
+`governance/EVOLUTION.md`—when a routine review-slot PR passes required checks
+and changes no protected rule, complete its merge, branch retirement, and
+mirror sync in the same invocation instead of leaving an eligible green PR
+open—then verify the accepted SHA and sync mirrors.
 If a task is read-only or lacks publication authority, produce a complete
 validated apply-ready change and report **staged, not propagated**; never
 pretend the SSOT changed. Do not make unrelated external changes merely to
