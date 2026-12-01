@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.26.0 — 2026-11-29 (candidate)
+
+- Strengthen `SEC-PRIV-001` in `law/SECURITY.md` with an operational
+  subprocess-environment rule: wrappers and execution hosts invoking external
+  tools must construct child environments from explicit per-executable
+  allow-list profiles rather than denylist copies of `os.environ`, keeping
+  ambient host and sibling-tool secrets out of child processes by default.
+- Add `subprocess_env_contract_errors` in `tools/validate-source.py` and
+  mutation/borrowing tests in `tests/test_source_validation.py`.
+
 ## 6.25.0 — 2026-11-29 (candidate)
 
 - Add Antigravity's shared global skill target (`~/.gemini/config/skills/wpai-constitution`)

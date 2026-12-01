@@ -430,6 +430,55 @@ class SourceValidationTests(unittest.TestCase):
                     VALIDATOR.completeness_contract_errors(agents, skill_input, sop_input),
                 )
 
+    def test_subprocess_env_rule_guards_per_executable_allowlist_profiles(self):
+        security = (ROOT / "law" / "SECURITY.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.subprocess_env_contract_errors(security), [])
+        self.assertEqual(
+            VALIDATOR.subprocess_env_contract_errors(security.replace("### SEC-PRIV-001", "### Retired rule")),
+            ["SEC-PRIV-001 detailed rule missing"],
+        )
+        for term in (
+            "explicit per-executable allow-list profiles",
+            "rather than copying the parent environment with a denylist",
+            "ambient host or sibling-tool secrets are excluded by default",
+            "withheld from sibling profiles that do not need them",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(word) for word in term.split())
+                mutated, count = re.subn(pattern, "removed safeguard", security, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                self.assertIn(
+                    f"SEC-PRIV-001 missing subprocess-env safeguard: {term}",
+                    VALIDATOR.subprocess_env_contract_errors(mutated),
+                )
+        borrowed = (
+            security.replace("explicit per-executable allow-list profiles", "removed", 1)
+            + "\n### SEC-SECRET-001 — Note\nexplicit per-executable allow-list profiles\n"
+        )
+        self.assertIn(
+            "SEC-PRIV-001 missing subprocess-env safeguard: explicit per-executable allow-list profiles",
+            VALIDATOR.subprocess_env_contract_errors(borrowed),
+        )
+        reflowed = security.replace("per-executable allow-list", "PER-EXECUTABLE\n  ALLOW-LIST")
+        self.assertEqual(VALIDATOR.subprocess_env_contract_errors(reflowed), [])
+
+    def test_source_validation_calls_subprocess_env_guard(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "source"
+            shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            self.assertEqual(VALIDATOR.validate(target), [])
+            sec_file = target / "law" / "SECURITY.md"
+            sec_file.write_text(
+                sec_file.read_text(encoding="utf-8").replace(
+                    "explicit per-executable allow-list profiles", "broad env inheritance"
+                ),
+                encoding="utf-8",
+            )
+            self.assertIn(
+                "SEC-PRIV-001 missing subprocess-env safeguard: explicit per-executable allow-list profiles",
+                VALIDATOR.validate(target),
+            )
+
     @staticmethod
     def quality_source():
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))

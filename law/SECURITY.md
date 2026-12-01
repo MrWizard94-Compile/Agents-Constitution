@@ -21,6 +21,11 @@ convenience. A constrained tool failure is not permission to retry with
 unrestricted access; identify the exact missing capability and use an
 authorized, narrower path. Where the host already supplies broad access,
 voluntarily keep reads and writes within the user's task scope.
+Subprocess wrappers and execution hosts that invoke external tools MUST build
+child environments from explicit per-executable allow-list profiles rather than
+copying the parent environment with a denylist, so ambient host or sibling-tool
+secrets are excluded by default and credentials required by one profile are
+withheld from sibling profiles that do not need them.
 
 ### SEC-SURFACE-001 — Common failure modes
 
