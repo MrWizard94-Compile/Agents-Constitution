@@ -90,9 +90,13 @@ Changing the budget or allowed names requires director authorization.
 5. Commit and push an isolated branch; open a pull request.
 6. A protected-invariant, authority, public exposure, or major
    architectural change requires explicit Human Director review before
-   merge. Routine skill/tool improvements may merge under existing
-   authorization when checks pass and no protected rule changes.
-7. Verify accepted `main`, then sync generated mirrors from that SHA.
+   merge. Routine skill, tool, or non-protected law improvements merge
+   under existing authorization once required status checks pass: do not
+   leave an eligible green review-slot PR open across closeout, because
+   an unmerged PR blocks `codex/constitution-review` for later calls.
+7. Merge with a merge commit (`--merge`), confirm `codex/constitution-review`
+   retirement and accepted `main` status checks via the hosting API, then
+   sync generated mirrors from that accepted `main` SHA.
 
 Do not race direct writes to `main`, force-push accepted history, silently
 rewrite a release tag, or merge while a required check is red. If `main`

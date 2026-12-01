@@ -260,6 +260,28 @@ def freeze_contract_errors(evolution: str, skill: str) -> list[str]:
     return errors
 
 
+def review_slot_closeout_errors(evolution: str) -> list[str]:
+    """Guard in-invocation merge and retirement of eligible green review-slot PRs."""
+    section = re.search(
+        r"^## GOV-CHANGE-001\b.*?\n(.*?)(?=^## |\Z)",
+        evolution,
+        re.MULTILINE | re.DOTALL,
+    )
+    if section is None:
+        return ["GOV-CHANGE-001 section missing"]
+    normalized = " ".join(section.group(1).casefold().split())
+    required = (
+        "do not leave an eligible green review-slot pr open",
+        "blocks `codex/constitution-review`",
+        "confirm `codex/constitution-review` retirement",
+    )
+    return [
+        f"GOV-CHANGE-001 missing review-slot closeout safeguard: {term}"
+        for term in required
+        if term not in normalized
+    ]
+
+
 def reviewed_evidence_contract_errors(root: Path) -> list[str]:
     """Preserve reviewed operational clauses in their own canonical sections.
 
@@ -348,7 +370,7 @@ def workflow_contract_errors(root: Path) -> list[str]:
         7: ("exact commands", "withdraw unsupported claims"),
         8: ("15-point section 0", "sop run record"),
         9: ("director authorized", "verify remote state", "before retry", "observation window"),
-        10: ("staged, not propagated", "final candidate", "re-score section 0"),
+        10: ("staged, not propagated", "do not leave an eligible green pr open", "final candidate", "re-score section 0"),
     }
     for match in stages:
         number = int(match.group(1))
@@ -433,6 +455,7 @@ def validate(root: Path = ROOT) -> list[str]:
     errors.extend(quality_contract_errors(agents, skill, sop))
     errors.extend(completeness_contract_errors(agents, skill, sop))
     errors.extend(freeze_contract_errors(evolution, skill))
+    errors.extend(review_slot_closeout_errors(evolution))
     errors.extend(subprocess_env_contract_errors((root / "law/SECURITY.md").read_text(encoding="utf-8-sig")))
     errors.extend(unread_input_contract_errors((root / "law/COLLABORATION.md").read_text(encoding="utf-8-sig")))
     errors.extend(cache_link_contract_errors((root / "law/SPECIALIST.md").read_text(encoding="utf-8-sig")))

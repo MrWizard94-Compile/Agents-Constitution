@@ -213,6 +213,10 @@ ledger. It governs only later invocations after acceptance on `main`.
 Validate the complete apply-ready amendment even when publication is outside
 scope; report **staged, not propagated** under `GOV-EVOLVE-001`. Do not recurse
 into another evolution obligation or modify current law to pass this task.
+When canonical publication is authorized and a routine review-slot PR passes
+required checks without changing any protected rule, complete its merge,
+branch retirement, accepted-`main` verification, and mirror sync before
+closeout (`GOV-CHANGE-001`); do not leave an eligible green PR open.
 
 Reconcile the final candidate, authorized external state and acceptance record.
 Re-run affected verification after later edits or integration; re-score Section
