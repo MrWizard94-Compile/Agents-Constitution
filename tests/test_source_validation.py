@@ -498,6 +498,62 @@ class SourceValidationTests(unittest.TestCase):
         reflowed = evolution.replace("eligible green review-slot", "eligible\ngreen review-slot")
         self.assertEqual(VALIDATOR.review_slot_closeout_errors(reflowed), [])
 
+    def test_perf_budget_001_guards_agent_telemetry_observation_boundaries(self):
+        engineering = (ROOT / "law" / "ENGINEERING.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.agent_telemetry_boundary_errors(engineering), [])
+        self.assertEqual(
+            VALIDATOR.agent_telemetry_boundary_errors(
+                engineering.replace("### PERF-BUDGET-001", "### Retired rule")
+            ),
+            ["PERF-BUDGET-001 detailed rule missing"],
+        )
+        for term in (
+            "exact provider-telemetry boundary for the whole agent task",
+            "caller-facing tool-call counts",
+            "serialized wire bytes",
+            "active context-window occupancy snapshots",
+            "shared rolling quota windows",
+            "client list-price estimates",
+            "exact-version partition inclusion rules",
+            "keep the live token-efficiency claim open",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(w) for w in term.split())
+                mutated, count = re.subn(pattern, "removed safeguard", engineering, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                self.assertIn(
+                    f"PERF-BUDGET-001 missing agent-telemetry boundary safeguard: {term}",
+                    VALIDATOR.agent_telemetry_boundary_errors(mutated),
+                )
+        borrowed = (
+            engineering.replace("serialized wire bytes", "removed", 1)
+            + "\n### DEP-REPRO-001 — Extra\nserialized wire bytes\n"
+        )
+        self.assertIn(
+            "PERF-BUDGET-001 missing agent-telemetry boundary safeguard: serialized wire bytes",
+            VALIDATOR.agent_telemetry_boundary_errors(borrowed),
+        )
+        reflowed = engineering.replace("partition inclusion rules", "PARTITION\n  INCLUSION RULES")
+        self.assertEqual(VALIDATOR.agent_telemetry_boundary_errors(reflowed), [])
+
+    def test_source_validation_calls_agent_telemetry_boundary_guard(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "source"
+            shutil.copytree(ROOT, target, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+            self.assertEqual(VALIDATOR.validate(target), [])
+            eng_file = target / "law" / "ENGINEERING.md"
+            eng_file.write_text(
+                eng_file.read_text(encoding="utf-8").replace(
+                    "exact-version partition inclusion rules", "assumed token totals"
+                ),
+                encoding="utf-8",
+            )
+            self.assertIn(
+                "PERF-BUDGET-001 missing agent-telemetry boundary safeguard: exact-version partition inclusion rules",
+                VALIDATOR.validate(target),
+            )
+
     @staticmethod
     def quality_source():
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))

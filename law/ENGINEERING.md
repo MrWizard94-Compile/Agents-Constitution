@@ -273,6 +273,16 @@ or configuration reduction against the same corpus. Disclose any content it
 hides, restore an ineffective trial, and keep the live acceptance gate open
 until the intended host and agent flow both work.
 
+For an agent, tool, or model token-efficiency or cost-savings claim, measure at
+the exact provider-telemetry boundary for the whole agent task rather than
+substituting caller-facing tool-call counts, serialized wire bytes, active
+context-window occupancy snapshots, shared rolling quota windows, or client
+list-price estimates. Verify exact-version partition inclusion rules across
+uncached input, cached-read, cache-creation, output, reasoning, and model-call
+counts before aggregating or comparing runs; if required partitions are absent,
+ambiguous, or unreconciled, keep the live token-efficiency claim open and
+report only the verified boundary.
+
 ### DEP-REPRO-001 — Build inputs
 
 Lockfiles, toolchains, configuration, and declared environment form the

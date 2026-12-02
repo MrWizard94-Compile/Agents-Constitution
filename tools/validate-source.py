@@ -203,6 +203,33 @@ def integrated_resource_contract_errors(engineering: str) -> list[str]:
             for term in required if term not in normalized]
 
 
+def agent_telemetry_boundary_errors(engineering: str) -> list[str]:
+    """Guard whole-task provider-telemetry and partition-inclusion boundaries in PERF-BUDGET-001."""
+    section = re.search(
+        r"^### PERF-BUDGET-001\b[^\n]*\n(.*?)(?=^#{2,3} |\Z)",
+        engineering,
+        re.MULTILINE | re.DOTALL,
+    )
+    if section is None:
+        return ["PERF-BUDGET-001 detailed rule missing"]
+    normalized = " ".join(section.group(1).casefold().split())
+    required = (
+        "exact provider-telemetry boundary for the whole agent task",
+        "caller-facing tool-call counts",
+        "serialized wire bytes",
+        "active context-window occupancy snapshots",
+        "shared rolling quota windows",
+        "client list-price estimates",
+        "exact-version partition inclusion rules",
+        "keep the live token-efficiency claim open",
+    )
+    return [
+        f"PERF-BUDGET-001 missing agent-telemetry boundary safeguard: {term}"
+        for term in required
+        if term not in normalized
+    ]
+
+
 def unread_input_contract_errors(collaboration: str) -> list[str]:
     """Guard the unread-input clause, not just the CTX-ASSUME-001 heading."""
     section = re.search(
@@ -460,6 +487,7 @@ def validate(root: Path = ROOT) -> list[str]:
     errors.extend(unread_input_contract_errors((root / "law/COLLABORATION.md").read_text(encoding="utf-8-sig")))
     errors.extend(cache_link_contract_errors((root / "law/SPECIALIST.md").read_text(encoding="utf-8-sig")))
     errors.extend(integrated_resource_contract_errors((root / "law/ENGINEERING.md").read_text(encoding="utf-8-sig")))
+    errors.extend(agent_telemetry_boundary_errors((root / "law/ENGINEERING.md").read_text(encoding="utf-8-sig")))
     errors.extend(reviewed_evidence_contract_errors(root))
     errors.extend(workflow_contract_errors(root))
     if "never counts" not in (root / "evolution/LEDGER.md").read_text(encoding="utf-8-sig").casefold():
