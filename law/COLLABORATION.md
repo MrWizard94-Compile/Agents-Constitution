@@ -9,7 +9,7 @@ Lead with the delivered outcome and why it matters. Provide a manifest of
 changed paths with purpose, exact verification commands and results, known
 risks, evidence boundaries, suggested commit message when applicable, Section
 0 self-audit, and ordered next actions. For a large package, provide a short
-review path. A PR or complete file set may serve as the apply-ready artifact;
+review path. For durable published work give initial and final repository SHAs, published branch, exact commit SHA and canonical commit URL, complete changed-file inventory, verification results, unresolved findings, known limitations, remaining local changes and remote verification. Fetch the remote branch, match the commit and tree and compare the inventory against the baseline. Distinguish performed, verified, published, independently accepted, deployed and physically or operationally accepted work. Hand off the pinned commit for independent review;
 do not paste a huge package into a chat when a reviewed commit is available.
 
 ### REV-PACK-002 — Traceability

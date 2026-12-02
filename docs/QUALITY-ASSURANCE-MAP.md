@@ -28,7 +28,7 @@ claim. The Section 0 gate still decides whether a completion claim is allowed.
 | Provenance and reproducibility | Can the delivered artifact be traced to the intended source, dependencies, build environment, and approval? | `ENG-REPRO-001`; `DEP-REPRO-001`; `REL-DETERM-001`; `GOV-SSOT-001` |
 | Runtime consumer closure | Does the shipped consumer exercise the verified bytes through initial load, earlier overlay phases, reload and stateful transitions? Does every named action have its own observation? | `ENG-FW-001`; `TEST-DOMAIN-001`; `LOW-RISK-001`; `MIG-VERIFY-001` |
 | Scope and human control | Was each dependent action gated by its prerequisite, and were material architecture or public-contract changes reviewed? | `CONST-AUTH-001`; `SEC-AUTHZ-001`; `CTX-ASSUME-001` |
-| Evidence and handoff | Are approval and trial evidence distinct? Are worker baseline, terminal result and reviewed immutable candidate known, with findings reproduced? Is the final merged base verified? | `REL-HARDEN-001`; `AI-COORD-002`; `AI-COORD-003`; `VCS-INTEG-001` |
+| Evidence and handoff | Are approval and trial evidence distinct? Are worker baseline, terminal result and reviewed immutable candidate known, with findings reproduced? Are the fetched base, published commit, complete path inventory and zero open PRs verified? | `REL-HARDEN-001`; `AI-COORD-002`; `AI-COORD-003`; `VCS-INTEG-001` |
 
 Choose domain-specific standards in addition to this map. For example, a web
 interface may require WCAG conformance evidence; a web service can use OWASP

@@ -14,7 +14,7 @@
     {"stage": 6, "status": "open", "reason": "Verification not yet performed", "evidence": []},
     {"stage": 7, "status": "open", "reason": "Evidence not yet audited", "evidence": []},
     {"stage": 8, "status": "open", "reason": "Review package not yet ready", "evidence": []},
-    {"stage": 9, "status": "open", "reason": "Publication scope not yet assessed", "evidence": []},
+    {"stage": 9, "status": "open", "reason": "Assess standing publication scope and attach the commit-pinned publication object when applicable", "evidence": []},
     {"stage": 10, "status": "open", "reason": "Closeout and evolution not yet complete", "evidence": []}
   ],
   "acceptance": [],

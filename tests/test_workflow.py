@@ -75,11 +75,24 @@ class WorkflowRecordTests(unittest.TestCase):
 
     def test_observed_authorized_publication_can_close(self):
         record = reviewed_proposal()
+        sha = "a" * 40
+        url = "https://github.com/example/project/commit/" + sha
+        record["publication"] = dict(initial_sha="b" * 40, remote_sha=sha, commit_sha=sha,
+                                     branch="main", commit_url=url, changed_files=["README.md"],
+                                     open_pull_requests=0)
         for kind in ("authorization", "publication"):
             record["evidence"].append({"id": kind, "kind": kind, "subject": record["candidate"],
-                                       "reference": "fixture observed result"})
+                                       "reference": url if kind == "publication" else "Director scope"})
         record["stages"][8].update(status="done", evidence=["authorization", "publication"])
         self.assertEqual(CHECKER.check(record, True), [])
+
+        for field, bad in (("remote_sha", "c" * 40), ("branch", "other"),
+                           ("commit_url", "local"), ("changed_files", []), ("open_pull_requests", 1)):
+            with self.subTest(field=field):
+                original = record["publication"][field]
+                record["publication"][field] = bad
+                self.assertTrue(CHECKER.check(record, True))
+                record["publication"][field] = original
 
     def test_changed_candidate_invalidates_old_pass_evidence(self):
         record = reviewed_proposal()

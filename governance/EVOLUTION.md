@@ -66,7 +66,7 @@ only from evidence, and use risk-proportional wording.
 ## GOV-CHANGE-001 — Review and acceptance
 
 The canonical repository has one review slot: `main` plus, while needed,
-`codex/constitution-review`. Inventory that slot before starting. Serialize
+`staging`. Inventory that slot before starting. Serialize
 edits on the review branch with one integrator; never overwrite another
 writer's work. If it is occupied, prepare a complete proposal patch with its
 base SHA and evidence instead of creating another branch. The per-call
@@ -87,14 +87,15 @@ Changing the budget or allowed names requires director authorization.
    `python tools/validate-source.py`; test the new behavior directly.
 4. Inspect the full diff for secrets, private data, broken links,
    conflicting rules, and unrelated changes.
-5. Commit and push an isolated branch; open a pull request.
+5. Commit and push the reviewed amendment on staging. Verify its exact remote SHA and tree. Open a transient staging-to-main integration PR only for the required pre-integration gate.
 6. A protected-invariant, authority, public exposure, or major
    architectural change requires explicit Human Director review before
    merge. Routine skill, tool, or non-protected law improvements merge
    under existing authorization once required status checks pass: do not
    leave an eligible green review-slot PR open across closeout, because
-   an unmerged PR blocks `codex/constitution-review` for later calls.
-7. Merge with a merge commit (`--merge`), confirm `codex/constitution-review`
+   an unmerged PR blocks `staging` for later calls.
+   Obtain any required Director decision in conversation before opening the PR. If integration is blocked, close it and preserve the exact proposal on staging or in an approved recovery artifact. Verify zero open PRs at successful closeout.
+7. Merge with a merge commit (`--merge`), confirm `staging`
    retirement and accepted `main` status checks via the hosting API, then
    sync generated mirrors from that accepted `main` SHA.
 

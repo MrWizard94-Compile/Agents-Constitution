@@ -5,10 +5,12 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from urllib.parse import quote
 
 REPO = "repos/MrWizard94-Compile/Agents-Constitution"
 NAME = "WPAI Constitution two-branch budget"
-REVIEW = "codex/constitution-review"
+REVIEW = "staging"
+OBSOLETE = "codex/constitution-review"
 ALLOWED = {"main", REVIEW}
 PROBE = "wpai-branch-policy-probe"
 
@@ -37,7 +39,7 @@ def audit(repository: object, branches: object, detail: object,
     else:
         names = [b["name"] for b in branches]
         if len(names) != len(set(names)) or "main" not in names or not set(names) <= ALLOWED:
-            errors.append("only main and the optional codex/constitution-review branch are allowed")
+            errors.append("only main and the optional staging branch are allowed")
     if not isinstance(detail, dict):
         return errors + ["branch-budget ruleset detail is invalid"]
     if detail.get("name") != NAME or detail.get("target") != "branch" or detail.get("enforcement") != "active":
@@ -54,7 +56,7 @@ def audit(repository: object, branches: object, detail: object,
         errors.append("creation restriction must exclude exactly the two allowed names")
     if detail.get("rules") != [{"type": "creation"}]:
         errors.append("branch-budget ruleset must contain only a creation restriction")
-    for name in ("main", REVIEW, PROBE):
+    for name in ("main", REVIEW, PROBE, OBSOLETE):
         rules = effective.get(name)
         if not isinstance(rules, list) or len(rules) >= 100 or any(not isinstance(r, dict) for r in rules):
             errors.append(f"effective rules for {name} are invalid or incomplete")
@@ -62,7 +64,7 @@ def audit(repository: object, branches: object, detail: object,
         creations = [rule for rule in rules if rule.get("type") == "creation"]
         if name in ALLOWED and creations:
             errors.append(f"an effective creation restriction blocks allowed branch {name}")
-        if name == PROBE and not any(rule.get("ruleset_id") == detail.get("id") for rule in creations):
+        if name not in ALLOWED and not any(rule.get("ruleset_id") == detail.get("id") for rule in creations):
             errors.append("the budget creation restriction is not effective on prohibited names")
     return errors
 
@@ -82,8 +84,8 @@ def main() -> int:
             raise ValueError("ruleset detail is mismatched or redacted; authenticate gh")
         repository = fetch_json("")
         branches = fetch_json("/branches?per_page=100")
-        effective = {name: fetch_json(f"/rules/branches/{name}?per_page=100")
-                     for name in ("main", REVIEW, PROBE)}
+        effective = {name: fetch_json(f"/rules/branches/{quote(name, safe='')}?per_page=100")
+                     for name in ("main", REVIEW, PROBE, OBSOLETE)}
         errors = audit(repository, branches, detail, effective)
     except (OSError, ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         print(f"UNVERIFIED: branch policy could not be audited ({type(exc).__name__})")

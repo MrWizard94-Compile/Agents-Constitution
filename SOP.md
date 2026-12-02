@@ -11,7 +11,7 @@ Every invocation under this Constitution MUST use this SOP from intake through
 closeout, in every skill mode. Reading or mentioning the SOP is not execution.
 This includes research, advice, audits, plans, creative work, code, maintenance,
 adoption, recovery and delivery. A review-only task produces a reviewed analysis
-or proposal at stage 5; it does not acquire implementation or publication rights.
+or proposal at stage 5; implementation stays outside scope and Stage 9 governs publication of the assessment.
 
 Account for all ten stages. Scale depth and evidence to the actual risk and
 medium, never silently omit a stage. Research at stage 3 may be N/A with a reason
@@ -190,8 +190,9 @@ evidence before claiming the requested scope complete.
 
 ## 9. Publish only to the authorized destination
 
-Commit, push, open a PR, merge, release, deploy, or distribute only when the
-director authorized that action and destination. Verify remote state after each
+Standing Director authorization requires publication of durable work in the authorized canonical project repository. This covers implementation, documentation, research, assessments, benchmarks, negative findings, evidence-backed blockers, operational handoffs, amendments and corrective work. A read-only investigation can yield a publishable assessment. An explicit narrower Director instruction can suspend publication. Conversation and inspection without a durable artifact require no commit.
+Use direct commits and pushes on permitted branches where protections allow. Use a transient staging-to-main PR only for mandatory protected integration. Obtain any required Director decision in conversation, validate the combined result, merge and close within the same successful invocation. If blocked, close the PR and preserve the exact proposal on staging or in an approved recoverable artifact. Verify zero open PRs at successful closeout.
+Secrets, confidential disclosures, unrelated repositories, release, deployment, spending, destructive actions and external communications require separate approval. Verify that the Director authorized each such action and destination. Verify remote state after each
 external action. Protect shared history; never force-push to cover drift.
 Release tags and published versions are immutable.
 Before claiming a PR current or recommending a merge order, verify the

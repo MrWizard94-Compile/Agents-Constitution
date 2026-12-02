@@ -44,6 +44,8 @@ def check(record: object, require_complete: bool = False) -> list[str]:
         return value
 
     required = "schema invocation law_sha scope candidate claim stages acceptance section0 evidence evolution self_audit remaining"
+    if isinstance(record, dict) and "publication" in record:
+        required += " publication"
     if not fields(record, required, "record"):
         return errors
     if type(record["schema"]) is not int or record["schema"] != 1:
@@ -113,8 +115,40 @@ def check(record: object, require_complete: bool = False) -> list[str]:
                      and r["subject"] == record["candidate"]}
             if "authorization" not in kinds or "publication" not in kinds:
                 errors.append("stage 9: authorization and observed destination evidence required")
+            handoff = record.get("publication")
+            if not isinstance(handoff, dict):
+                errors.append("stage 9: commit-pinned publication record required")
+            else:
+                base = handoff.get("initial_sha")
+                final = handoff.get("remote_sha")
+                sha = handoff.get("commit_sha")
+                if not all(isinstance(v, str) and re.fullmatch(r"[0-9a-f]{40}", v)
+                           for v in (base, final, sha)) or final != sha:
+                    errors.append("stage 9: full initial and matching observed remote commit required")
+                url = handoff.get("commit_url")
+                if not isinstance(url, str) or not re.fullmatch(
+                        r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/commit/" + re.escape(str(sha)), url):
+                    errors.append("stage 9: canonical commit URL required")
+                if handoff.get("branch") not in ("main", "staging"):
+                    errors.append("stage 9: unauthorized branch")
+                if not any(r["kind"] == "publication" and r["subject"] == record["candidate"]
+                           and r["reference"] == url for r in refs):
+                    errors.append("stage 9: observed publication must reference this commit")
+                paths = handoff.get("changed_files")
+                if not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
+                    errors.append("stage 9: changed-file inventory required")
+                if closing and (type(handoff.get("open_pull_requests")) is not int
+                                or handoff["open_pull_requests"] != 0):
+                    errors.append("closeout: verified zero open pull requests required")
     if stage_ids != list(range(1, 11)):
         errors.append("all ten stages must appear exactly once in order")
+
+    if "publication" in record and not any(
+            isinstance(stage, dict) and stage.get("stage") == 9 and stage.get("status") == "done"
+            for stage in rows(record["stages"], "stages")):
+        errors.append("publication evidence requires completed stage 9")
+    if closing and isinstance(record["evolution"], dict) and record["evolution"].get("status") == "in-pr":
+        errors.append("closeout: integration PR still open")
 
     criteria = rows(record["acceptance"], "acceptance")
     if not criteria:

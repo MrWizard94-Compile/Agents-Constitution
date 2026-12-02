@@ -25,7 +25,7 @@ The frozen revision is read byte-exact (`tools/check-frozen-load.py`), and a
 running loader that differs from it is disclosed, not obeyed.
 
 Branch history is not a branch backlog. `main` and the optional serial
-`codex/constitution-review` slot are the only allowed remote names. Completed
+`staging` slot are the only allowed remote names. Completed
 branches are retired; unique pending work retains exact patches or verified
 private recovery. `evolution/proposals` records decisions and historical
 patches outside generated law mirrors. Only the accepted current canonical
