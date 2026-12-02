@@ -2,6 +2,10 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-02 — Close reproducible Git governance validation gaps
+
+The 6.29.0 closure audit demonstrated missing publication and malformed-rule false passes. Version 7.0.0 applies a major migration under the existing version policy. Preserve prior records under their frozen law. Future records bind scope exceptions and Git completion to separate evidence. Re-run the audit probes and remote comparison tests. Workstation rollout and independent acceptance require separate observations.
+
 ## 2026-12-02 — Record falsifiable Git governance closure findings
 
 The Director asked whether every gap closed. The closure audit supplies two executable false-pass cases, evidence boundaries and closure tests against the exact accepted snapshot. Reproduce both cases at the audited SHA. This documentation-only assessment does not resolve the defects.

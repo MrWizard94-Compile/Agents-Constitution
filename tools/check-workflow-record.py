@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a local SOP record, never execute or fetch its evidence references.
+"""Validate a SOP record and independently fetch scoped Git evidence at completion.
 
 Exit 0: internally consistent record (not proof of compliance). Exit 1: invalid
 record or unmet requested completion. Exit 2: unreadable/invalid JSON input.
@@ -9,6 +9,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
+import tempfile
+from urllib.request import urlopen
 from pathlib import Path
 
 KINDS = {"analysis", "review", "source", "package", "install", "runtime",
@@ -43,13 +46,13 @@ def check(record: object, require_complete: bool = False) -> list[str]:
             return []
         return value
 
-    required = "schema invocation law_sha scope candidate claim stages acceptance section0 evidence evolution self_audit remaining"
+    required = "schema invocation law_sha scope publication_mode candidate claim stages acceptance section0 evidence evolution self_audit remaining"
     if isinstance(record, dict) and "publication" in record:
         required += " publication"
     if not fields(record, required, "record"):
         return errors
-    if type(record["schema"]) is not int or record["schema"] != 1:
-        errors.append("schema: integer 1 required")
+    if type(record["schema"]) is not int or record["schema"] != 2:
+        errors.append("schema: migrate the record to version 2")
     for key in ("invocation", "scope", "candidate"):
         if not text(record[key]):
             errors.append(f"{key}: nonempty bounded text required")
@@ -60,6 +63,11 @@ def check(record: object, require_complete: bool = False) -> list[str]:
     closing = require_complete or record["claim"] == "complete"
     if require_complete and record["claim"] != "complete":
         errors.append("completion requested but record does not claim complete")
+
+    mode = record["publication_mode"]
+    if mode not in ("git", "git-and-destination", "destination", "suspended", "conversation"):
+        errors.append("explicit publication disposition required")
+    git_required = mode in ("git", "git-and-destination")
 
     evidence = {}
     for item in rows(record["evidence"], "evidence"):
@@ -110,11 +118,26 @@ def check(record: object, require_complete: bool = False) -> list[str]:
         if number in (5, 6, 7, 8, 10) and status == "done" and not any(
                 r["subject"] == record["candidate"] for r in refs):
             errors.append(f"stage {number}: current candidate evidence required")
+        if number == 9 and status == "na":
+            if mode not in ("suspended", "conversation"):
+                errors.append("stage 9: publication required by disposition")
+            kind = "authorization" if mode == "suspended" else "analysis"
+            if not any(r["kind"] == kind and r["subject"] == record["scope"] for r in refs):
+                errors.append("stage 9: cite the explicit scope exception or conversational classification")
+        if number == 9 and status == "done" and mode in ("suspended", "conversation"):
+            errors.append("stage 9: disposition conflicts with publication")
         if number == 9 and status == "done":
             kinds = {r["kind"] for r in refs if isinstance(r["kind"], str)
                      and r["subject"] == record["candidate"]}
             if "authorization" not in kinds or "publication" not in kinds:
                 errors.append("stage 9: authorization and observed destination evidence required")
+            if mode in ("destination", "git-and-destination") and not kinds.intersection(
+                    {"runtime", "install", "physical", "package"}):
+                errors.append("stage 9: destination-specific evidence required")
+            if not git_required:
+                if "publication" in record:
+                    errors.append("Git handoff conflicts with disposition")
+                continue
             handoff = record.get("publication")
             if not isinstance(handoff, dict):
                 errors.append("stage 9: commit-pinned publication record required")
@@ -135,7 +158,7 @@ def check(record: object, require_complete: bool = False) -> list[str]:
                            and r["reference"] == url for r in refs):
                     errors.append("stage 9: observed publication must reference this commit")
                 paths = handoff.get("changed_files")
-                if not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
+                if not isinstance(paths, list) or not paths or not all(text(path) for path in paths) or len(set(paths)) != len(paths):
                     errors.append("stage 9: changed-file inventory required")
                 if closing and (type(handoff.get("open_pull_requests")) is not int
                                 or handoff["open_pull_requests"] != 0):
@@ -209,10 +232,49 @@ def check(record: object, require_complete: bool = False) -> list[str]:
     return errors
 
 
+def verify_remote(handoff, repository, initial_sha):
+    """Observe the scoped branch and its full Git path delta without updating caller refs."""
+    if not isinstance(repository, str) or not re.fullmatch(
+            r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+", repository):
+        raise ValueError("authorized repository required")
+    if initial_sha != handoff["initial_sha"]:
+        raise ValueError("authorized initial SHA differs")
+    url = f"https://github.com/{repository}"
+    sha, branch = handoff["commit_sha"], handoff["branch"]
+    if handoff["commit_url"] != f"{url}/commit/{sha}":
+        raise ValueError("commit URL outside authorized repository")
+    with tempfile.TemporaryDirectory() as folder:
+        def git(*args):
+            return subprocess.check_output(["git", "-C", folder, *args], timeout=120)
+        git("init", "--bare", "--quiet")
+        git("fetch", "--quiet", "--no-tags", url, f"refs/heads/{branch}")
+        if git("rev-parse", "FETCH_HEAD").decode().strip() != sha:
+            raise ValueError("remote branch tip differs")
+        git("merge-base", "--is-ancestor", initial_sha, sha)
+        raw = git("diff", "--no-renames", "--name-only", "-z", initial_sha, sha)
+        paths = raw.decode("utf-8", errors="surrogateescape").split("\0")[:-1]
+        if sorted(paths) != sorted(handoff["changed_files"]):
+            raise ValueError("remote changed-file inventory differs")
+        endpoint = f"repos/{repository}/pulls?state=open&per_page=1"
+        try:
+            response = subprocess.check_output(["gh", "api", endpoint], timeout=30,
+                                               stderr=subprocess.DEVNULL)
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            with urlopen("https://api.github.com/" + endpoint, timeout=30) as stream:
+                response = stream.read(MAX_BYTES + 1)
+        if len(response) > MAX_BYTES or json.loads(response) != []:
+            raise ValueError("zero open PRs could not be verified")
+        tip = git("ls-remote", "--exit-code", url, f"refs/heads/{branch}").split()
+        if tip != [sha.encode(), f"refs/heads/{branch}".encode()]:
+            raise ValueError("branch moved during verification")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", type=Path)
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--repository", help="Director-authorized GitHub owner/repository")
+    parser.add_argument("--initial-sha", help="independently frozen task baseline")
     args = parser.parse_args(argv)
     try:
         with args.record.open("rb") as stream:
@@ -228,6 +290,12 @@ def main(argv=None) -> int:
         for error in errors:
             print(f"INVALID RECORD: {error}")
         return 1
+    if record.get("publication") and (record["claim"] == "complete" or args.require_complete):
+        try:
+            verify_remote(record["publication"], args.repository, args.initial_sha)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            print(f"UNVERIFIED: remote publication ({exc})")
+            return 1
     print(f"VALID RECORD ({record['claim']}): independently inspect cited evidence; "
           "this is not proof of execution, authorization or compliance")
     return 0

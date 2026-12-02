@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,19 +28,20 @@ VALIDATOR = load("workflow_source", "tools/validate-source.py")
 def reviewed_proposal():
     """Synthetic review-only contract; no deployment or authority is implied."""
     record = json.loads((ROOT / "templates/WORKFLOW-RECORD.json").read_text(encoding="utf-8"))
-    record.update(invocation="fixture-review", law_sha="a" * 40,
+    record.update(publication_mode="suspended", invocation="fixture-review", law_sha="a" * 40,
                   scope="Review a policy and prepare an apply-ready amendment; no publication",
                   candidate="fixture-proposal-v1", claim="complete")
     record["evidence"] = [
         {"id": "review", "kind": "review", "subject": "fixture-proposal-v1", "reference": "fixture independent review"},
         {"id": "tests", "kind": "source", "subject": "fixture-proposal-v1", "reference": "fixture test log"},
     ]
+    record["evidence"].append(dict(id="exception", kind="authorization", subject=record["scope"], reference="Director explicitly limited this fixture to local review"))
     record["acceptance"] = [{"id": "A1", "criterion": "Reviewed complete amendment with tested gate",
                              "status": "pass", "required_evidence": ["review", "source"],
                              "evidence": ["review", "tests"]}]
     for stage in record["stages"]:
         stage.update(status="done", reason="Fixture exit reviewed", evidence=["review"])
-    record["stages"][8].update(status="na", reason="Review-only outcome; publication not requested", evidence=[])
+    record["stages"][8].update(status="na", reason="Review-only outcome; publication expressly suspended", evidence=["exception"])
     for item in record["section0"]:
         item.update(status="pass", reason="Fixture review result", evidence=["review"])
     record["evolution"] = {"status": "staged", "evidence": ["review", "tests"]}
@@ -75,6 +77,7 @@ class WorkflowRecordTests(unittest.TestCase):
 
     def test_observed_authorized_publication_can_close(self):
         record = reviewed_proposal()
+        record.update(publication_mode="git", scope="Publish the fixture to example/project")
         sha = "a" * 40
         url = "https://github.com/example/project/commit/" + sha
         record["publication"] = dict(initial_sha="b" * 40, remote_sha=sha, commit_sha=sha,
@@ -93,6 +96,54 @@ class WorkflowRecordTests(unittest.TestCase):
                 record["publication"][field] = bad
                 self.assertTrue(CHECKER.check(record, True))
                 record["publication"][field] = original
+
+    def test_publication_dispositions_require_matching_evidence(self):
+        record = reviewed_proposal()
+        stage = record["stages"][8]
+        record["scope"] = "Publish a durable assessment"
+        self.assertTrue(CHECKER.check(record, True))
+        record["publication_mode"] = "git"
+        self.assertTrue(CHECKER.check(record, True))
+        record["publication_mode"] = "conversation"
+        record["scope"] = "Explain the existing policy in chat"
+        record["evidence"].append(dict(id="chat", kind="analysis", subject=record["scope"],
+                                       reference="Conversation only"))
+        stage["evidence"] = ["chat"]
+        self.assertEqual(CHECKER.check(record, True), [])
+        record["publication_mode"] = "destination"
+        record["scope"] = "Verify the installed package"
+        stage.update(status="done", evidence=["permit", "observed", "installed"])
+        for identity, kind in (("permit", "authorization"), ("observed", "publication"),
+                               ("installed", "install")):
+            record["evidence"].append(dict(id=identity, kind=kind, subject=record["candidate"],
+                                           reference="Fixture destination observation"))
+        self.assertEqual(CHECKER.check(record, True), [])
+        stage["evidence"].remove("installed")
+        self.assertTrue(CHECKER.check(record, True))
+        stage["evidence"].append("installed")
+        record["publication_mode"] = "git-and-destination"
+        self.assertTrue(CHECKER.check(record, True))
+
+    def test_remote_publication_uses_observed_tip_inventory_repository_and_prs(self):
+        base, tip = "1" * 40, "2" * 40
+        repo = "example/project"
+        handoff = dict(initial_sha=base, commit_sha=tip, branch="main",
+                       commit_url=f"https://github.com/{repo}/commit/{tip}",
+                       changed_files=["a", "b"])
+        observations = [b"", b"", tip.encode(), b"", b"a\0b\0", b"[]",
+                        f"{tip} refs/heads/main".encode()]
+        with patch.object(CHECKER.subprocess, "check_output", side_effect=observations):
+            CHECKER.verify_remote(handoff, repo, base)
+        for field, value in (("changed_files", ["a"]), ("commit_url", "https://other/")):
+            with patch.object(CHECKER.subprocess, "check_output", side_effect=observations):
+                with self.assertRaises(ValueError):
+                    CHECKER.verify_remote(dict(handoff, **{field: value}), repo, base)
+        for index, value in ((2, base.encode()), (5, b"[{}]"), (6, b"")):
+            responses = observations.copy()
+            responses[index] = value
+            with patch.object(CHECKER.subprocess, "check_output", side_effect=responses):
+                with self.assertRaises(ValueError):
+                    CHECKER.verify_remote(handoff, repo, base)
 
     def test_changed_candidate_invalidates_old_pass_evidence(self):
         record = reviewed_proposal()

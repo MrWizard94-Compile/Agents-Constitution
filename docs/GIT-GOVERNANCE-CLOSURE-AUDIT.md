@@ -60,3 +60,29 @@ print(branch["POLICY"].audit(repository, branches, detail, effective))  # observ
 To repeat the audit, check out the audited SHA and run the two probes, then run python tools/check-frozen-load.py --sha with that exact SHA, python tools/validate-source.py, python -m unittest discover -s tests -v, and python tools/check-proposals.py. Run python tools/check-branch-policy.py and python tools/check-repository-ruleset.py with authenticated visibility. Query all open PRs and branch refs separately. Compare the two parent commits and tree of the accepted merge. Live observations are time-specific.
 
 This report is an assessment deliverable. Publishing it records the findings. Changes to the failing validators, version policy, rollout and independent acceptance remain outstanding.
+
+## Corrective amendment and Section 0 record
+
+7.0.0 introduces the breaking schema migration described in references/workflow-record.md. The original observations above remain evidence about 6.29.0. Repeating the two probes against the new fixtures produces errors in both cases. The completed Git CLI path takes the repository and initial SHA from the invocation contract and obtains the current inventory, ancestry, tip and open PR evidence. Non-Git and combined deliveries require separate destination observations. A claimed exception is reviewable against its cited scope; software cannot authenticate the Director's intent from a self-authored JSON record.
+
+| Section 0 item | Corrective source assessment |
+|---|---|
+| 1 | Source implementation complete. Overall operational closure remains open pending installed mirrors and independent review. |
+| 2 | Git, Python and access to GitHub required for live verification. Missing evidence prevents Git completion. |
+| 3–4 | Full local suite passed with one platform-specific skip. Negative fixtures exercise both reported false passes and drift in remote observations. |
+| 5 | Template, migration guide, version, SOP, changelog and ledger updated together. |
+| 6 | Only the independently supplied GitHub repository is contacted. No credentials are extracted. Remote inspection uses a disposable bare repository. |
+| 7 | Remote verification performs one history fetch, checks ancestry, reads a NUL-delimited path diff, requests at most one open PR and rechecks the branch. Timeouts apply. |
+| 8 | Existing Python and CI platform matrix retained. |
+| 9 | One corrective source change on the existing staging history retains the audit. |
+| 10 | Branch budget, protected validation and Director review channel preserved. |
+| 11 | Regression commands and original pinned source are recorded above. CI, acceptance and workstation observations must be reported separately. |
+| 12 | No third-party assets or dependencies added. |
+| 13 | Single integrator. Independent acceptance belongs to the designated reviewer. |
+| 14 | Git diff is the file manifest. Closure requires accepted-main CI, final refs, mirror integrity and reviewer disposition. |
+| 15 | Self-audit below. |
+
+- Verified the original frozen law and preserved the published report as the parent of corrective work.
+- Ran the source validator, full local test suite, proposal register checks and targeted publication observations.
+- Distinguished observed failures from limits of structural records, remote availability and unmounted clients.
+- Independent acceptance and verification of workstation mirrors remain open until evidence from those parties exists.
