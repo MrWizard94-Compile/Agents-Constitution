@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.28.0 — 2026-12-01 (candidate)
+
+- Strengthen `PERF-BUDGET-001` in `law/ENGINEERING.md` to prevent proxy
+  telemetry substitution in agent/provider efficiency benchmarks: require
+  token and cost claims to be measured at the whole-task provider-telemetry
+  boundary rather than caller-facing tool-call counts, serialized wire bytes,
+  context-window occupancy snapshots, shared rolling quota windows, or client
+  list-price estimates, and require exact-version token partition inclusion
+  rules to be verified before aggregating or comparing runs.
+- Add `agent_telemetry_boundary_errors` in `tools/validate-source.py` and
+  mutation/borrowing/reflow tests in `tests/test_source_validation.py`.
+
 ## 6.27.0 — 2026-12-01 (candidate)
 
 - Clarify `GOV-CHANGE-001` (`governance/EVOLUTION.md`), `SOP.md` Stage 10,

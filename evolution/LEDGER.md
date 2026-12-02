@@ -2,6 +2,41 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-01 — Guard agent-provider token-telemetry boundaries and partition inclusion under PERF-BUDGET-001
+
+**Observed gap:** during SEF Stage 2.6B's read-only route qualification across
+six installed agent CLIs, vendor surfaces exposed incompatible or proxy
+metrics: interactive `/usage`, `/credits`, and `/context` commands report
+shared quota windows, billing pools, or post-compaction window occupancy
+rather than billed per-task tokens; client `costUSD` fields report list-price
+estimates rather than provider invoices; and Antigravity's `headless.md` Turn 2
+example (`input_tokens: 278`, `cache_read_tokens: 30214`, `output_tokens: 4`,
+`total_tokens: 282`) excludes cached-read tokens from `total_tokens` whereas
+Gemini CLI `tokens.prompt` and Codex `input_tokens` include cached tokens and
+Claude Code `outputTokens` folds in thinking tokens. `PERF-BUDGET-001`
+required whole-system budgeting but did not forbid substituting tool-call
+counts, wire bytes, quota snapshots, or unnormalized token partitions for
+whole-task provider token accounting.
+
+**Meaningful change:** add an operational paragraph to `PERF-BUDGET-001` in
+`law/ENGINEERING.md` forbidding substitution of caller-facing tool-call counts,
+serialized wire bytes, active context-window occupancy snapshots, shared
+rolling quota windows, or client list-price estimates for whole-task provider
+token/cost telemetry, and requiring exact-version partition inclusion rules
+to be verified before aggregating or comparing runs; guard the clauses in
+`tools/validate-source.py` and `tests/test_source_validation.py`.
+
+**Falsification:** mutate or delete any of the eight guarded telemetry-boundary
+clauses in `PERF-BUDGET-001`, or move one into `DEP-REPRO-001`, and verify
+`tools/validate-source.py` and `tests/test_source_validation.py` fail while
+case/line-wrap reflow continues to pass.
+
+**Boundary:** authored from frozen v6.27.0
+(`aabb32d3d9697249b1b6a343f81098ded3e41299`) during SEF Stage 2.6B route
+qualification and submitted through `codex/constitution-review` after explicit
+Human Director publication authorization (`commit and push all work`); no
+protected rules changed and frozen v6.27.0 governed the originating call.
+
 ## 2026-12-01 — Complete eligible green review-slot PR merges in-invocation under GOV-CHANGE-001
 
 **Observed gap:** during SEF Stage 2.0 closeout, PR #54 on
