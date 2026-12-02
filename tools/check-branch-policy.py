@@ -58,7 +58,10 @@ def audit(repository: object, branches: object, detail: object,
         errors.append("branch-budget ruleset must contain only a creation restriction")
     for name in ("main", REVIEW, PROBE, OBSOLETE):
         rules = effective.get(name)
-        if not isinstance(rules, list) or len(rules) >= 100 or any(not isinstance(r, dict) for r in rules):
+        if not isinstance(rules, list) or len(rules) >= 100 or any(
+                not isinstance(r, dict) or not isinstance(r.get("type"), str)
+                or not r["type"].strip() or type(r.get("ruleset_id")) is not int
+                for r in rules):
             errors.append(f"effective rules for {name} are invalid or incomplete")
             continue
         creations = [rule for rule in rules if rule.get("type") == "creation"]

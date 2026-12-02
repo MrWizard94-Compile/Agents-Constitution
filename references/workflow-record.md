@@ -73,3 +73,22 @@ and open_pull_requests. Cite that URL in the candidate's publication evidence.
 At handoff fetch the destination and compare the full tree and name-only diff
 with the reviewed candidate and recorded inventory. Query all open PRs.
 The checker tests record consistency; independent review repeats the observations.
+
+## Migration to schema 2
+
+Keep completed schema 1 records with their frozen validator. For a new or resumed
+handoff, copy the record, set schema to 2 and set publication_mode from the
+Director's scope. Use git for durable repository work, destination for separately
+authorized non-Git delivery, or git-and-destination for both. A suspended record
+cites Director authorization whose subject matches the recorded scope. A purely
+conversational record cites the same scope with analysis evidence. A missing
+scope decision leaves Stage 9 open. For a destination include a candidate-bound
+runtime, install, package or physical observation appropriate to its criterion.
+
+Run the checker CLI with --require-complete. For Git completion also supply
+--repository OWNER/REPO and --initial-sha SHA from the independently frozen
+task contract. The CLI fetches the branch into a temporary bare repository,
+verifies ancestry, compares the full path delta (rename expressed as delete
+and add), checks zero open PRs and rechecks the tip. Structural checks alone
+cannot certify remote publication. Supply runtime or physical evidence for any
+separately requested operational outcome.

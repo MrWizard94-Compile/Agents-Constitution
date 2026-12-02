@@ -49,6 +49,15 @@ class BranchPolicyTests(unittest.TestCase):
                 repo, _, detail, effective = fixture()
                 self.assertTrue(POLICY.audit(repo, branches, detail, effective))
 
+    def test_incomplete_effective_rules_fail_for_every_name(self):
+        for name in ("main", "staging", POLICY.OBSOLETE, POLICY.PROBE):
+            for bad in ({}, {"type": None}, {"type": "  "}, {"type": 2},
+                        {"type": "creation", "ruleset_id": True}):
+                with self.subTest(name=name, bad=bad):
+                    args = fixture()
+                    args[3][name].append(bad)
+                    self.assertTrue(POLICY.audit(*args))
+
     def test_disabled_automatic_deletion_or_changed_default_fails(self):
         for field, value in (("delete_branch_on_merge", False), ("delete_branch_on_merge", 1),
                              ("default_branch", "develop")):

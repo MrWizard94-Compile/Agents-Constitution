@@ -1,5 +1,6 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "publication_mode": "git",
   "invocation": "Set the stable invocation identity",
   "law_sha": "",
   "scope": "State the authorized outcome and exclusions",

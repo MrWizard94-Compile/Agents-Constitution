@@ -1,6 +1,6 @@
 # WPAI Constitution
 
-**Version:** 6.29.0
+**Version:** 7.0.0
 
 **Status:** Binding
 
