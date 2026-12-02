@@ -7,7 +7,7 @@ description: >
   Each top-level call must produce one meaningful Constitution improvement.
 metadata:
   short-description: "Apply and evolve WPAI Constitution"
-  skill-version: "6.28.0"
+  skill-version: "6.29.0"
   canonical-source: "MrWizard94-Compile/Agents-Constitution"
 ---
 
@@ -80,7 +80,7 @@ before adding a rule. Preserve safety, human authority, protected quality
 rules, and one-home ownership. A version bump, timestamp, ledger/changelog
 entry, typo, cosmetic edit, duplication, or renaming alone does **not** count.
 
-Implement and validate the change in the authorized isolated review slot
+Implement and validate the change in the authorized serial staging slot
 under `GOV-CHANGE-001` and `VCS-CLEAN-001`; an occupied slot requires a queued
 apply-ready proposal, not another branch. Update the ledger
 and version as supporting evidence. Submit a PR to the canonical repository;
@@ -89,7 +89,7 @@ do not race direct edits to `main`. Merge only under the review conditions in
 and changes no protected rule, complete its merge, branch retirement, and
 mirror sync in the same invocation instead of leaving an eligible green PR
 open—then verify the accepted SHA and sync mirrors.
-If a task is read-only or lacks publication authority, produce a complete
+If publication is explicitly suspended or no authorized publication route exists, produce a complete
 validated apply-ready change and report **staged, not propagated**; never
 pretend the SSOT changed. Do not make unrelated external changes merely to
 fulfill evolution.
@@ -105,8 +105,7 @@ fulfill evolution.
 
 All modes use the same SOP; a mode selects the deliverable, never an exemption
 from workflow execution. All modes owe one meaningful evolution for a top-level
-call. The director can limit a task to analysis; that limits publication
-authority, not the duty to prepare an honest candidate.
+call. The director can limit a task to analysis; the resulting durable assessment follows SOP Stage 9.
 
 For adoption or cleanup, run `python tools/check-adoption.py <project-root>`
 from a verified source checkout after updating project pointers, CI, and

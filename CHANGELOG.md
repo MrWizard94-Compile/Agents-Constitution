@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.29.0 — 2026-12-02 (candidate)
+
+- Require publication of durable authorized work, commit-pinned review, serial staging and zero open PRs at successful closeout. Audit both obsolete and arbitrary branch names.
+
 ## 6.28.0 — 2026-12-01 (candidate)
 
 - Strengthen `PERF-BUDGET-001` in `law/ENGINEERING.md` to prevent proxy

@@ -484,8 +484,8 @@ class SourceValidationTests(unittest.TestCase):
         self.assertEqual(VALIDATOR.review_slot_closeout_errors(evolution), [])
         for term in (
             "do not leave an eligible green review-slot pr open",
-            "blocks `codex/constitution-review`",
-            "confirm `codex/constitution-review` retirement",
+            "blocks `staging`",
+            "confirm `staging` retirement",
         ):
             with self.subTest(term=term):
                 pattern = r"\s+".join(re.escape(w) for w in term.split())

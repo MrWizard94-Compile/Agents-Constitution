@@ -299,8 +299,8 @@ def review_slot_closeout_errors(evolution: str) -> list[str]:
     normalized = " ".join(section.group(1).casefold().split())
     required = (
         "do not leave an eligible green review-slot pr open",
-        "blocks `codex/constitution-review`",
-        "confirm `codex/constitution-review` retirement",
+        "blocks `staging`",
+        "confirm `staging` retirement",
     )
     return [
         f"GOV-CHANGE-001 missing review-slot closeout safeguard: {term}"

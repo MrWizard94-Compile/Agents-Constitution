@@ -2,6 +2,10 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-02 — Publish authorized work for independent review
+
+The Director required “all work committed and pushed for history tracking” and “No open PRs as I will NEVER look at them. As per usual NEVER more than 2 branches(main and staging).” The previous review slot and separate publication permission for assessment artifacts conflicted with these instructions. This amendment changes the existing VCS, governance, SOP and review rules. Falsify it with a forbidden branch, redacted ruleset, unpinned publication claim or open integration PR at successful closeout. Remote migration and acceptance require separate observed evidence.
+
 ## 2026-12-01 — Guard agent-provider token-telemetry boundaries and partition inclusion under PERF-BUDGET-001
 
 **Observed gap:** during SEF Stage 2.6B's read-only route qualification across

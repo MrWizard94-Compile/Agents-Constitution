@@ -26,6 +26,7 @@ def fixture():
                   "include": ["~ALL"], "exclude": ["refs/heads/main", f"refs/heads/{POLICY.REVIEW}"]}},
               "rules": [{"type": "creation"}]}
     effective = {"main": [{"type": "deletion", "ruleset_id": 456}], POLICY.REVIEW: [],
+                 POLICY.OBSOLETE: [{"type": "creation", "ruleset_id": 123}],
                  POLICY.PROBE: [{"type": "creation", "ruleset_id": 123}]}
     return repository, branches, detail, effective
 
@@ -40,7 +41,8 @@ class BranchPolicyTests(unittest.TestCase):
         self.assertEqual(POLICY.audit(*args), [])
 
     def test_third_branch_missing_main_duplicate_or_incomplete_listing_fails(self):
-        for branches in ([{"name": "main"}, {"name": "forgotten"}],
+        for branches in ([{"name": n} for n in ("main", "staging", "extra")],
+                         [{"name": "main"}, {"name": "codex/constitution-review"}], [{"name": "main"}, {"name": "forgotten"}],
                          [{"name": POLICY.REVIEW}], [{"name": "main"}] * 2,
                          [{"name": "main"}] * 100, [{}], None):
             with self.subTest(branches=branches):
@@ -95,7 +97,7 @@ class BranchPolicyTests(unittest.TestCase):
     def test_cli_never_confuses_outage_redaction_drift_and_success(self):
         repo, branches, detail, effective = fixture()
         listing = [{"name": POLICY.NAME, "id": detail["id"]}]
-        passing = [listing, detail, repo, branches, *effective.values()]
+        passing = [listing, detail, repo, branches, *(effective[n] for n in ("main", POLICY.REVIEW, POLICY.PROBE, POLICY.OBSOLETE))]
         drift = deepcopy(passing)
         drift[3].append({"name": "stale"})
         cases = ((passing, 0, "PASS:"), (drift, 1, "DRIFT:"),

@@ -83,7 +83,7 @@ fixture proves the live setting.
 
 ## Branch lifecycle and proposal review
 
-Keep `main` and at most one review branch, `codex/constitution-review`.
+Keep `main` and at most one review branch, `staging`.
 Use that slot serially and delete it after merge; another agent's task does
 not justify another remote branch. Before creating it, read
 [`GOV-CHANGE-001`](governance/EVOLUTION.md) and inspect existing work.

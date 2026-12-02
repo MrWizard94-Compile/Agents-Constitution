@@ -7,7 +7,7 @@ deployment, project lifecycle, or destructive cleanup.
 
 ### VCS-ATOMIC-001 — Coherent commits
 
-Use intention-revealing commits that leave their affected tree buildable.
+Every durable deliverable within the authorized task and canonical repository scope MUST be reviewed, validated, committed, pushed and verified at its exact remote SHA under SOP Stage 9. Use intention-revealing commits that leave their affected tree buildable.
 Stage exact paths, inspect the staged diff, and keep unrelated user changes
 out of the commit. Do not treat the workspace root as one monorepo when
 projects have independent Git roots.
@@ -23,9 +23,7 @@ Keep temporary files, caches, generated reports, credentials, and backup
 artifacts out of release commits unless they are intentionally versioned
 evidence. Inspect the package before publication.
 
-Respect the director's branch budget. Keep only the accepted default branch
-and the authorized active review branch unless an explicit exception names
-another branch and its retirement condition. Before creating a branch, fetch
+Only `main` and optional `staging` are permitted. Two branches is the absolute maximum. Before creating a branch, fetch
 and inventory existing branches and open PRs; reuse an available review slot
 or queue the proposal as an explicitly unaccepted artifact. Do not create a
 branch per agent, retry, continuation, or completed invocation indefinitely.
@@ -44,9 +42,11 @@ a local branch listing or deletion request alone does not prove cleanup.
 
 No reset, rebase, force-push, squash, or replacement of shared or unrelated
 history without explicit direction. Preserve dirty worktrees and unpublished
-commits. Use isolated branches and recoverable checkpoints for large changes.
+commits. Use the serial staging slot and recoverable checkpoints for large changes.
 
 ### VCS-INTEG-001 — Current base and combined integration
+
+For direct push and protected PR integration alike, match the reviewed source and current remote base to the proposed result and validate the combined changes before integration. Recheck the accepted tree afterward.
 
 A hosting provider's mergeable, clean or blocked flag is not evidence that
 a branch contains its base tip. Before calling a PR current, fetch that base

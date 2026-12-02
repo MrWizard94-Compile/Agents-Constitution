@@ -66,3 +66,10 @@ detect false assertions, or guarantee that every client loaded the SOP. Those
 claims require actual observation and review. Keep credentials and raw sensitive
 content out of records; a private reference can identify evidence without
 copying it. Runtime enforcement requires a separately tested host integration.
+
+For a completed Git publication stage, populate the top-level `publication`
+object with initial_sha, remote_sha, commit_sha, branch, commit_url, changed_files
+and open_pull_requests. Cite that URL in the candidate's publication evidence.
+At handoff fetch the destination and compare the full tree and name-only diff
+with the reviewed candidate and recorded inventory. Query all open PRs.
+The checker tests record consistency; independent review repeats the observations.
