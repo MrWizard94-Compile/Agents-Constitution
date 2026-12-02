@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.29.1 — 2026-12-02
+
+- Publish the reproducible closure assessment of 6.29.0 in docs/GIT-GOVERNANCE-CLOSURE-AUDIT.md. Runtime policy is unchanged.
+
 ## 6.29.0 — 2026-12-02 (candidate)
 
 - Require publication of durable authorized work, commit-pinned review, serial staging and zero open PRs at successful closeout. Audit both obsolete and arbitrary branch names.
