@@ -390,5 +390,33 @@ class DistributionTests(unittest.TestCase):
             SYNC.verify_target(target)
 
 
+    def test_verify_only_checks_canonical_equivalence_without_mutating_mirror(self):
+        base = {name: name.encode() for name in ("SKILL.md", "AGENTS.md", "SOP.md", "SOURCE.json", "VERSION")}
+        src = self.source(list(base))
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "mirror"
+            SYNC.sync_target(target, src, "6.0.0", COMMIT, base)
+            SYNC.verify_canonical_target(target, src, "6.0.0", COMMIT, base)
+            # Stale commit passes self-consistency verify_target() but MUST fail verify_canonical_target()
+            SYNC.verify_target(target)
+            with self.assertRaisesRegex(ValueError, "mirror revision drift"):
+                SYNC.verify_canonical_target(target, src, "6.0.0", "b" * 40, base)
+            # Extra/missing manifest file inventory MUST fail
+            reduced_payload = {k: v for k, v in base.items() if k != "VERSION"}
+            with self.assertRaisesRegex(ValueError, "file inventory differs"):
+                SYNC.verify_canonical_target(target, self.source(list(reduced_payload)), "6.0.0", COMMIT, reduced_payload)
+            # Unfinished journal MUST fail without deleting the journal
+            (target / SYNC.JOURNAL_NAME).mkdir()
+            with self.assertRaisesRegex(ValueError, "incomplete mirror transaction"):
+                SYNC.verify_canonical_target(target, src, "6.0.0", COMMIT, base)
+            self.assertTrue((target / SYNC.JOURNAL_NAME).is_dir())
+            (target / SYNC.JOURNAL_NAME).rmdir()
+            # CLI --verify-only succeeds on exact snapshot without calling sync_targets
+            with patch.object(sys, "argv", ["sync.py", "--verify-only", "--ref", COMMIT, str(target)]), \
+                 patch.object(SYNC, "resolve_commit", return_value=COMMIT), \
+                 patch.object(SYNC, "fetch_snapshot", return_value=(src, "6.0.0", base)), \
+                 patch.object(SYNC, "sync_targets", side_effect=AssertionError("verify-only must not write")):
+                self.assertEqual(SYNC.main(), 0)
+
 if __name__ == "__main__":
     unittest.main()
