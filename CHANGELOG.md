@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.2.0 — 2026-12-03
+
+Require shared-desktop installation checks to demonstrate preservation of existing sessions and files.
+
 ## 7.1.0 — 2026-12-03
 
 - Add `--verify-only` read-only canonical-equivalence verification to `distribution/sync.py` and document it in `GOV-MIRROR-001` (`governance/EVOLUTION.md`), checking installed mirror commit, version, exact `SOURCE.json` file inventory, canonical blob bytes, and absence of unfinished installer journals without mutating target directories.
