@@ -169,6 +169,8 @@ required live flow. For a game or mod, verify that the actual renderer,
 server tick, or GameTest world calls the shipped production function; a
 synthetic fixture outside the interactive entry is not runtime acceptance.
 
+On a shared desktop, installation and restart checks must preserve existing user sessions and data. Track the processes and temporary directories created by the check. Scope observation and cleanup to those instances, including on failure. When an existing instance prevents isolated execution, preserve it and report the conflict. Exercise the occupied-session and occupied-directory paths with disposable sentinels before relying on the check.
+
 ### TEST-REGRESSION-001 — Preserve the safety net
 
 Do not delete or weaken a valid test to make a build green. Flakiness is a

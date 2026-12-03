@@ -2,6 +2,10 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-03 — Preserve existing sessions during installation checks
+
+A desktop smoke test stopped processes by executable name and recursively erased its supplied destinations before launching. The testing rule now binds cleanup to resources created by the test. Run against a pre-existing instance and a marked directory, then check that both survive success and failure paths.
+
 ## 2026-12-03 — Add read-only canonical-equivalence mirror verification (`--verify-only`) under GOV-MIRROR-001
 
 **Observed gap:** during v7.0.0 workstation mirror synchronization and verification, `distribution/sync.py` exposed `verify_target(target)` which checks only manifest self-consistency (`file_sha256` against local bytes), allowing a stale `6.28.0` mirror or an incomplete manifest inventory to pass `verify_target()` without proving byte-exact equivalence against a target canonical commit SHA.
