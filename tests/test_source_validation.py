@@ -554,6 +554,23 @@ class SourceValidationTests(unittest.TestCase):
                 VALIDATOR.validate(target),
             )
 
+    def test_gov_mirror_001_guards_canonical_equivalence_verify_only(self):
+        evolution = (ROOT / "governance" / "EVOLUTION.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.mirror_verify_contract_errors(evolution), [])
+        for term in (
+            "manifest self-consistency alone does not prove canonical equivalence",
+            "distribution/sync.py --verify-only --ref",
+            "no unfinished installer journals",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(w) for w in term.split())
+                mutated, count = re.subn(pattern, "removed clause", evolution, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                self.assertIn(
+                    f"GOV-MIRROR-001 missing canonical-equivalence safeguard: {term}",
+                    VALIDATOR.mirror_verify_contract_errors(mutated),
+                )
+
     @staticmethod
     def quality_source():
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))

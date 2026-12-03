@@ -412,6 +412,30 @@ def workflow_contract_errors(root: Path) -> list[str]:
     return errors
 
 
+
+
+def mirror_verify_contract_errors(evolution: str) -> list[str]:
+    """Guard read-only canonical-equivalence mirror verification in GOV-MIRROR-001."""
+    section = re.search(
+        r"^## GOV-MIRROR-001\b.*?\n(.*?)(?=^## |\Z)",
+        evolution,
+        re.MULTILINE | re.DOTALL,
+    )
+    if section is None:
+        return ["GOV-MIRROR-001 section missing"]
+    normalized = " ".join(section.group(1).casefold().split())
+    required = (
+        "manifest self-consistency alone does not prove canonical equivalence",
+        "distribution/sync.py --verify-only --ref",
+        "no unfinished installer journals",
+    )
+    return [
+        f"GOV-MIRROR-001 missing canonical-equivalence safeguard: {term}"
+        for term in required
+        if term not in normalized
+    ]
+
+
 def validate(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     required = MINIMUM_MIRROR | {"README.md", "CHANGELOG.md", "evolution/LEDGER.md", "docs/ARCHITECTURE.md", "docs/SOURCE-INVENTORY.md"}
@@ -483,6 +507,7 @@ def validate(root: Path = ROOT) -> list[str]:
     errors.extend(completeness_contract_errors(agents, skill, sop))
     errors.extend(freeze_contract_errors(evolution, skill))
     errors.extend(review_slot_closeout_errors(evolution))
+    errors.extend(mirror_verify_contract_errors(evolution))
     errors.extend(subprocess_env_contract_errors((root / "law/SECURITY.md").read_text(encoding="utf-8-sig")))
     errors.extend(unread_input_contract_errors((root / "law/COLLABORATION.md").read_text(encoding="utf-8-sig")))
     errors.extend(cache_link_contract_errors((root / "law/SPECIALIST.md").read_text(encoding="utf-8-sig")))

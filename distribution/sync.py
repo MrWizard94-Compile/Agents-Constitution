@@ -472,12 +472,50 @@ def verify_target(target: Path) -> None:
             raise ValueError(f"mirror integrity mismatch: {rel}")
 
 
+def verify_canonical_target(target: Path, source: dict, version: str, commit: str,
+                            payload: dict[str, bytes]) -> None:
+    """Read-only check that an installed mirror equals the exact canonical snapshot."""
+    check_target_root(target)
+    if not target.is_dir():
+        raise ValueError(f"mirror target missing: {target}")
+    for marker in (PREPARING_NAME, JOURNAL_NAME):
+        candidate = target / marker
+        if candidate.exists() or candidate.is_symlink():
+            raise ValueError(f"incomplete mirror transaction at {target}: {marker}")
+    manifest_file = target / MANIFEST_NAME
+    if manifest_file.is_symlink() or not manifest_file.is_file():
+        raise ValueError(f"missing mirror provenance manifest: {manifest_file}")
+    provenance = json.loads(manifest_file.read_text(encoding="utf-8"))
+    if (provenance.get("generated") is not True
+            or provenance.get("canonical_repository") != DEFAULT_REPO
+            or provenance.get("canonical_url") != source.get("canonical_url")):
+        raise ValueError("invalid mirror provenance")
+    if provenance.get("source_commit") != commit or provenance.get("skill_version") != version:
+        raise ValueError(
+            f"mirror revision drift: have {provenance.get('skill_version')}@{provenance.get('source_commit')}, "
+            f"expected {version}@{commit}"
+        )
+    declared = provenance.get("file_sha256")
+    if not isinstance(declared, dict) or set(declared.keys()) != set(payload.keys()):
+        raise ValueError("mirror manifest file inventory differs from canonical SOURCE.json")
+    for rel, expected_bytes in payload.items():
+        installed_path = safe_target_file(target, rel)
+        if not installed_path.is_file():
+            raise ValueError(f"missing required mirror file: {rel}")
+        installed_bytes = installed_path.read_bytes()
+        canonical_digest = sha256(expected_bytes)
+        if sha256(installed_bytes) != declared[rel] or installed_bytes != expected_bytes or declared[rel] != canonical_digest:
+            raise ValueError(f"canonical equivalence mismatch: {rel}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("targets", nargs="*", help="mirror folders; defaults in SOURCE.json")
     parser.add_argument("--repo", default=DEFAULT_REPO)
     parser.add_argument("--ref", default="main")
-    parser.add_argument("--recover-only", action="store_true", help="recover an interrupted batch without network access; requires its original ordered targets")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--recover-only", action="store_true", help="recover an interrupted batch without network access; requires its original ordered targets")
+    mode.add_argument("--verify-only", action="store_true", help="verify installed mirrors read-only against the resolved canonical commit without mutating files")
     args = parser.parse_args()
     if args.repo != DEFAULT_REPO:
         parser.error("only the canonical repository is a source")
@@ -492,10 +530,15 @@ def main() -> int:
     targets = args.targets or source.get("default_mirror_paths", [])
     if not targets:
         parser.error("no mirror targets configured")
-    sync_targets([Path(candidate) for candidate in targets], source, version, commit, payload)
-    for candidate in targets:
-        target = Path(candidate)
-        print(f"Verified WPAI Constitution {version} ({commit[:12]}) -> {target.expanduser().absolute()}")
+    resolved_targets = normalized_targets([Path(candidate) for candidate in targets])
+    if args.verify_only:
+        for target in resolved_targets:
+            verify_canonical_target(target, source, version, commit, payload)
+            print(f"Verified canonical equivalence {version} ({commit[:12]}) -> {target}")
+        return 0
+    sync_targets(resolved_targets, source, version, commit, payload)
+    for target in resolved_targets:
+        print(f"Verified WPAI Constitution {version} ({commit[:12]}) -> {target}")
     return 0
 
 

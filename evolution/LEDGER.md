@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-03 — Add read-only canonical-equivalence mirror verification (`--verify-only`) under GOV-MIRROR-001
+
+**Observed gap:** during v7.0.0 workstation mirror synchronization and verification, `distribution/sync.py` exposed `verify_target(target)` which checks only manifest self-consistency (`file_sha256` against local bytes), allowing a stale `6.28.0` mirror or an incomplete manifest inventory to pass `verify_target()` without proving byte-exact equivalence against a target canonical commit SHA.
+
+**Meaningful change:** add `verify_canonical_target()` and `--verify-only` to `distribution/sync.py` plus structural requirements in `GOV-MIRROR-001` (`governance/EVOLUTION.md`), `tools/validate-source.py`, `tests/test_distribution.py`, and `tests/test_source_validation.py` so operators and reviewers can verify installed mirrors read-only against `--ref <SHA>` (source commit, skill version, exact `SOURCE.json` file set, canonical blob bytes, and absence of `.GENERATED-MIRROR-UNDO` / `.GENERATED-MIRROR-PREPARING` journals).
+
+**Falsification:** run `sync.py --verify-only --ref <v7.0.0-SHA>` against a self-consistent `6.28.0` mirror, a mirror with an unfinished `.GENERATED-MIRROR-UNDO` directory, or a mirror missing a `SOURCE.json` entry and verify it fails without mutating disk state; mutate any guarded `GOV-MIRROR-001` clause and verify `tools/validate-source.py` fails.
+
+**Boundary:** authored from frozen v7.0.0 (`69dc2ecd5a2f51fba244b470ea9cd9301ba79ac9`) following the v7.0.0 workstation mirror verification gate and propagated via `staging` after explicit Human Director authorization (`propagate v7.1.0 Constitution patch`); no protected rules changed and frozen v7.0.0 governed this invocation.
+
 ## 2026-12-02 — Close reproducible Git governance validation gaps
 
 The 6.29.0 closure audit demonstrated missing publication and malformed-rule false passes. Version 7.0.0 applies a major migration under the existing version policy. Preserve prior records under their frozen law. Future records bind scope exceptions and Git completion to separate evidence. Re-run the audit probes and remote comparison tests. Workstation rollout and independent acceptance require separate observations.

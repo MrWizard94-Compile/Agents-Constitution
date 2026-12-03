@@ -119,6 +119,12 @@ The old `agents-constitution` install is a compatibility entry only until
 the new skill is installed and verified; retire it through a recorded,
 recoverable migration.
 
+Manifest self-consistency alone does not prove canonical equivalence: use
+`distribution/sync.py --verify-only --ref <SHA>` to verify read-only that
+each installed mirror matches the exact canonical source commit, version,
+required file inventory, and canonical blob digests with no unfinished
+installer journals.
+
 ## GOV-ARCHIVE-001 — Historical sources
 
 The source inventory identifies SOUL, SOUL v2, modular AGENTS Constitution,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.1.0 — 2026-12-03
+
+- Add `--verify-only` read-only canonical-equivalence verification to `distribution/sync.py` and document it in `GOV-MIRROR-001` (`governance/EVOLUTION.md`), checking installed mirror commit, version, exact `SOURCE.json` file inventory, canonical blob bytes, and absence of unfinished installer journals without mutating target directories.
+
 ## 7.0.0 — 2026-12-02
 
 Migrate workflow records to schema 2, verify Git closeout remotely, distinguish destination acceptance and reject incomplete branch-rule evidence.
