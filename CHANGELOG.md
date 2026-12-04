@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.3.0 — 2026-12-04
+
+Audit product-repository branch names. `tools/check-branch-names.py --repo OWNER/NAME` fails when any remote branch is outside `main` and `staging`. It does not replace the constitution ruleset audit.
+
 ## 7.2.0 — 2026-12-03
 
 Require shared-desktop installation checks to demonstrate preservation of existing sessions and files.
