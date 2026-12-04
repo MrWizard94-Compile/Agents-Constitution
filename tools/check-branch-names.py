@@ -2,8 +2,9 @@
 """Fail when a repository has a branch other than main or staging.
 
 This is a read-only name audit. It does not create, delete, or merge refs
-and it does not inspect rulesets. The constitution repository's creation
-ruleset remains tools/check-branch-policy.py.
+and it does not inspect rulesets. Enforcement of deletion and the creation
+ruleset is tools/check-branch-budget.py. The constitution repository's
+creation ruleset remains tools/check-branch-policy.py.
 """
 from __future__ import annotations
 

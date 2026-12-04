@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.4.0 — 2026-12-04
+
+Audit product-repository branch-budget enforcement. `tools/check-branch-budget.py --repo OWNER/NAME` fails when automatic head-branch deletion is off or no active creation ruleset excludes exactly `refs/heads/main` and `refs/heads/staging` without bypass actors. Legal branch names remain a separate audit.
+
 ## 7.3.0 — 2026-12-04
 
 Audit product-repository branch names. `tools/check-branch-names.py --repo OWNER/NAME` fails when any remote branch is outside `main` and `staging`. It does not replace the constitution ruleset audit.
