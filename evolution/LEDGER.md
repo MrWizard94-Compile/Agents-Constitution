@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-04 — Require product repositories to enforce the two-name branch budget
+
+**Observed gap:** Composable Game Platform at `804e20c7c84e9bcd2dfda4c2c50d22943b287382` had only `main`, so `tools/check-branch-names.py` passed, while `delete_branch_on_merge` was false and no creation ruleset existed. A later ruleset, id `28766602`, excludes exactly `refs/heads/main` and `refs/heads/staging` with empty bypass actors, and automatic deletion is now enabled. The name audit still cannot see that gap or that fix. `tools/check-branch-policy.py` remains bound to this constitution repository.
+
+**Meaningful change:** `tools/check-branch-budget.py --repo OWNER/NAME` fails unless automatic head-branch deletion is enabled and an active branch ruleset includes `~ALL`, excludes exactly those two refs, contains only a creation restriction, and has no bypass actors. `VCS-CLEAN-001` now requires that audit. The name audit and the constitution ruleset audit are unchanged.
+
+**Falsification:** pass a repository object with `delete_branch_on_merge: false`, or an active ruleset whose exclude list is not exactly the two allowed refs, and require an error without calling the network. Pass deletion enabled plus one exact creation ruleset and require no error. A redacted ruleset or a failed hosting call is unverified, not a pass.
+
+**Boundary:** authored from frozen `e96632030651f81a8bd5afa23de92c9064e940c3` (skill 7.3.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-04 — Audit product repository branch names
 
 **Observed gap:** Composable Game Platform `main` at `35e061114be9b45c0615c0597e56f90aeea8d925` had thirteen additional remote branches and no ruleset. `VCS-CLEAN-001` already limited every repository to `main` and `staging`, but `tools/check-branch-policy.py` only audits `MrWizard94-Compile/Agents-Constitution` and requires that repository's creation ruleset. A product repository could violate the name budget with no machine-checkable audit.

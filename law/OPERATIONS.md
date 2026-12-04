@@ -28,7 +28,7 @@ and inventory existing branches and open PRs; reuse an available review slot
 or queue the proposal as an explicitly unaccepted artifact. Do not create a
 branch per agent, retry, continuation, or completed invocation indefinitely.
 
-A product repository is held to those same names. `python tools/check-branch-names.py --repo OWNER/NAME` reads the hosting API and fails when any branch name is outside `main` and `staging`. It does not require the constitution creation ruleset, and it does not create or delete refs. `tools/check-branch-policy.py` remains the ruleset audit for this constitution repository only. Skipping the name audit is not permission to keep another branch.
+A product repository is held to those same names. `python tools/check-branch-names.py --repo OWNER/NAME` reads the hosting API and fails when any branch name is outside `main` and `staging`. It does not require a creation ruleset, and it does not create or delete refs. Names that are already legal do not prove the budget is enforced. `python tools/check-branch-budget.py --repo OWNER/NAME` fails unless automatic head-branch deletion is enabled and an active branch ruleset excludes exactly `refs/heads/main` and `refs/heads/staging`, includes `~ALL`, contains only a creation restriction, and has no bypass actors. It does not list or delete refs. `tools/check-branch-policy.py` remains the ruleset audit for this constitution repository only. Skipping either product audit is not permission to keep another branch or to leave creation unrestricted.
 
 After merge, retire the completed remote branch and stale local references.
 Before retiring an unmerged branch, preserve its exact tip and unique work in
