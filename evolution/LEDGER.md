@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-04 — Audit product repository branch names
+
+**Observed gap:** Composable Game Platform `main` at `35e061114be9b45c0615c0597e56f90aeea8d925` had thirteen additional remote branches and no ruleset. `VCS-CLEAN-001` already limited every repository to `main` and `staging`, but `tools/check-branch-policy.py` only audits `MrWizard94-Compile/Agents-Constitution` and requires that repository's creation ruleset. A product repository could violate the name budget with no machine-checkable audit.
+
+**Meaningful change:** `tools/check-branch-names.py --repo OWNER/NAME` reads branch names from the hosting API and fails on any name outside `main` and `staging`. `VCS-CLEAN-001` now points at that audit and states that skipping it is not permission to keep another branch. The constitution ruleset audit is unchanged.
+
+**Falsification:** pass `["main", "feature/example"]` to `unexpected_branches` and require the feature name in the error. Pass `["main"]` and `["staging", "main"]` and require no error. A network failure or a malformed listing is a failure, not a pass.
+
+**Boundary:** authored from frozen `1209320313d5fede5bffa3fbb05a4fd2b8b24c97` (skill 7.2.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-03 — Preserve existing sessions during installation checks
 
 A desktop smoke test stopped processes by executable name and recursively erased its supplied destinations before launching. The testing rule now binds cleanup to resources created by the test. Run against a pre-existing instance and a marked directory, then check that both survive success and failure paths.
