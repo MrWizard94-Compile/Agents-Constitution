@@ -321,6 +321,12 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
         ("law/ENGINEERING.md", "ENG-FW-001"): (
             "actual resolver order", "earlier layer", "initial load and explicit reload",
             "positive repair marker", "preserving unrelated diagnostics"),
+        ("law/ENGINEERING.md", "TEST-OBSERVE-001"): (
+            "cause is identified", "fails if that cause returns",
+            "later successful repetition of the same check does not close",
+            "another machine, operating system, or ci runner does not close",
+            "raising a timeout, dropping the assertion, or retrying until green is not identification",
+        ),
         ("law/ENGINEERING.md", "TEST-QUALITY-001"): (
             "named quantity through the shipped production type or path", "contract's units",
             "payload bytes from index nodes", "absent-or-zero payload buffer",
@@ -363,7 +369,7 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
         errors.extend(f"{rule} reviewed safeguard missing: {phrase}"
                       for phrase in phrases if phrase not in normalized)
     sop = " ".join((root / "SOP.md").read_text(encoding="utf-8-sig").casefold().split())
-    for rule in ("mig-verify-001", "test-quality-001", "rel-harden-001", "vcs-integ-001"):
+    for rule in ("mig-verify-001", "test-quality-001", "test-observe-001", "rel-harden-001", "vcs-integ-001"):
         if rule not in sop:
             errors.append(f"SOP.md missing reviewed evidence route: {rule.upper()}")
     return errors
