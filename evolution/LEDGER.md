@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-05 — A different entry point does not close an observation
+
+**Observed gap:** Composable Game Platform's Windows and macOS studio browser jobs can be green while the Node isolate timeout, or the Node JavaScript activation refusal, is a different process. `TEST-OBSERVE-001` already says another machine or CI runner does not close an observation. It does not say that a pass through a different entry point, process, or backend leaves the other observation open.
+
+**Meaningful change:** The rule, the stage-7 audit paragraph, and `tools/validate-source.py` now reject a copy that drops "a pass of a different entry point, process, or backend does not close an observation about another."
+
+**Falsification:** delete that sentence from `TEST-OBSERVE-001` and require `tools/validate-source.py` to fail. A green browser job still does not close a Node worker timeout.
+
+**Boundary:** authored from frozen `aaf6c92305b69909190bfe76c113b0c39fb54e7a` (skill 7.5.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-04 — A later pass does not close an observed failure
 
 **Observed gap:** Composable Game Platform worker startup on Windows stopped with `Time limit exceeded. The isolate was stopped.` A later green run of the same activation was not evidence that the timeout was fixed. `TEST-REGRESSION-001` forbids weakening a test to obtain green, and it calls flakiness a defect. It does not say that a subsequent pass, including on another machine, leaves the earlier observation open until the cause is identified and covered.

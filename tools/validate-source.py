@@ -325,6 +325,7 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "cause is identified", "fails if that cause returns",
             "later successful repetition of the same check does not close",
             "another machine, operating system, or ci runner does not close",
+            "a pass of a different entry point, process, or backend does not close an observation about another",
             "raising a timeout, dropping the assertion, or retrying until green is not identification",
         ),
         ("law/ENGINEERING.md", "TEST-QUALITY-001"): (
