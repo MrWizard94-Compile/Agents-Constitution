@@ -174,6 +174,10 @@ Reconcile the evidence against the original quality profile and changed scope.
 Investigate contradictions and review-tool findings against the current tree;
 withdraw unsupported claims. A percentage, green badge, or polished artifact
 is not a substitute for evidence about the intended use.
+A later successful repetition of the same check does not close an earlier
+observed timeout, race, leaked or stranded resource, failed cleanup, or
+non-deterministic stop (`TEST-OBSERVE-001`). Another machine or a green CI
+job is the same kind of repetition.
 A human approval of terms or an adaptation does not close a trial, demo or
 live-consumer gate, and the reverse also holds (`REL-HARDEN-001`).
 

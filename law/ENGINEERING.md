@@ -183,6 +183,23 @@ CI jobs are potential regressions. Explain each intentional change against
 the approved contract and use an independent oracle for critical behavior.
 An all-green suite with a weakened safety net is not a pass.
 
+### TEST-OBSERVE-001 — A later pass does not close an observed failure
+
+An observed failure stays open until its cause is identified and a check
+fails if that cause returns. The observation includes a timeout, a race, a
+leaked or stranded resource, a failed cleanup, and a non-deterministic stop.
+It also includes a check that failed and then passed with no change that
+addresses the cause.
+
+A later successful repetition of the same check does not close that
+observation. A pass on another machine, operating system, or CI runner does
+not close it either. Raising a timeout, dropping the assertion, or retrying
+until green is not identification of the cause.
+
+`TEST-REGRESSION-001` still owns quarantine and the safety net. This rule
+does not forbid a retry after the cause is fixed and the failing scenario
+is covered. The retry is not the proof. The covering check is.
+
 ## Documentation
 
 ### DOC-SYNC-001 — Same-change documentation

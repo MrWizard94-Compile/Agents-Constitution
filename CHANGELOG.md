@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.5.0 — 2026-12-04
+
+An observed timeout, race, leaked resource, failed cleanup, or non-deterministic stop stays open until its cause is identified and a check fails if that cause returns. A later green repetition, including on another machine or CI runner, does not close it (`TEST-OBSERVE-001`).
+
 ## 7.4.0 — 2026-12-04
 
 Audit product-repository branch-budget enforcement. `tools/check-branch-budget.py --repo OWNER/NAME` fails when automatic head-branch deletion is off or no active creation ruleset excludes exactly `refs/heads/main` and `refs/heads/staging` without bypass actors. Legal branch names remain a separate audit.

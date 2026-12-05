@@ -20,6 +20,25 @@ class SourceValidationTests(unittest.TestCase):
     def test_current_source_valid(self):
         self.assertEqual(VALIDATOR.validate(ROOT), [])
 
+    def test_test_observe_001_keeps_a_later_pass_from_closing_an_observation(self):
+        engineering = (ROOT / "law" / "ENGINEERING.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.reviewed_evidence_contract_errors(ROOT), [])
+        term = "later successful repetition of the same check does not close"
+        pattern = r"\s+".join(re.escape(word) for word in term.split())
+        mutated, count = re.subn(pattern, "removed safeguard", engineering, flags=re.IGNORECASE)
+        self.assertGreater(count, 0)
+        target = ROOT / "law" / "ENGINEERING.md"
+        original = target.read_text(encoding="utf-8")
+        target.write_text(mutated, encoding="utf-8")
+        try:
+            errors = VALIDATOR.reviewed_evidence_contract_errors(ROOT)
+        finally:
+            target.write_text(original, encoding="utf-8")
+        self.assertIn(
+            "TEST-OBSERVE-001 reviewed safeguard missing: later successful repetition of the same check does not close",
+            errors,
+        )
+
     def test_craft_rule_rejects_missing_or_self_certified_oracle(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertEqual(VALIDATOR.craft_contract_errors(agents), [])

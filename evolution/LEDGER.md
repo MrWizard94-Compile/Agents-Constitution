@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-04 — A later pass does not close an observed failure
+
+**Observed gap:** Composable Game Platform worker startup on Windows stopped with `Time limit exceeded. The isolate was stopped.` A later green run of the same activation was not evidence that the timeout was fixed. `TEST-REGRESSION-001` forbids weakening a test to obtain green, and it calls flakiness a defect. It does not say that a subsequent pass, including on another machine, leaves the earlier observation open until the cause is identified and covered.
+
+**Meaningful change:** `TEST-OBSERVE-001` in `law/ENGINEERING.md` keeps that observation open until the cause is identified and a check fails if the cause returns. A later successful repetition, another operating system, or a green CI job does not close it. Raising a timeout, dropping the assertion, or retrying until green is not identification. `SOP.md` stage 7 routes reviewers to the rule. `tools/validate-source.py` rejects a copy of the section that drops those clauses.
+
+**Falsification:** delete "a later successful repetition of the same check does not close" from `TEST-OBSERVE-001` and require `tools/validate-source.py` to fail. A test that records only a subsequent pass, with no cause and no check that fails if the cause returns, does not close the earlier observation.
+
+**Boundary:** authored from frozen `f0cfa590719718d307bb9a5a814915021f2cc479` (skill 7.4.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-04 — Require product repositories to enforce the two-name branch budget
 
 **Observed gap:** Composable Game Platform at `804e20c7c84e9bcd2dfda4c2c50d22943b287382` had only `main`, so `tools/check-branch-names.py` passed, while `delete_branch_on_merge` was false and no creation ruleset existed. A later ruleset, id `28766602`, excludes exactly `refs/heads/main` and `refs/heads/staging` with empty bypass actors, and automatic deletion is now enabled. The name audit still cannot see that gap or that fix. `tools/check-branch-policy.py` remains bound to this constitution repository.
