@@ -39,6 +39,22 @@ class SourceValidationTests(unittest.TestCase):
             errors,
         )
 
+    def test_test_observe_001_rejects_a_different_entry_point_as_proof(self):
+        engineering = (ROOT / "law" / "ENGINEERING.md").read_text(encoding="utf-8")
+        term = "a pass of a different entry point, process, or backend does not close an observation about another"
+        self.assertIn(term, engineering.casefold())
+        target = ROOT / "law" / "ENGINEERING.md"
+        original = target.read_text(encoding="utf-8")
+        target.write_text(original.replace("A pass of a different entry point, process, or backend does not close an observation about another", "removed safeguard"), encoding="utf-8")
+        try:
+            errors = VALIDATOR.reviewed_evidence_contract_errors(ROOT)
+        finally:
+            target.write_text(original, encoding="utf-8")
+        self.assertIn(
+            "TEST-OBSERVE-001 reviewed safeguard missing: " + term,
+            errors,
+        )
+
     def test_craft_rule_rejects_missing_or_self_certified_oracle(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertEqual(VALIDATOR.craft_contract_errors(agents), [])

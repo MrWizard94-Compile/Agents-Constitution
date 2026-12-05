@@ -193,8 +193,8 @@ addresses the cause.
 
 A later successful repetition of the same check does not close that
 observation. A pass on another machine, operating system, or CI runner does
-not close it either. Raising a timeout, dropping the assertion, or retrying
-until green is not identification of the cause.
+not close it either. A pass of a different entry point, process, or backend does not close an observation about another. Raising a timeout, dropping the
+assertion, or retrying until green is not identification of the cause.
 
 `TEST-REGRESSION-001` still owns quarantine and the safety net. This rule
 does not forbid a retry after the cause is fixed and the failing scenario

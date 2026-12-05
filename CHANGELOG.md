@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.5.1 — 2026-12-05
+
+`TEST-OBSERVE-001` now says a pass of a different entry point, process, or backend does not close an observation about another. A green browser studio does not close a Node worker timeout, and the reverse is also open.
+
 ## 7.5.0 — 2026-12-04
 
 An observed timeout, race, leaked resource, failed cleanup, or non-deterministic stop stays open until its cause is identified and a check fails if that cause returns. A later green repetition, including on another machine or CI runner, does not close it (`TEST-OBSERVE-001`).

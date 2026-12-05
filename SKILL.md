@@ -7,7 +7,7 @@ description: >
   Each top-level call must produce one meaningful Constitution improvement.
 metadata:
   short-description: "Apply and evolve WPAI Constitution"
-  skill-version: "7.5.0"
+  skill-version: "7.5.1"
   canonical-source: "MrWizard94-Compile/Agents-Constitution"
 ---
 

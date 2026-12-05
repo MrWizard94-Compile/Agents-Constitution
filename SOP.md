@@ -177,7 +177,8 @@ is not a substitute for evidence about the intended use.
 A later successful repetition of the same check does not close an earlier
 observed timeout, race, leaked or stranded resource, failed cleanup, or
 non-deterministic stop (`TEST-OBSERVE-001`). Another machine or a green CI
-job is the same kind of repetition.
+job is the same kind of repetition. A pass of a different entry point,
+process, or backend does not close an observation about another.
 A human approval of terms or an adaptation does not close a trial, demo or
 live-consumer gate, and the reverse also holds (`REL-HARDEN-001`).
 
