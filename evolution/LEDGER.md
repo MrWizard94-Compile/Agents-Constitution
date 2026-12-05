@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-05 — A later command does not hide an earlier failure
+
+**Observed gap:** Composable Game Platform foundations run 47536298464 marked the Windows studio job successful. Its log still contained a timeout from `scripts/check-studio.ts:239`. The shell continued, a later command exited 0, and that exit became the step result. `TEST-OBSERVE-001` already says another machine or another entry point does not close an observation. It does not say a later command in the same step is not that observation's pass.
+
+**Meaningful change:** The rule now states that a later command in the same step does not close an earlier non-zero exit. `tools/validate-source.py` rejects a copy of the section that drops that sentence. `SOP.md` stage 7 repeats it.
+
+**Falsification:** delete "a later command in the same step does not close an earlier non-zero exit" from `TEST-OBSERVE-001` and require `tools/validate-source.py` to fail. A green step whose log shows an earlier non-zero exit does not close that exit.
+
+**Boundary:** authored from frozen `a01e88dd529f4cec905aeefb7f94f6e218bcc630` (skill 7.5.1). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-05 — A different entry point does not close an observation
 
 **Observed gap:** Composable Game Platform's Windows and macOS studio browser jobs can be green while the Node isolate timeout, or the Node JavaScript activation refusal, is a different process. `TEST-OBSERVE-001` already says another machine or CI runner does not close an observation. It does not say that a pass through a different entry point, process, or backend leaves the other observation open.

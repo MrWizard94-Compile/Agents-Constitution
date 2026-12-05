@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.5.2 — 2026-12-05
+
+A job step that keeps running after a non-zero command does not close that failure. A later command in the same step is not proof the earlier command passed (`TEST-OBSERVE-001`).
+
 ## 7.5.1 — 2026-12-05
 
 `TEST-OBSERVE-001` now says a pass of a different entry point, process, or backend does not close an observation about another. A green browser studio does not close a Node worker timeout, and the reverse is also open.

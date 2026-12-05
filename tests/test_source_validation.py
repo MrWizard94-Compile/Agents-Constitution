@@ -55,6 +55,19 @@ class SourceValidationTests(unittest.TestCase):
             errors,
         )
 
+    def test_test_observe_001_rejects_a_later_command_as_proof(self):
+        engineering = (ROOT / "law" / "ENGINEERING.md").read_text(encoding="utf-8")
+        term = "a later command in the same step does not close an earlier non-zero exit"
+        self.assertIn(term, engineering.casefold())
+        target = ROOT / "law" / "ENGINEERING.md"
+        original = target.read_text(encoding="utf-8")
+        target.write_text(original.replace("A later command in the same step does not close an earlier non-zero exit. ", ""), encoding="utf-8")
+        try:
+            errors = VALIDATOR.reviewed_evidence_contract_errors(ROOT)
+        finally:
+            target.write_text(original, encoding="utf-8")
+        self.assertIn("TEST-OBSERVE-001 reviewed safeguard missing: " + term, errors)
+
     def test_craft_rule_rejects_missing_or_self_certified_oracle(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertEqual(VALIDATOR.craft_contract_errors(agents), [])
