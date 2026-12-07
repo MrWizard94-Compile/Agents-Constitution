@@ -24,7 +24,12 @@ used with a visible degraded-sync note.
 
 Binding text MUST be read **byte-exact** from the frozen revision: a Git
 checkout of that SHA confirmed with `tools/check-frozen-load.py --sha <SHA>`,
-or a hash-verified `distribution/sync.py` snapshot. Web-page converters,
+or a hash-verified `distribution/sync.py` snapshot. Where a consumer pins an
+immutable historical commit in a local Git clone whose `HEAD` has moved on
+without creating a temporary detached worktree, `tools/check-frozen-load.py --sha <SHA> --from-git`
+verifies that exact commit object and all `SOURCE.json` `mirror_files` blobs
+directly from Git objects (and callers must then read binding files from that
+verified `<SHA>` object, not the moved worktree). Web-page converters,
 search snippets, and other summarizing or model-relayed readers can help
 resolve the SHA or locate a file, but their output is orientation, not law:
 it may paraphrase or truncate without any visible sign. If only such a reader

@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.7.0 — 2026-12-07
+
+`GOV-FREEZE-001` (`governance/EVOLUTION.md`) and `tools/check-frozen-load.py` now provide `--from-git` mode (`python tools/check-frozen-load.py --sha <SHA> --from-git`) so downstream repositories pinned to an immutable ancestor commit can verify the commit and all `SOURCE.json` `mirror_files` blobs directly from Git objects without detaching `HEAD` or spawning a temporary worktree.
+
 ## 7.6.0 — 2026-12-07
 
 `VCS-CLEAN-001` and `tools/check-branch-names.py` now provide `--closeout` mode (`python tools/check-branch-names.py --repo OWNER/NAME --closeout`) to fail if an unretired `staging` branch or any branch other than `main` remains after closeout.
