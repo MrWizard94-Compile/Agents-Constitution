@@ -14,19 +14,22 @@ import subprocess
 import sys
 
 ALLOWED = {"main", "staging"}
+CLOSEOUT_ALLOWED = {"main"}
 
 
-def unexpected_branches(names: object) -> list[str]:
+def unexpected_branches(names: object, *, closeout: bool = False) -> list[str]:
     """Return human-readable errors for a branch-name list."""
     if (not isinstance(names, list) or len(names) >= 100
             or any(not isinstance(name, str) or not name or name != name.strip() for name in names)
             or len(names) != len(set(names))):
         return ["branch listing is invalid or incomplete"]
-    extra = sorted(set(names) - ALLOWED)
+    allowed = CLOSEOUT_ALLOWED if closeout else ALLOWED
+    extra = sorted(set(names) - allowed)
+    label = "closeout requires main only; unretired branch names" if closeout else "unexpected branch names"
     if "main" not in names:
-        return ["default listing must include main", *([f"unexpected branch names: {', '.join(extra)}"] if extra else [])]
+        return ["default listing must include main", *([f"{label}: {', '.join(extra)}"] if extra else [])]
     if extra:
-        return [f"unexpected branch names: {', '.join(extra)}"]
+        return [f"{label}: {', '.join(extra)}"]
     return []
 
 
@@ -48,16 +51,24 @@ def fetch_names(repository: str) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit a repository's branch names.")
     parser.add_argument("--repo", required=True, help="owner/name")
+    parser.add_argument(
+        "--closeout",
+        action="store_true",
+        help="require only main (reject unretired staging or extra branches at closeout)",
+    )
     args = parser.parse_args()
     try:
-        errors = unexpected_branches(fetch_names(args.repo))
+        errors = unexpected_branches(fetch_names(args.repo), closeout=args.closeout)
     except (OSError, subprocess.SubprocessError, ValueError, json.JSONDecodeError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
     if errors:
         print("FAIL: " + "; ".join(errors), file=sys.stderr)
         return 1
-    print(f"PASS: {args.repo} has only main and optional staging")
+    if args.closeout:
+        print(f"PASS: {args.repo} has only main (closeout clean)")
+    else:
+        print(f"PASS: {args.repo} has only main and optional staging")
     return 0
 
 

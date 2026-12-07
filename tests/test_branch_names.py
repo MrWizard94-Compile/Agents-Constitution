@@ -24,3 +24,21 @@ class BranchNameTests(unittest.TestCase):
         self.assertTrue(NAMES.unexpected_branches(["staging"]))
         self.assertTrue(NAMES.unexpected_branches(["main", "main"]))
         self.assertTrue(NAMES.unexpected_branches("main"))
+
+    def test_closeout_allows_only_main(self):
+        self.assertEqual(NAMES.unexpected_branches(["main"], closeout=True), [])
+        errors = NAMES.unexpected_branches(["main", "staging"], closeout=True)
+        self.assertEqual(errors, ["closeout requires main only; unretired branch names: staging"])
+        extra = NAMES.unexpected_branches(["main", "staging", "feature/x"], closeout=True)
+        self.assertEqual(
+            extra,
+            ["closeout requires main only; unretired branch names: feature/x, staging"],
+        )
+        missing_main = NAMES.unexpected_branches(["staging"], closeout=True)
+        self.assertEqual(
+            missing_main,
+            [
+                "default listing must include main",
+                "closeout requires main only; unretired branch names: staging",
+            ],
+        )
