@@ -127,6 +127,33 @@ class FrozenLoadTests(unittest.TestCase):
             self.assertIn("FAIL:", failed.stdout)
             self.assertNotIn("LOADER", failed.stdout)
 
+    def test_from_git_verifies_ancestor_commit_even_when_head_moves_and_worktree_is_dirty(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, frozen_sha = self.make_repo(Path(temporary), version="7.6.0")
+            (root / "later.md").write_text("later\n", encoding="utf-8")
+            run_git(root, "add", "-A")
+            run_git(root, "commit", "-q", "-m", "later")
+            (root / "AGENTS.md").write_bytes(b"dirty working tree\n")
+
+            self.assertEqual(FROZEN.verify_git_commit(root, frozen_sha), [])
+            loader = Path(temporary) / "running-SKILL.md"
+            loader.write_text(skill_text("7.6.0"), encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = FROZEN.main(["--sha", frozen_sha, "--root", str(root), "--from-git", "--loader", str(loader)])
+            self.assertEqual(code, 0)
+            self.assertIn("git-object frozen revision", output.getvalue())
+            self.assertIn("2 binding blobs verified", output.getvalue())
+            self.assertIn("matches frozen law 7.6.0", output.getvalue())
+
+    def test_from_git_rejects_short_missing_or_incomplete_revisions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, sha = self.make_repo(Path(temporary), listed=("SKILL.md", "law/ABSENT.md"))
+            self.assertIn("full lowercase 40-hex", FROZEN.verify_git_commit(root, sha[:12])[0])
+            self.assertIn("commit not found in Git objects", FROZEN.verify_git_commit(root, "b" * 40)[0])
+            self.assertIn("binding file absent from frozen revision: law/ABSENT.md",
+                          FROZEN.verify_git_commit(root, sha))
+
 
 if __name__ == "__main__":
     unittest.main()

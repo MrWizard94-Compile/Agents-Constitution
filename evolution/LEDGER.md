@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-07 — Support `--from-git` frozen-commit verification in `tools/check-frozen-load.py`
+
+**Observed gap:** Downstream repositories that pin a specific `Agents-Constitution` commit (for example `Aether` via `tools/constitution-pin.txt`) could not run `tools/check-frozen-load.py --sha <PIN>` against a local clone once `Agents-Constitution` `main` advanced without detaching `HEAD` or creating and cleaning up a temporary `git worktree` (and failing mid-run risked stranding temporary worktree directories or colliding with `.gitignore`/concurrent runs). `GOV-FREEZE-001` already reads `SOURCE.json` from `<sha>:SOURCE.json` inside `read_source`, yet `verify_checkout` rejected every commit except worktree `HEAD`.
+
+**Meaningful change:** Added `verify_git_commit(root, sha)` and CLI flag `--from-git` to `tools/check-frozen-load.py` (sharing `_read_manifest_blobs` validation for `safe_relative`, object existence, and `git cat-file -t == blob`), documented `--from-git` additively under `GOV-FREEZE-001` in `governance/EVOLUTION.md` (with the explicit requirement to read binding bytes from `<SHA>` rather than the moved worktree), and added unit tests in `tests/test_frozen_load.py` covering ancestor commits after `HEAD` moves and worktree edits plus invalid/missing blobs.
+
+**Falsification:** Advance a test repo past an ancestor commit `frozen_sha` and run `tools/check-frozen-load.py --sha <frozen_sha> --from-git` (must exit 0 when all `mirror_files` blobs exist at `<frozen_sha>`), then delete a listed `mirror_files` blob from `frozen_sha` or pass a 12-char/non-existent SHA and verify non-zero exit with explicit failure output.
+
+**Boundary:** authored from frozen `ea190eeae7bde53815e89634181f7eb6ddf7d45a` (skill 7.6.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-07 — Reject unretired `staging` branches in `tools/check-branch-names.py --closeout`
 
 **Observed gap:** During serial-staging closeout audits on external product repositories (such as `MrWizard94-Compile/Aether`), `tools/check-branch-names.py --repo OWNER/NAME` allowed `main` and `staging` equally because `staging` is valid while work is in flight. At closeout, `VCS-CLEAN-001` requires retiring `staging`, yet there was no read-only closeout switch in `check-branch-names.py` to fail specifically when `staging` was forgotten and left open on the remote.
