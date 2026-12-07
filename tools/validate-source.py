@@ -342,6 +342,12 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "each named acceptance action is its own evidence unit",
             "evidence of that action and its observable result",
             "another path does not satisfy the action", "do not close a migration gate on the sibling token"),
+        ("law/OPERATIONS.md", "MIG-CLEAN-001"): (
+            "verify commit reachability and repository visibility against the live hosting api",
+            "inventory gitignored non-reproducible user data, credentials, and sibling or detached worktrees",
+            "keep secrets off-remote in a private local vault",
+            "checksum-verify oversized non-reproducible assets",
+            "confirm exact remote shas and archive digests prior to deletion"),
         ("law/OPERATIONS.md", "OPS-DEL-002"): (
             "a displayed excerpt is not a complete replacement file", "complete workspace file",
             "including definitions and tests outside the edited region", "intentionally authorized deletion"),

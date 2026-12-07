@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.5.3 — 2026-12-07
+
+`MIG-CLEAN-001` now requires pre-deletion backup verification against the live hosting API (reachability and visibility), inventorying gitignored user data, credentials, and sibling/detached worktrees inside clean trees, vaulting secrets off-remote, and confirming exact remote SHAs and archive digests prior to deletion.
+
 ## 7.5.2 — 2026-12-05
 
 A job step that keeps running after a non-zero command does not close that failure. A later command in the same step is not proof the earlier command passed (`TEST-OBSERVE-001`).

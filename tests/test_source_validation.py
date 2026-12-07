@@ -619,6 +619,29 @@ class SourceValidationTests(unittest.TestCase):
                     VALIDATOR.mirror_verify_contract_errors(mutated),
                 )
 
+    def test_mig_clean_001_guards_pre_deletion_backup_verification(self):
+        operations = (ROOT / "law" / "OPERATIONS.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.reviewed_evidence_contract_errors(ROOT), [])
+        for term in (
+            "verify commit reachability and repository visibility against the live hosting api",
+            "inventory gitignored non-reproducible user data, credentials, and sibling or detached worktrees",
+            "keep secrets off-remote in a private local vault",
+            "checksum-verify oversized non-reproducible assets",
+            "confirm exact remote shas and archive digests prior to deletion",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(w) for w in term.split())
+                mutated, count = re.subn(pattern, "removed safeguard", operations, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                target = ROOT / "law" / "OPERATIONS.md"
+                original = target.read_text(encoding="utf-8")
+                target.write_text(mutated, encoding="utf-8")
+                try:
+                    errors = VALIDATOR.reviewed_evidence_contract_errors(ROOT)
+                finally:
+                    target.write_text(original, encoding="utf-8")
+                self.assertIn(f"MIG-CLEAN-001 reviewed safeguard missing: {term}", errors)
+
     @staticmethod
     def quality_source():
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))

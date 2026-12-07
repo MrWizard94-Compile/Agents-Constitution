@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-07 — Require live API reachability, visibility, worktree, secret, and digest verification before deleting backed-up directories
+
+**Observed gap:** During a full workstation backup and disk cleanup, `MIG-CLEAN-001` required preserving unique content before deletion, but did not address four real failure modes encountered at scale: (1) local tracking refs and registry docs (`PROJECT-REGISTRY.md`) claiming private visibility while a root repository was actually public on GitHub or diverged from remote branches, (2) clean (`dirty=0`) Git repositories and workspace trees holding gitignored credentials (`.env`, `.npmrc`, key files), large non-reproducible data (`>100 MB`), or dirty sibling worktrees, (3) secrets risking exposure if auto-pushed to newly created remote repositories, and (4) deleting local trees without verifying exact remote SHAs and archive SHA-256 digests.
+
+**Meaningful change:** `MIG-CLEAN-001` in `law/OPERATIONS.md` now requires live hosting API verification of commit reachability and repository visibility, explicit inventory of gitignored non-reproducible user data, credentials, and sibling/detached worktrees, off-remote vaulting of secrets plus checksum verification of oversized non-reproducible assets at a director-authorized archive destination, and confirmation of exact remote SHAs and archive digests prior to deletion. `tools/validate-source.py` and `tests/test_source_validation.py` guard these clauses against accidental removal.
+
+**Falsification:** Remove any of the five `MIG-CLEAN-001` pre-deletion backup verification clauses from `law/OPERATIONS.md` and verify `tools/validate-source.py` and `test_mig_clean_001_guards_pre_deletion_backup_verification` fail.
+
+**Boundary:** authored from frozen `087717b0f06d01fc41cdf01b18490817964e24f2` (skill 7.5.2). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-05 — A later command does not hide an earlier failure
 
 **Observed gap:** Composable Game Platform foundations run 47536298464 marked the Windows studio job successful. Its log still contained a timeout from `scripts/check-studio.ts:239`. The shell continued, a later command exited 0, and that exit became the step result. `TEST-OBSERVE-001` already says another machine or another entry point does not close an observation. It does not say a later command in the same step is not that observation's pass.
