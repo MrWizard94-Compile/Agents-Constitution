@@ -122,6 +122,14 @@ project copy, update its pointer and verify behavior before removing the old
 pack. Do not follow links or recursively delete a broad workspace target.
 Record what was removed and how to recover it.
 
+Before deleting a local repository or workspace after backup, verify commit
+reachability and repository visibility against the live hosting API rather than
+local tracking refs or stale docs, inventory gitignored non-reproducible user
+data, credentials, and sibling or detached worktrees inside clean trees, keep
+secrets off-remote in a private local vault and checksum-verify oversized
+non-reproducible assets at a director-authorized archive destination, and
+confirm exact remote SHAs and archive digests prior to deletion.
+
 Before declaring project adoption complete, inspect every consumer of the
 retired pack—not only `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`: CI jobs, build/generator scripts, manifests,
 format exclusions, active verification commands, product UI routes, agent
