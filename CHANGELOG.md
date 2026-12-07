@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.6.0 — 2026-12-07
+
+`VCS-CLEAN-001` and `tools/check-branch-names.py` now provide `--closeout` mode (`python tools/check-branch-names.py --repo OWNER/NAME --closeout`) to fail if an unretired `staging` branch or any branch other than `main` remains after closeout.
+
 ## 7.5.3 — 2026-12-07
 
 `MIG-CLEAN-001` now requires pre-deletion backup verification against the live hosting API (reachability and visibility), inventorying gitignored user data, credentials, and sibling/detached worktrees inside clean trees, vaulting secrets off-remote, and confirming exact remote SHAs and archive digests prior to deletion.

@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-07 — Reject unretired `staging` branches in `tools/check-branch-names.py --closeout`
+
+**Observed gap:** During serial-staging closeout audits on external product repositories (such as `MrWizard94-Compile/Aether`), `tools/check-branch-names.py --repo OWNER/NAME` allowed `main` and `staging` equally because `staging` is valid while work is in flight. At closeout, `VCS-CLEAN-001` requires retiring `staging`, yet there was no read-only closeout switch in `check-branch-names.py` to fail specifically when `staging` was forgotten and left open on the remote.
+
+**Meaningful change:** Added `--closeout` (`CLOSEOUT_ALLOWED = {"main"}`) to `tools/check-branch-names.py`, added `test_closeout_allows_only_main` in `tests/test_branch_names.py` covering `main`-only pass and `staging`/extra-branch refusal, and documented `--closeout` in `law/OPERATIONS.md` (`VCS-CLEAN-001`) without altering or weakening any existing clause.
+
+**Falsification:** Pass `["main", "staging"]` to `unexpected_branches(..., closeout=True)` or run `tools/check-branch-names.py --repo OWNER/NAME --closeout` while `staging` exists on the remote and verify both fail non-zero naming `staging`.
+
+**Boundary:** authored from frozen `ad7ad05a549962450c44c85beec2d7153a35e57b` (skill 7.5.3). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-07 — Require live API reachability, visibility, worktree, secret, and digest verification before deleting backed-up directories
 
 **Observed gap:** During a full workstation backup and disk cleanup, `MIG-CLEAN-001` required preserving unique content before deletion, but did not address four real failure modes encountered at scale: (1) local tracking refs and registry docs (`PROJECT-REGISTRY.md`) claiming private visibility while a root repository was actually public on GitHub or diverged from remote branches, (2) clean (`dirty=0`) Git repositories and workspace trees holding gitignored credentials (`.env`, `.npmrc`, key files), large non-reproducible data (`>100 MB`), or dirty sibling worktrees, (3) secrets risking exposure if auto-pushed to newly created remote repositories, and (4) deleting local trees without verifying exact remote SHAs and archive SHA-256 digests.
