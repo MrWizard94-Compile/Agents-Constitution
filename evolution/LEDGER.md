@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-08 — Require fail-closed pinned-reference differential parity in CI (`TEST-PARITY-001`)
+
+**Observed gap:** Cross-repo platform rebuilds (`Aether` SEF/CGP parity suites) used `unittest.skipTest` when sibling checkouts were absent locally. In ordinary CI runs without sibling checkouts, skipped tests exited `0`, leaving a green CI status that could be misread as full cross-repo differential parity without executing the baseline comparator.
+
+**Meaningful change:** Added `TEST-PARITY-001` to `law/ENGINEERING.md` requiring differential or cross-repo parity claims to resolve reference baselines at a pinned commit SHA and fail closed in CI when missing or skipped, registered it in `governance/RULE-REGISTRY.md` and `docs/QUALITY-ASSURANCE-MAP.md`, and added a structural safeguard in `tools/validate-source.py` plus falsification test `test_test_parity_001_guards_fail_closed_pinned_ci_parity` in `tests/test_source_validation.py`.
+
+**Falsification:** Delete any required `TEST-PARITY-001` phrase from `law/ENGINEERING.md` (such as `pinned commit SHA` or `fail closed if the reference checkout or comparator is missing or skipped`) and verify `tools/validate-source.py` and `test_test_parity_001_guards_fail_closed_pinned_ci_parity` fail non-zero.
+
+**Boundary:** authored from frozen `f4f322d490de861a8d2f60667a583430c38f129b` (skill 7.7.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-07 — Support `--from-git` frozen-commit verification in `tools/check-frozen-load.py`
 
 **Observed gap:** Downstream repositories that pin a specific `Agents-Constitution` commit (for example `Aether` via `tools/constitution-pin.txt`) could not run `tools/check-frozen-load.py --sha <PIN>` against a local clone once `Agents-Constitution` `main` advanced without detaching `HEAD` or creating and cleaning up a temporary `git worktree` (and failing mid-run risked stranding temporary worktree directories or colliding with `.gitignore`/concurrent runs). `GOV-FREEZE-001` already reads `SOURCE.json` from `<sha>:SOURCE.json` inside `read_source`, yet `verify_checkout` rejected every commit except worktree `HEAD`.
