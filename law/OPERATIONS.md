@@ -181,6 +181,14 @@ Record source SHA and environment. Compare output hashes across clean builds
 when deterministic release artifacts are claimed. A checksum of one build
 proves identity of that artifact, not reproducibility.
 
+Content-addressed package and artifact hashes MUST digest raw lossless byte
+sequences using unambiguous length-prefixed framing with explicit schema or
+domain separation. Lossy normalization before hashing—such as stripping line
+endings, re-encoding arbitrary binaries as text, or collapsing unframed
+delimiters—is forbidden because distinct payloads collide to identical digests.
+Test suites for content-addressed trees MUST include newline, CR/LF, binary-byte,
+and delimiter-collision negative controls.
+
 ### REL-UPGRADE-001 — Upgrade path
 
 Document data and configuration migration, breaking changes, downgrade

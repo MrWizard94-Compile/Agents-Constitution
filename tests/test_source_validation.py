@@ -664,6 +664,28 @@ class SourceValidationTests(unittest.TestCase):
                     target.write_text(original, encoding="utf-8")
                 self.assertIn(f"TEST-PARITY-001 reviewed safeguard missing: {term}", errors)
 
+    def test_rel_determ_001_guards_lossless_length_prefixed_hashing(self):
+        operations = (ROOT / "law" / "OPERATIONS.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.reviewed_evidence_contract_errors(ROOT), [])
+        for term in (
+            "raw lossless byte sequences",
+            "unambiguous length-prefixed framing",
+            "lossy normalization before hashing",
+            "newline, cr/lf, binary-byte, and delimiter-collision negative controls",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(w) for w in term.split())
+                mutated, count = re.subn(pattern, "removed safeguard", operations, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                target = ROOT / "law" / "OPERATIONS.md"
+                original = target.read_text(encoding="utf-8")
+                target.write_text(mutated, encoding="utf-8")
+                try:
+                    errors = VALIDATOR.reviewed_evidence_contract_errors(ROOT)
+                finally:
+                    target.write_text(original, encoding="utf-8")
+                self.assertIn(f"REL-DETERM-001 reviewed safeguard missing: {term}", errors)
+
     @staticmethod
     def quality_source():
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))
