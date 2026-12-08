@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.9.0 — 2026-12-08
+
+Added lossless content-digest integrity rules to `REL-DETERM-001` (`law/OPERATIONS.md`) requiring raw lossless byte hashing with unambiguous length-prefixed framing and domain separation, prohibiting lossy normalization before hashing (such as stripping `\r`/`\n`), and requiring newline/binary/delimiter negative controls; guarded in `tools/validate-source.py` and `tests/test_source_validation.py`.
+
 ## 7.8.0 — 2026-12-08
 
 Added `TEST-PARITY-001` (`law/ENGINEERING.md`) requiring differential or cross-repo parity claims to check out reference baselines at a pinned commit SHA and fail closed in CI if missing or skipped, preventing silently skipped optional sibling tests from counting as green parity proof; guarded in `tools/validate-source.py` and `tests/test_source_validation.py`.

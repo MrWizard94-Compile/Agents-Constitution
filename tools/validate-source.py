@@ -361,6 +361,11 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "approver, the time and the source", "do not invent a trial",
             "do not treat the approval record as that observation",
             "do not treat an observed trial, demo or live-consumer result as the human approval"),
+        ("law/OPERATIONS.md", "REL-DETERM-001"): (
+            "raw lossless byte sequences",
+            "unambiguous length-prefixed framing",
+            "lossy normalization before hashing",
+            "newline, cr/lf, binary-byte, and delimiter-collision negative controls"),
         ("law/COLLABORATION.md", "AI-COORD-002"): (
             "intentionally inherited uncommitted changes", "each worker's delta",
             "do not overwrite newer parent changes"),

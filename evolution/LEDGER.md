@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-08 — Require lossless length-prefixed framing for content-addressed digests (`REL-DETERM-001`)
+
+**Observed gap:** The initial Aether CGP package-tree bridge (`tools/stage0/cgp_host.py` and `platforms/cgp/packages.ae`) stripped `\r` and `\n` before hashing pipe-delimited text records rather than digesting raw lossless byte sequences with binary length prefixes (`CGP-PACKAGE-TREE\0v1`), causing distinct multi-line payloads (`"a\nb"` vs `"ab\n"`) to collide and blocking raw binary file digests.
+
+**Meaningful change:** Added lossless content-digest integrity clauses to `REL-DETERM-001` in `law/OPERATIONS.md` requiring raw lossless byte sequences with unambiguous length-prefixed framing, prohibiting lossy pre-hash normalization, and requiring newline/CR/LF/binary-byte/delimiter collision negative controls; guarded in `tools/validate-source.py` and falsified by `test_rel_determ_001_guards_lossless_length_prefixed_hashing` in `tests/test_source_validation.py`.
+
+**Falsification:** Drop any of the four `REL-DETERM-001` phrases from `law/OPERATIONS.md` (such as `raw lossless byte sequences` or `lossy normalization before hashing`) and verify `tools/validate-source.py` and `test_rel_determ_001_guards_lossless_length_prefixed_hashing` fail non-zero.
+
+**Boundary:** authored from frozen `b396e4d4702ab093f32100a139036c63d95b4b78` (skill 7.8.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-08 — Require fail-closed pinned-reference differential parity in CI (`TEST-PARITY-001`)
 
 **Observed gap:** Cross-repo platform rebuilds (`Aether` SEF/CGP parity suites) used `unittest.skipTest` when sibling checkouts were absent locally. In ordinary CI runs without sibling checkouts, skipped tests exited `0`, leaving a green CI status that could be misread as full cross-repo differential parity without executing the baseline comparator.
