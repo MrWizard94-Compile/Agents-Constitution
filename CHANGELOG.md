@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.10.0 — 2026-12-08
+
+`TEST-PARITY-001` (`law/ENGINEERING.md`) now covers a check whose oracle is a pinned historical Git object: it must run from a shallow checkout by fetching exactly the pinned commit into a disposable repository that leaves the caller's clone unchanged, perform no fetch in a full-history clone, and fail closed naming the missing SHA instead of surfacing as a content regression or a misleading missing-path error. `tests/test_proposal_reviews.py` implements and tests this (`pinned_repository`), and `tools/validate-source.py` plus `tests/test_source_validation.py` guard the clause.
+
 ## 7.9.0 — 2026-12-08
 
 Added lossless content-digest integrity rules to `REL-DETERM-001` (`law/OPERATIONS.md`) requiring raw lossless byte hashing with unambiguous length-prefixed framing and domain separation, prohibiting lossy normalization before hashing (such as stripping `\r`/`\n`), and requiring newline/binary/delimiter negative controls; guarded in `tools/validate-source.py` and `tests/test_source_validation.py`.

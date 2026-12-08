@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import json
 import re
@@ -24,6 +25,63 @@ def module(name, relative):
 REGISTER = module("proposal_register", "tools/check-proposals.py")
 VALIDATOR = module("reviewed_source", "tools/validate-source.py")
 BASE = "c5331af55d3aadf30633c96ae2404845ec830723"
+SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
+
+
+class MissingPinnedCommit(RuntimeError):
+    """A pinned historical commit could not be obtained.
+
+    This is an unmet prerequisite, never a content regression.
+    """
+
+
+def git_run(repo, *args, check=False, timeout=120):
+    return subprocess.run(["git", "-C", str(repo), *args], check=check,
+                          capture_output=True, timeout=timeout)
+
+
+def has_commit(repo, commit):
+    # `git show <sha>:<path>` words a missing commit as a missing path, so probe the commit itself.
+    return git_run(repo, "cat-file", "-e", f"{commit}^{{commit}}").returncode == 0
+
+
+@contextlib.contextmanager
+def pinned_repository(commit, root=ROOT, source=None):
+    """Yield a repository that contains `commit` so a pinned object can be read (TEST-PARITY-001).
+
+    A full-history checkout is used in place and never fetches. A shallow checkout, the
+    form hosted agent sessions provide, lacks the commit, so exactly that full SHA is
+    fetched with --depth=1 into a disposable bare repository; the caller's clone, refs
+    and shallow boundary stay unchanged. An unobtainable commit fails closed and names
+    the SHA, so a missing prerequisite is not mistaken for a content regression.
+    """
+    if not SHA_RE.fullmatch(commit):
+        raise ValueError("pinned commit must be a full lowercase SHA-1")
+    if has_commit(root, commit):
+        yield Path(root)
+        return
+    if source is None:
+        source = json.loads((Path(root) / "SOURCE.json").read_text(encoding="utf-8"))["canonical_url"]
+    if str(source).startswith("-"):
+        raise ValueError("pinned source must not look like a Git option")
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            fetched = (git_run(folder, "init", "--bare", "--quiet").returncode == 0
+                       and git_run(folder, "fetch", "--quiet", "--no-tags", "--depth=1",
+                                   source, commit).returncode == 0
+                       and has_commit(folder, commit))
+        except subprocess.TimeoutExpired:
+            fetched = False
+        if not fetched:
+            raise MissingPinnedCommit(
+                f"pinned commit {commit} is not in this checkout and could not be fetched from "
+                f"{source}: an unmet prerequisite, not a content regression; supply it with "
+                f"`git fetch --depth=1 origin {commit}`")
+        yield Path(folder)
+
+
+def pinned_blob(repo, commit, relative):
+    return git_run(repo, "show", f"{commit}:{relative}", check=True).stdout
 
 
 class ProposalRegisterTests(unittest.TestCase):
@@ -150,20 +208,20 @@ class ProposalRegisterTests(unittest.TestCase):
 
     def test_current_register_and_original_git_archive_have_independent_provenance(self):
         self.assertEqual(REGISTER.check(ROOT)[0], [])
-        def blob(relative):
-            return subprocess.run(["git", "show", BASE + ":" + relative], cwd=ROOT,
-                                  check=True, capture_output=True).stdout
-        original = json.loads(blob("evolution/pending/manifest.json"))
-        current = json.loads((ROOT / "evolution/proposals/manifest.json").read_text())
-        by_commit = {e["commit"]: e for e in current["entries"] if e["kind"] == "public-patch"}
-        self.assertEqual(len(original["entries"]), 9)
-        for entry in original["entries"]:
-            with self.subTest(commit=entry["commit"]):
-                reviewed = by_commit[entry["commit"]]
-                self.assertEqual(reviewed["parent"], entry["parent"])
-                self.assertEqual(reviewed["sha256"], entry["sha256"])
-                self.assertEqual((ROOT / "evolution/proposals" / reviewed["patch"]).read_bytes(),
-                                 blob("evolution/pending/" + entry["patch"]))
+        with pinned_repository(BASE) as repo:
+            def blob(relative):
+                return pinned_blob(repo, BASE, relative)
+            original = json.loads(blob("evolution/pending/manifest.json"))
+            current = json.loads((ROOT / "evolution/proposals/manifest.json").read_text())
+            by_commit = {e["commit"]: e for e in current["entries"] if e["kind"] == "public-patch"}
+            self.assertEqual(len(original["entries"]), 9)
+            for entry in original["entries"]:
+                with self.subTest(commit=entry["commit"]):
+                    reviewed = by_commit[entry["commit"]]
+                    self.assertEqual(reviewed["parent"], entry["parent"])
+                    self.assertEqual(reviewed["sha256"], entry["sha256"])
+                    self.assertEqual((ROOT / "evolution/proposals" / reviewed["patch"]).read_bytes(),
+                                     blob("evolution/pending/" + entry["patch"]))
 
     def test_all_reviewed_local_variants_and_historical_closures_remain_traceable(self):
         data = json.loads((ROOT / "evolution/proposals/manifest.json").read_text())
@@ -180,6 +238,82 @@ class ProposalRegisterTests(unittest.TestCase):
                 self.assertEqual(by_id[identity]["status"], status)
                 self.assertTrue(by_id[identity]["reason"])
                 self.assertTrue(by_id[identity]["rule_ids"])
+
+
+IDENTITY = ("-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false")
+PINNED_BYTES = b'{"entries": 9}\n'
+
+
+def commit_file(repo, name, payload):
+    (repo / name).write_bytes(payload)
+    for step in (("add", name), ("commit", "-q", "-m", name)):
+        subprocess.run(["git", *IDENTITY, "-C", str(repo), *step], check=True, capture_output=True)
+    return git_run(repo, "rev-parse", "HEAD", check=True).stdout.decode().strip()
+
+
+class PinnedRepositoryTests(unittest.TestCase):
+    """TEST-PARITY-001: a history-pinned oracle works from a shallow checkout or fails closed."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        base = Path(self.temporary.name)
+        self.history = base / "history"          # full history: holds the pinned commit
+        self.shallow = base / "shallow"          # a checkout that lacks the pinned commit
+        self.remote = base / "remote.git"        # serves the pinned commit by SHA
+        self.empty = base / "empty.git"          # reachable remote that lacks it
+        for folder in (self.history, self.shallow):
+            folder.mkdir()
+            subprocess.run(["git", "-C", str(folder), "init", "-q"], check=True, capture_output=True)
+        self.commit = commit_file(self.history, "pinned.json", PINNED_BYTES)
+        commit_file(self.shallow, "other.txt", b"unrelated\n")
+        subprocess.run(["git", "-C", str(base), "clone", "-q", "--bare", str(self.history), str(self.remote)],
+                       check=True, capture_output=True)
+        git_run(self.remote, "config", "uploadpack.allowAnySHA1InWant", "true", check=True)
+        subprocess.run(["git", "-C", str(base), "init", "-q", "--bare", str(self.empty)],
+                       check=True, capture_output=True)
+
+    def test_full_history_checkout_reads_in_place_and_never_fetches(self):
+        unusable = str(Path(self.temporary.name) / "does-not-exist")  # any fetch attempt would fail closed
+        with pinned_repository(self.commit, root=self.history, source=unusable) as repo:
+            self.assertEqual(repo, self.history)
+            self.assertEqual(pinned_blob(repo, self.commit, "pinned.json"), PINNED_BYTES)
+
+    def test_shallow_checkout_fetches_only_the_pinned_commit_and_stays_untouched(self):
+        refs = git_run(self.shallow, "for-each-ref", check=True).stdout
+        head = git_run(self.shallow, "rev-parse", "HEAD", check=True).stdout
+        self.assertFalse(has_commit(self.shallow, self.commit))
+        with pinned_repository(self.commit, root=self.shallow, source=str(self.remote)) as repo:
+            self.assertNotEqual(repo, self.shallow)
+            self.assertEqual(pinned_blob(repo, self.commit, "pinned.json"), PINNED_BYTES)
+        self.assertFalse(repo.exists(), "the disposable repository must be removed")
+        self.assertFalse(has_commit(self.shallow, self.commit))
+        self.assertEqual(git_run(self.shallow, "for-each-ref", check=True).stdout, refs)
+        self.assertEqual(git_run(self.shallow, "rev-parse", "HEAD", check=True).stdout, head)
+        self.assertFalse((self.shallow / ".git" / "shallow").exists())
+
+    def test_unobtainable_commit_fails_closed_naming_the_sha_and_the_remedy(self):
+        with self.assertRaises(MissingPinnedCommit) as caught:
+            with pinned_repository(self.commit, root=self.shallow, source=str(self.empty)):
+                self.fail("must not yield a repository that lacks the pinned commit")
+        for expected in (self.commit, "unmet prerequisite", "not a content regression", "git fetch --depth=1"):
+            self.assertIn(expected, str(caught.exception))
+
+    def test_present_commit_lacking_the_path_is_a_content_failure_not_a_missing_prerequisite(self):
+        for root in (self.history, self.shallow):
+            with self.subTest(root=root.name):
+                with pinned_repository(self.commit, root=root, source=str(self.remote)) as repo:
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        pinned_blob(repo, self.commit, "absent.json")
+
+    def test_malformed_pins_and_option_like_sources_are_rejected_before_git_runs(self):
+        for pin in ("", "HEAD", self.commit[:12], self.commit.upper(), "--upload-pack=evil"):
+            with self.subTest(pin=pin), self.assertRaises(ValueError):
+                with pinned_repository(pin, root=self.history):
+                    pass
+        with self.assertRaises(ValueError):
+            with pinned_repository(self.commit, root=self.shallow, source="--upload-pack=evil"):
+                pass
 
 
 class ReviewedEvidenceTests(unittest.TestCase):

@@ -334,6 +334,12 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "fail closed if the reference checkout or comparator is missing or skipped",
             "silently skipped parity suites is not proof",
             "live fixture and negative-control comparison",
+            "pinned historical git object",
+            "shallow checkout",
+            "bounded fetch into a disposable repository",
+            "a full-history checkout performs no fetch",
+            "message naming the missing sha",
+            "do not report a missing commit as a missing path",
         ),
         ("law/ENGINEERING.md", "TEST-QUALITY-001"): (
             "named quantity through the shipped production type or path", "contract's units",

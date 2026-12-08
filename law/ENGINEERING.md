@@ -213,6 +213,18 @@ claim is made for that run or when an explicit environment flag requires fail-cl
 execution in CI. Cross-repo parity claims require live fixture and negative-control
 comparison against the pinned reference, not source-only or self-certified checks.
 
+A check whose oracle is a pinned historical Git object, such as a prior commit's
+file, tree, or archived artifact, is a pinned reference too. It MUST run from a
+shallow checkout, the form hosted agent sessions provide, as well as from the
+full-history CI clone. When the commit is absent locally, the check obtains exactly
+that full commit SHA with a bounded fetch into a disposable repository, leaves the
+caller's clone, refs, and shallow boundary unchanged, and reads the object there.
+A full-history checkout performs no fetch. If the commit cannot be obtained, the
+check fails closed with a message naming the missing SHA and how to supply it, so an
+unmet prerequisite is neither mistaken for a content regression nor skipped. A
+commit that is present but lacks the expected path remains a content failure; do
+not report a missing commit as a missing path.
+
 ## Documentation
 
 ### DOC-SYNC-001 — Same-change documentation
