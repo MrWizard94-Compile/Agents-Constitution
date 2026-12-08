@@ -329,6 +329,12 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "a later command in the same step does not close an earlier non-zero exit",
             "raising a timeout, dropping the assertion, or retrying until green is not identification",
         ),
+        ("law/ENGINEERING.md", "TEST-PARITY-001"): (
+            "pinned commit sha",
+            "fail closed if the reference checkout or comparator is missing or skipped",
+            "silently skipped parity suites is not proof",
+            "live fixture and negative-control comparison",
+        ),
         ("law/ENGINEERING.md", "TEST-QUALITY-001"): (
             "named quantity through the shipped production type or path", "contract's units",
             "payload bytes from index nodes", "absent-or-zero payload buffer",

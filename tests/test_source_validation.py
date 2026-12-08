@@ -642,6 +642,28 @@ class SourceValidationTests(unittest.TestCase):
                     target.write_text(original, encoding="utf-8")
                 self.assertIn(f"MIG-CLEAN-001 reviewed safeguard missing: {term}", errors)
 
+    def test_test_parity_001_guards_fail_closed_pinned_ci_parity(self):
+        engineering = (ROOT / "law" / "ENGINEERING.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.reviewed_evidence_contract_errors(ROOT), [])
+        for term in (
+            "pinned commit sha",
+            "fail closed if the reference checkout or comparator is missing or skipped",
+            "silently skipped parity suites is not proof",
+            "live fixture and negative-control comparison",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(w) for w in term.split())
+                mutated, count = re.subn(pattern, "removed safeguard", engineering, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                target = ROOT / "law" / "ENGINEERING.md"
+                original = target.read_text(encoding="utf-8")
+                target.write_text(mutated, encoding="utf-8")
+                try:
+                    errors = VALIDATOR.reviewed_evidence_contract_errors(ROOT)
+                finally:
+                    target.write_text(original, encoding="utf-8")
+                self.assertIn(f"TEST-PARITY-001 reviewed safeguard missing: {term}", errors)
+
     @staticmethod
     def quality_source():
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))

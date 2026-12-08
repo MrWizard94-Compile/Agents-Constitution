@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.8.0 — 2026-12-08
+
+Added `TEST-PARITY-001` (`law/ENGINEERING.md`) requiring differential or cross-repo parity claims to check out reference baselines at a pinned commit SHA and fail closed in CI if missing or skipped, preventing silently skipped optional sibling tests from counting as green parity proof; guarded in `tools/validate-source.py` and `tests/test_source_validation.py`.
+
 ## 7.7.0 — 2026-12-07
 
 `GOV-FREEZE-001` (`governance/EVOLUTION.md`) and `tools/check-frozen-load.py` now provide `--from-git` mode (`python tools/check-frozen-load.py --sha <SHA> --from-git`) so downstream repositories pinned to an immutable ancestor commit can verify the commit and all `SOURCE.json` `mirror_files` blobs directly from Git objects without detaching `HEAD` or spawning a temporary worktree.

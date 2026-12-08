@@ -200,6 +200,19 @@ assertion, or retrying until green is not identification of the cause.
 does not forbid a retry after the cause is fixed and the failing scenario
 is covered. The retry is not the proof. The covering check is.
 
+### TEST-PARITY-001 — Differential parity checks cannot silently skip in CI
+
+When a change or deliverable claims differential or cross-repo parity against
+a reference implementation or sibling platform, CI MUST check out or resolve
+that reference at a pinned commit SHA and fail closed if the reference checkout
+or comparator is missing or skipped. An ordinary green CI run with silently
+skipped parity suites is not proof of behavioral parity.
+
+Optional local skips for developer convenience are allowed only when no parity
+claim is made for that run or when an explicit environment flag requires fail-closed
+execution in CI. Cross-repo parity claims require live fixture and negative-control
+comparison against the pinned reference, not source-only or self-certified checks.
+
 ## Documentation
 
 ### DOC-SYNC-001 — Same-change documentation
