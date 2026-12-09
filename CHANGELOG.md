@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.11.0 — 2026-12-09
+
+- Record the Human Director's standing delegation of this repository to Keeper under `GOV-CHANGE-001` (`governance/EVOLUTION.md`): Keeper is the single maintainer and integrator and may merge, version, tag and release changes that weaken nothing. Anything that loosens safety, security, a protected rule, the Director's authority or the delegation's scope still needs the Director's explicit yes; step 6 is unchanged. `SOP.md` Stage 9 now points to this record for release approval of non-weakening Constitution changes only; every other separately approved item is unchanged. Guarded by `director_delegation_errors`.
+- `DOC-SYNC-001`: `README.md` now documents `check-branch-names.py` (including `--closeout`), `check-branch-budget.py`, `check-frozen-load.py --from-git` and `distribution/sync.py --verify-only`. `readme_tool_errors` fails when any shipped tool or audit mode is undocumented.
+- Versioning: the `**Version:**` headers of `AGENTS.md`, `SOP.md` and `governance/EVOLUTION.md` (previously 7.0.0, 3.5.0 and 1.0.0) now state the pack version, as `governance/EVOLUTION.md` Versioning now says. `document_version_errors` enforces it.
+- `governance/RULE-REGISTRY.md` lists the never-adopted candidate IDs `TEST-CULL-001`, `TEST-PAYLOAD-001` and `TEST-SAMPLE-001` (consolidated into `TEST-QUALITY-001` by the v6.23.0 review) so they cannot be reused. `candidate_id_registry_errors` fails on any unregistered ID in the proposal register.
+
 ## 7.10.0 — 2026-12-08
 
 `TEST-PARITY-001` (`law/ENGINEERING.md`) now covers a check whose oracle is a pinned historical Git object: it must run from a shallow checkout by fetching exactly the pinned commit into a disposable repository that leaves the caller's clone unchanged, perform no fetch in a full-history clone, and fail closed naming the missing SHA instead of surfacing as a content regression or a misleading missing-path error. `tests/test_proposal_reviews.py` implements and tests this (`pinned_repository`), and `tools/validate-source.py` plus `tests/test_source_validation.py` guard the clause.

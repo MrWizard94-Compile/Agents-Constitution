@@ -95,6 +95,18 @@ python tools/check-branch-policy.py
 python tools/check-repository-ruleset.py
 ```
 
+Product repositories use the same two-name budget. Audit their remote branch
+names, and at closeout require that only `main` remains, with:
+
+```powershell
+python tools/check-branch-names.py --repo OWNER/NAME
+python tools/check-branch-names.py --repo OWNER/NAME --closeout
+python tools/check-branch-budget.py --repo OWNER/NAME
+```
+
+`check-branch-budget.py` fails when automatic head-branch deletion is off or no
+active creation ruleset limits branches to `main` and `staging` without bypass.
+
 The first command exits 0 only for the branch budget, automatic deletion,
 and effective creation restriction; 1 reports drift and 2 means unverified.
 The second audits main's existing PR/CI/history controls. These commands
@@ -145,12 +157,27 @@ name both versions in the handoff. Text from a summarizing page reader or
 search snippet is orientation only. A pass proves the text is faithful to that
 commit, not that the commit is accepted `main` or that any mirror uses it.
 
+When a project pins an older commit in a clone whose `HEAD` has moved on, verify
+that commit and its binding blobs directly from Git objects, then read the
+binding files from that commit rather than the worktree:
+
+```powershell
+python tools/check-frozen-load.py --sha <full-40-hex-sha> --from-git
+```
+
 ## Install generated local mirrors
 
 After the accepted `main` commit is verified:
 
 ```powershell
 python distribution/sync.py --ref main
+```
+
+To check installed mirrors read-only against an exact canonical commit
+(commit, version, file inventory, blob bytes, no unfinished journals):
+
+```powershell
+python distribution/sync.py --verify-only --ref <full-40-hex-sha>
 ```
 
 The defaults are in `SOURCE.json`. The sync resolves one immutable SHA,

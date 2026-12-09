@@ -715,5 +715,49 @@ class SourceValidationTests(unittest.TestCase):
         return tuple((ROOT / path).read_text(encoding="utf-8") for path in ("AGENTS.md", "SKILL.md", "SOP.md"))
 
 
+class GovernanceMaintenanceTests(unittest.TestCase):
+    """7.11.0: delegation boundary, header versions, README tool docs, candidate-ID registry."""
+
+    def read(self, relative):
+        return (ROOT / relative).read_text(encoding="utf-8")
+
+    def test_delegation_boundary_and_sop_pointer_are_guarded(self):
+        evolution, sop = self.read("governance/EVOLUTION.md"), self.read("SOP.md")
+        self.assertEqual(VALIDATOR.director_delegation_errors(evolution, sop), [])
+        for phrase in ("still needs the Director's explicit yes in conversation before merge",
+                       "Step 6 above is unchanged", "Keeper did not grant it to itself",
+                       "does not approve spending, destructive actions", "Recheck trigger"):
+            with self.subTest(phrase=phrase):
+                pattern = r"\s+".join(re.escape(word) for word in phrase.split())
+                mutated, count = re.subn(pattern, "removed", evolution)
+                self.assertEqual(count, 1)
+                self.assertNotEqual(VALIDATOR.director_delegation_errors(mutated, sop), [])
+        loosened = sop.replace("every other item in this list still needs its own approval", "nothing else needs approval")
+        self.assertIn("SOP stage 9 delegation pointer missing: every other item in this list still needs its own approval",
+                      VALIDATOR.director_delegation_errors(evolution, loosened))
+
+    def test_document_headers_must_equal_pack_version(self):
+        version = self.read("VERSION").strip()
+        documents = {name: self.read(name) for name in ("AGENTS.md", "SOP.md", "governance/EVOLUTION.md")}
+        self.assertEqual(VALIDATOR.document_version_errors(documents, version), [])
+        stale = dict(documents, **{"SOP.md": documents["SOP.md"].replace(f"**Version:** {version}", "**Version:** 3.5.0")})
+        self.assertEqual(len(VALIDATOR.document_version_errors(stale, version)), 1)
+
+    def test_readme_documents_every_tool_and_mode(self):
+        readme = self.read("README.md")
+        tools = sorted(p.name for p in (ROOT / "tools").glob("*.py"))
+        self.assertEqual(VALIDATOR.readme_tool_errors(readme, tools), [])
+        self.assertIn("README.md does not document tools/check-branch-budget.py",
+                      VALIDATOR.readme_tool_errors(readme.replace("check-branch-budget.py", "x"), tools))
+        self.assertIn("README.md does not document --from-git",
+                      VALIDATOR.readme_tool_errors(readme.replace("--from-git", "x"), tools))
+
+    def test_never_adopted_candidate_ids_are_registered(self):
+        manifest, registry = self.read("evolution/proposals/manifest.json"), self.read("governance/RULE-REGISTRY.md")
+        self.assertEqual(VALIDATOR.candidate_id_registry_errors(manifest, registry), [])
+        self.assertIn("proposal register names unregistered ID: TEST-CULL-001",
+                      VALIDATOR.candidate_id_registry_errors(manifest, registry.replace("TEST-CULL-001", "X")))
+
+
 if __name__ == "__main__":
     unittest.main()

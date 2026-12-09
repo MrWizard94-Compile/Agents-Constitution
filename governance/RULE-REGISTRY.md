@@ -66,3 +66,12 @@ They are **not** active aliases and do not authorize a second rule definition.
 If a retired rule carried behavior not represented by its successor, amend the
 successor's canonical home with a testable proposal. Do not reactivate the
 old ID or silently discard the requirement.
+
+## Never-adopted candidate IDs
+
+These IDs appeared only in proposals that were never accepted. They were never
+active law, are not aliases, and must not be reused.
+
+| Candidate ID | Disposition |
+|---|---|
+| `TEST-CULL-001`, `TEST-PAYLOAD-001`, `TEST-SAMPLE-001` | Consolidated into `TEST-QUALITY-001` by the v6.23.0 proposal review; see `evolution/proposals/manifest.json` |

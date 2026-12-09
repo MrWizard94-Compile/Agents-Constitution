@@ -1,6 +1,6 @@
 # Constitutional evolution and single source of truth
 
-**Version:** 1.0.0
+**Version:** 7.11.0
 
 **Authority:** `AGENTS.md`
 **Canonical repository:** `MrWizard94-Compile/Agents-Constitution`
@@ -108,6 +108,34 @@ Do not race direct writes to `main`, force-push accepted history, silently
 rewrite a release tag, or merge while a required check is red. If `main`
 moves, reconcile the branch and rerun validation.
 
+### Standing Director delegation for this repository
+
+Recorded 2026-12-09. The Human Director (repository owner `MrWizard94-Compile`)
+said he "will very rarely review it" and that "Keeper needs to manage it
+solo". At 11:51 AM America/New_York on 2026-12-09 he answered "YES." in
+conversation with Keeper to recording this delegation. The approval came
+from the Human Director; Keeper did not grant it to itself.
+
+Keeper, the WPAI Constitution steward agent, is the single maintainer and
+integrator of this repository's review slot. Keeper may review, merge,
+version (`VERSION`, `CHANGELOG.md`, `evolution/LEDGER.md`), tag and
+release a change that weakens nothing: it preserves or strengthens safety,
+security, protected rules, human authority, correctness, completeness and
+evidence truthfulness under `GOV-RATCHET-001`. For such a change in this
+repository, this record is the standing Director approval that `SOP.md`
+Stage 9 requires for release.
+
+A change that loosens safety, security, a protected rule, the Human
+Director's authority, or the scope of this delegation still needs the
+Director's explicit yes in conversation before merge. Step 6 above is
+unchanged. This delegation does not approve spending, destructive actions,
+secrets, confidential disclosures, deployment, external communications or
+any other repository.
+
+Recheck trigger: the delegation ends or narrows when the Human Director
+revokes or changes it. Record any change of scope here in the same
+reviewed change, with the Director's words and date.
+
 ## GOV-MIRROR-001 — Distribution
 
 A mirror records canonical repository, source SHA, version, and a manifest
@@ -146,8 +174,10 @@ Validate the proposal register before reporting an empty unresolved queue.
 
 ## Versioning
 
-The pack and skill share one SemVer `VERSION`. A major release changes a
-binding contract or migration path; a minor release adds compatible
-capability; a patch fixes behavior without weakening the contract. Git tags
+The pack and skill share one SemVer `VERSION`. The `**Version:**` header
+of `AGENTS.md`, `SOP.md` and `governance/EVOLUTION.md` states that same
+pack version; there are no separate document versions. A major release
+changes a binding contract or migration path; a minor release adds
+compatible capability; a patch fixes behavior without weakening the contract. Git tags
 are immutable. The ledger records why a change matters, but the actual
 substantive diff is the evidence of evolution.
