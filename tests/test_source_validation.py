@@ -760,6 +760,12 @@ class GovernanceMaintenanceTests(unittest.TestCase):
 
 
 QUEUED_PROPOSAL_SAFEGUARDS = [
+    ("law/ENGINEERING.md", "DOC-SYNC-001", "historical evidence or current contract"),
+    ("law/ENGINEERING.md", "DOC-SYNC-001", "not on the project's accepted branch"),
+    ("law/ENGINEERING.md", "DOC-SYNC-001", "records conflicts between those changes"),
+    ("law/ENGINEERING.md", "DOC-SYNC-001", "do not silently prefer one change"),
+    ("law/ENGINEERING.md", "DOC-SYNC-001", "exact output label for each number"),
+    ("law/ENGINEERING.md", "DOC-SYNC-001", "must not replace it"),
     ("law/COLLABORATION.md", "AI-COORD-002", "explicit default for each absent field"),
     ("law/COLLABORATION.md", "AI-COORD-002", "test a document written before the field existed"),
     ("law/COLLABORATION.md", "AI-COORD-002", "unknown fields stay rejected and the original bytes stay untouched"),
