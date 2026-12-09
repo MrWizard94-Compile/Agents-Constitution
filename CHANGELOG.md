@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.17.0 — 2026-12-09
+
+- Protected `DOC-SYNC-001` (Director-reviewed): status documents label historical evidence versus current contract and update current claims in the same change; documents about unmerged combinations name each change, record conflicts and never present the combination as accepted; measurements copied back by others keep the exact command, hardware and output label.
+
 ## 7.16.0 — 2026-12-09
 
 - `AI-COORD-002`: concurrent writers of one deny-unknown schema add explicit defaults, keep unknown fields rejected and bring a moved integration branch in under `VCS-INTEG-001`; owners of a shared byte-level contract freeze it in one reviewed note naming stable bytes, migration and who may change it.

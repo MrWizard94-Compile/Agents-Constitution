@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-09 — Claim status in documentation (`DOC-SYNC-001`)
+
+**Observed gap:** Queued proposals from game-project work described a status document that kept a current-tense integration claim after the feature was removed, documentation of behavior that existed only once several unmerged branches were combined, presented as if present, and a measurement handoff that pointed at a report instead of the exact output label. `DOC-SYNC-001` required same-change updates but did not separate dated evidence from current contract.
+
+**Meaningful change:** `DOC-SYNC-001` requires historical-versus-current labels, same-change updates of current-contract sentences, explicit naming of unmerged prerequisite changes and their conflicts, and exact command, hardware and output label for measurements others copy back.
+
+**Falsification:** Removing any of six guarded phrases must fail `tools/validate-source.py` and `QueuedProposalSafeguardTests`. In review: a current-tense claim about removed behavior fails; a dated, labeled historical note passes.
+
+**Boundary:** authored from frozen `76600fac5b98f0b4a7e6bd58c1aef856a1e79886` (skill 7.16.0). Protected rule: merged only after explicit Human Director review under `GOV-CHANGE-001` step 6, which is now recorded: the Human Director answered "yes" at 12:37 PM America/New_York on 2026-12-09, in conversation with Keeper, to the held three-clause DOC-SYNC-001 tightening (historical-versus-current labels, unmerged-combination naming and conflicts, exact command, hardware and output label). The approval came from the Human Director. Strengthens the rule; removes nothing. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-09 — Shared schema and byte-contract coordination (`AI-COORD-002`)
 
 **Observed gap:** Queued proposals described parallel branches that extended one deny-unknown schema, where loosening unknown-field handling so a sibling's newer document would load would drop that sibling's data on the next save, and two owners who disagreed about one bit of a shared byte-level format. The original proposal also told the worker to rebase onto a moved integration branch, which conflicts with `VCS-HISTORY-001` and `VCS-INTEG-001`.

@@ -275,6 +275,19 @@ Update public contracts, configuration, examples, migration instructions,
 and failure recovery in the same change as behavior. Verify links and
 commands. Never describe an unbuilt feature as live.
 
+A status, checkpoint or handoff document that mixes dated evidence with
+current claims labels each statement as historical evidence or current
+contract, and updates every current-contract sentence in the same change as
+the behavior it describes. A document that describes behavior available only
+by combining changes that are not on the project's accepted branch names each
+required change, says the combination applies after those changes land, and
+records conflicts between those changes; do not silently prefer one change's
+controls, and do not describe that combination as already present on the
+accepted branch. When someone other than the author must copy measurements
+back, the same document gives the exact command, the hardware, and the exact
+output label for each number; a plain-language nickname may sit beside that
+label and must not replace it.
+
 ### DOC-WHY-001 — Explain important decisions
 
 Document why a non-obvious mechanism exists, its guarantees, limits, and

@@ -315,6 +315,14 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
     These are structural guards, not proof of future agent compliance.
     """
     requirements = {
+        ("law/ENGINEERING.md", "DOC-SYNC-001"): (
+            "historical evidence or current contract",
+            "not on the project's accepted branch",
+            "records conflicts between those changes",
+            "do not silently prefer one change",
+            "exact output label for each number",
+            "must not replace it",
+        ),
         ("law/ENGINEERING.md", "TEST-REGRESSION-001"): (
             "from the live constant or from a round trip through the production writer",
             "keeps that old literal",

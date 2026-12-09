@@ -57,7 +57,7 @@ decision lands on `main`.
 | Item | Disposition and canonical home |
 |---|---|
 | 2 (cross-OS determinism) | Pending: the full proposed text is in a private report that was not available to the reviewer; a summary is not adopted. `REL-DETERM-001` already covers lossless digest framing |
-| 5, 8 and an unlisted measurement-label diff | Pending Director review: they amend protected `DOC-SYNC-001` (`GOV-CHANGE-001` step 6) |
+| 5, 8, the unmerged-combination diff and an unlisted measurement-label diff | Incorporated in protected `DOC-SYNC-001` after explicit Human Director review (`GOV-CHANGE-001` step 6) |
 | 7 (indivisible work units) | Already covered by `PERF-REASON-001`: measure the largest indivisible unit; yielding between units does not bound one unit |
 | Unlisted combined-suite-after-rebase diff | Already covered by `VCS-INTEG-001` (validate the combined changes, verify the merged result) and `TEST-REGRESSION-001` (retest affected and full suites) |
 | 18 (one project's CI workflow) | Rejected as law: project work, not a reusable rule (`GOV-RATCHET-001`, `GOV-EVOLVE-001`) |

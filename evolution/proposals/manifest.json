@@ -285,44 +285,58 @@
     {
       "id": "queued-2026-10-05",
       "title": "Label dated evidence versus current contract in status documents",
-      "status": "pending",
+      "status": "incorporated",
       "rule_ids": [
         "DOC-SYNC-001"
       ],
-      "reason": "Prepared, awaiting Director review: amends protected DOC-SYNC-001, which GOV-CHANGE-001 step 6 reserves for explicit Human Director review before merge.",
+      "reason": "Adopted in protected DOC-SYNC-001 after explicit Human Director review (GOV-CHANGE-001 step 6). Director review (GOV-CHANGE-001 step 6): the Human Director answered \"yes\" at 12:37 PM America/New_York on 2026-12-09, in conversation with Keeper, to the held three-clause DOC-SYNC-001 tightening (historical-versus-current labels, unmerged-combination naming and conflicts, exact command, hardware and output label). The approval came from the Human Director.",
       "kind": "local-proposal",
       "content_sha256": "8a49461ae3b9bdc68d085c25fa957ceaa2beb640d02e631b126df3f33e136b84",
       "private_recovery": true,
-      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
-      "resolution_version": "7.12.0"
+      "reviewed_against": "76600fac5b98f0b4a7e6bd58c1aef856a1e79886",
+      "resolution_version": "7.17.0"
     },
     {
       "id": "queued-2026-10-08",
       "title": "Documentation of behavior that needs unmerged changes combined",
-      "status": "pending",
+      "status": "incorporated",
       "rule_ids": [
         "DOC-SYNC-001"
       ],
-      "reason": "Prepared, awaiting Director review: amends protected DOC-SYNC-001 (GOV-CHANGE-001 step 6).",
+      "reason": "Adopted in protected DOC-SYNC-001 after explicit Human Director review (see the recorded decision below); law text from the queued diff. Director review (GOV-CHANGE-001 step 6): the Human Director answered \"yes\" at 12:37 PM America/New_York on 2026-12-09, in conversation with Keeper, to the held three-clause DOC-SYNC-001 tightening (historical-versus-current labels, unmerged-combination naming and conflicts, exact command, hardware and output label). The approval came from the Human Director.",
       "kind": "local-proposal",
       "content_sha256": "c4efac576eb7d21c826a0f07e4e1d7dc850e4551044f8616272db598127ae41b",
       "private_recovery": true,
-      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
-      "resolution_version": "7.12.0"
+      "reviewed_against": "76600fac5b98f0b4a7e6bd58c1aef856a1e79886",
+      "resolution_version": "7.17.0"
+    },
+    {
+      "id": "queued-diff-unmerged-combination-docs",
+      "title": "Unmerged-combination docs (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "DOC-SYNC-001"
+      ],
+      "reason": "Same requirement as item 8. Director review (GOV-CHANGE-001 step 6): the Human Director answered \"yes\" at 12:37 PM America/New_York on 2026-12-09, in conversation with Keeper, to the held three-clause DOC-SYNC-001 tightening (historical-versus-current labels, unmerged-combination naming and conflicts, exact command, hardware and output label). The approval came from the Human Director.",
+      "kind": "local-proposal",
+      "content_sha256": "ba1d96a0d802195524988d5fe2b09712c4236b350779c6d53514e76e80cf6865",
+      "private_recovery": true,
+      "reviewed_against": "76600fac5b98f0b4a7e6bd58c1aef856a1e79886",
+      "resolution_version": "7.17.0"
     },
     {
       "id": "queued-diff-measurement-labels",
       "title": "Exact output labels for measurements copied back by others",
-      "status": "pending",
+      "status": "incorporated",
       "rule_ids": [
         "DOC-SYNC-001"
       ],
-      "reason": "Unlisted diff in the queued batch directory. Prepared, awaiting Director review: amends protected DOC-SYNC-001 (GOV-CHANGE-001 step 6).",
+      "reason": "Unlisted diff in the queued batch directory; adopted in protected DOC-SYNC-001 after explicit Human Director review. Director review (GOV-CHANGE-001 step 6): the Human Director answered \"yes\" at 12:37 PM America/New_York on 2026-12-09, in conversation with Keeper, to the held three-clause DOC-SYNC-001 tightening (historical-versus-current labels, unmerged-combination naming and conflicts, exact command, hardware and output label). The approval came from the Human Director.",
       "kind": "local-proposal",
       "content_sha256": "a743c7ee69b200842c5cf47229976fb645feb6f1f4ef6b06eb5dddf179c3da04",
       "private_recovery": true,
-      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
-      "resolution_version": "7.12.0"
+      "reviewed_against": "76600fac5b98f0b4a7e6bd58c1aef856a1e79886",
+      "resolution_version": "7.17.0"
     },
     {
       "id": "queued-2026-10-07",
