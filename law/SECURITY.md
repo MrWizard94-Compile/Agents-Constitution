@@ -58,6 +58,12 @@ maintainer health, advisories, and published integrity data. For runtime
 fixtures, test the repaired third-party baseline before attributing a failure
 or success to the product under test.
 
+Record the tag or release that each SHA-pinned action or dependency stands
+for, and verify that the pinned SHA exists in that source repository and
+resolves to the commit of that tag or release, for example by querying the
+hosting API for the SHA. A pin that does not exist, or that resolves to a
+different commit, is a supply-chain defect even when the workflow runs.
+
 ### SEC-AUTHZ-001 — Scope of external and destructive actions
 
 Before publishing, deploying, spending, sending messages, changing remote

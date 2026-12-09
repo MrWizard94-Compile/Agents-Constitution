@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.14.0 — 2026-12-09
+
+- `SEC-SUPPLY-001`: each SHA-pinned action or dependency records the tag or release it stands for and is verified to resolve to that commit.
+- `REL-HARDEN-001`: a new or changed release workflow needs a successful non-publishing dry run before it merges; a release counts as proven only when an independently downloaded copy of the published object matches the built artifact.
+
 ## 7.13.0 — 2026-12-09
 
 - `VCS-INTEG-001`: a CI workflow is not a merge barrier until branch rules require its checks (exact check names, rename and permission caps, no unobserved protection claims); a stacked PR names its prerequisite; a conflict resolution that replaces a loop with a step function moves every per-iteration action and tests it.

@@ -236,6 +236,12 @@ the approval record as that observation. Do not treat an observed trial,
 demo or live-consumer result as the human approval. A checker that lets one
 class close the other is wrong.
 
+A new or changed release workflow needs at least one successful
+non-publishing dry run before the change that adds it merges. A release or
+deploy counts as proven only when the published remote object exists and the
+hash of an independently downloaded copy matches the built artifact. A
+token-permission readout or a pre-upload checksum is not that proof.
+
 ## Project lifecycle
 
 ### LIFE-PHASE-001 — Respect maturity

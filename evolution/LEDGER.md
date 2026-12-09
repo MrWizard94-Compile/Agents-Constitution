@@ -2,9 +2,19 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-09 — Pin provenance, release dry runs and release proof (`SEC-SUPPLY-001`, `REL-HARDEN-001`)
+
+**Observed gap:** Queued proposals described a project workflow pinned to an action SHA that did not correspond to the release it was meant to use, and warned that a token-permission readout or a pre-upload checksum does not prove a published release. Current law required pinning but not checking that a pin resolves to its named release, and had no release-proof standard.
+
+**Meaningful change:** `SEC-SUPPLY-001` requires recording what each pin stands for and verifying the SHA resolves to that tag's commit. `REL-HARDEN-001` requires a non-publishing dry run before a release workflow merges and defines release proof as a matching independently downloaded copy. The proposed `REL-PROOF-001` was folded into `REL-HARDEN-001` and is listed as never adopted.
+
+**Falsification:** Removing any of six guarded phrases must fail `tools/validate-source.py` and `QueuedProposalSafeguardTests`. Applied to this repository on 2026-12-09: `actions/checkout` pin `3d3c42e5` resolves to tag `v7.0.1` and `actions/setup-python` pin `ece7cb06` to `v6.3.0` via the hosting API; a pin that returned no commit or a different tag commit would be a defect under the new text.
+
+**Boundary:** authored from frozen `389e98df95e24d6fe790dcc440e1edd5acd31482` (skill 7.13.0) under the standing Director delegation. No protected rule changed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-09 — Integration and history clauses from the queued batch (`VCS-INTEG-001`, `VCS-HISTORY-001`)
 
-**Observed gap:** Queued proposals recorded five failures in game-project integration work: a handoff called a CI workflow a gate while branch rules did not require it; a PR cut from an unmerged PR hid its prerequisite; a dependent branch replayed pre-squash commits after its prerequisite was squash-merged; a `rebase --onto` used a cutoff that was not in the branch; and a rebase that replaced an inline simulation loop with a step function silently dropped a per-tick action. Current law named none of these.
+**Observed gap:** Queued proposals described five integration hazards from game-project work (wording corrected in 7.14.0): a CI workflow presented as a gate while branch rules did not require it; a PR cut from an unmerged PR hid its prerequisite; a dependent branch replayed pre-squash commits after its prerequisite was squash-merged; a `rebase --onto` used a cutoff that was not in the branch; and a rebase that replaced an inline simulation loop with a step function silently dropped a per-tick action. Current law named none of these.
 
 **Meaningful change:** `VCS-INTEG-001` gains the CI-gate, stacked-PR and step-function clauses; `VCS-HISTORY-001` gains the squash-retarget procedure, which applies only after the director authorizes the rewrite, and the cutoff-ancestor check. The proposed new ID `VCS-GATE-001` was folded into `VCS-INTEG-001`. Thirteen phrases are guarded by `reviewed_evidence_contract_errors`.
 
