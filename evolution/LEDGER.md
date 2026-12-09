@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-09 — Record rejected proposals and the first queued-batch decisions (`GOV-ARCHIVE-001`)
+
+**Observed gap:** The proposal register allowed only pending, incorporated, covered, superseded and obsolete. A private batch of queued proposals contained an item that is project work rather than law; recording it as obsolete or covered would misstate the decision, and leaving it pending would hide it. The batch also held items already covered by current law, one whose source text was unavailable, and items that amend a protected rule.
+
+**Meaningful change:** `tools/check-proposals.py` and `GOV-ARCHIVE-001` accept `rejected` with the excluding rule named. The register records content digests, reviewed commit and version for seven batch items: one rejected (`GOV-RATCHET-001`), two covered (`PERF-REASON-001`; `VCS-INTEG-001` and `TEST-REGRESSION-001`), one pending its source, three pending Director review for protected `DOC-SYNC-001`. Missing items 12 and 13 are listed in the register README without entries.
+
+**Falsification:** `test_rejected_resolves_and_unknown_dispositions_still_fail` must fail if `rejected` is removed or if an unknown status such as `deferred` is accepted. `python tools/check-proposals.py --require-resolved` must report the four pending items rather than an empty queue.
+
+**Boundary:** authored from frozen `99d46778fa4665b152509bf87d671bf9e2e059eb` (skill 7.11.0) under the standing Director delegation in `GOV-CHANGE-001`. No protected rule text changed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-09 — Record the standing Director delegation to Keeper (`GOV-CHANGE-001`, `SOP.md` Stage 9)
 
 **Observed gap:** The Human Director said he "will very rarely review it" and that "Keeper needs to manage it solo", but no canonical text named a maintainer. `SOP.md` Stage 9 reserved release for separate approval with no standing route, so each routine release either waited on a rare review or relied on an unrecorded instruction.

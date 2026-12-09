@@ -115,6 +115,16 @@ class ProposalRegisterTests(unittest.TestCase):
         self.assertEqual(counts, {"pending": 1})
         self.assertIn("1 unresolved proposal(s) remain", errors)
 
+    def test_rejected_resolves_and_unknown_dispositions_still_fail(self):
+        self.entry["status"] = "rejected"
+        self.save()
+        self.assertEqual(REGISTER.check(self.root, True), ([], {"rejected": 1}))
+        for status in ("deferred", "missing", "Rejected"):
+            with self.subTest(status=status):
+                self.entry["status"] = status
+                self.save()
+                self.assertIn(f"{self.entry['id']}: invalid decision status", REGISTER.check(self.root)[0])
+
     def test_sop_canonical_home_can_resolve_a_proposal(self):
         self.entry["rule_ids"] = ["SOP-EXEC-001"]
         self.save()

@@ -266,6 +266,108 @@
         "OBS-PRIV-001"
       ],
       "reason": "Closure points to accepted PR 13; current law retains exact lifecycle, least-intrusive capture, capture approval and privacy safeguards."
+    },
+    {
+      "id": "queued-2026-10-02",
+      "title": "Cross-OS determinism pinning",
+      "status": "pending",
+      "rule_ids": [
+        "ENG-REPRO-001",
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Deferred pending source: the batch says the full proposed text is in a separate private report that the reviewer could not locate; adopting a summary would invent rule text. REL-DETERM-001 already covers lossless length-prefixed digest framing.",
+      "kind": "local-proposal",
+      "content_sha256": "ca6ca319283f72f34496eea2c28e65d673a81fdd046ce01361a098c3265fd418",
+      "private_recovery": true,
+      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
+      "resolution_version": "7.12.0"
+    },
+    {
+      "id": "queued-2026-10-05",
+      "title": "Label dated evidence versus current contract in status documents",
+      "status": "pending",
+      "rule_ids": [
+        "DOC-SYNC-001"
+      ],
+      "reason": "Prepared, awaiting Director review: amends protected DOC-SYNC-001, which GOV-CHANGE-001 step 6 reserves for explicit Human Director review before merge.",
+      "kind": "local-proposal",
+      "content_sha256": "8a49461ae3b9bdc68d085c25fa957ceaa2beb640d02e631b126df3f33e136b84",
+      "private_recovery": true,
+      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
+      "resolution_version": "7.12.0"
+    },
+    {
+      "id": "queued-2026-10-08",
+      "title": "Documentation of behavior that needs unmerged changes combined",
+      "status": "pending",
+      "rule_ids": [
+        "DOC-SYNC-001"
+      ],
+      "reason": "Prepared, awaiting Director review: amends protected DOC-SYNC-001 (GOV-CHANGE-001 step 6).",
+      "kind": "local-proposal",
+      "content_sha256": "c4efac576eb7d21c826a0f07e4e1d7dc850e4551044f8616272db598127ae41b",
+      "private_recovery": true,
+      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
+      "resolution_version": "7.12.0"
+    },
+    {
+      "id": "queued-diff-measurement-labels",
+      "title": "Exact output labels for measurements copied back by others",
+      "status": "pending",
+      "rule_ids": [
+        "DOC-SYNC-001"
+      ],
+      "reason": "Unlisted diff in the queued batch directory. Prepared, awaiting Director review: amends protected DOC-SYNC-001 (GOV-CHANGE-001 step 6).",
+      "kind": "local-proposal",
+      "content_sha256": "a743c7ee69b200842c5cf47229976fb645feb6f1f4ef6b06eb5dddf179c3da04",
+      "private_recovery": true,
+      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
+      "resolution_version": "7.12.0"
+    },
+    {
+      "id": "queued-2026-10-07",
+      "title": "Per-unit ceiling with yielding schedulers",
+      "status": "covered",
+      "rule_ids": [
+        "PERF-REASON-001",
+        "PERF-BUDGET-001"
+      ],
+      "reason": "PERF-REASON-001 already requires measuring the largest indivisible unit before spreading work over ticks and states that yielding between expensive units does not bound one unit; a second clause would duplicate it.",
+      "kind": "local-proposal",
+      "content_sha256": "f3ed43ec209235d259ffe26423d38bc3a06e2c0f174f9a0be1ac78e3bc4ed2b2",
+      "private_recovery": true,
+      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
+      "resolution_version": "7.12.0"
+    },
+    {
+      "id": "queued-diff-combined-suite",
+      "title": "Run the combined suite after a rebase or merge",
+      "status": "covered",
+      "rule_ids": [
+        "VCS-INTEG-001",
+        "TEST-REGRESSION-001"
+      ],
+      "reason": "VCS-INTEG-001 requires validating the combined changes and verifying the merged result; TEST-REGRESSION-001 requires retesting affected and full suites after a correction.",
+      "kind": "local-proposal",
+      "content_sha256": "d08e2187122ee71612c84d58a2a33913e82a41208f9e5f74ad24c6ae8bb8731e",
+      "private_recovery": true,
+      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
+      "resolution_version": "7.12.0"
+    },
+    {
+      "id": "queued-2026-10-18",
+      "title": "Add a CI gate to one project repository",
+      "status": "rejected",
+      "rule_ids": [
+        "GOV-RATCHET-001",
+        "GOV-EVOLVE-001"
+      ],
+      "reason": "Project work for one repository, not a reusable rule; GOV-RATCHET-001 avoids a narrow rule for a one-off incident. Track it in that project.",
+      "kind": "local-proposal",
+      "content_sha256": "6e6d827f3b5d7f42d62dde0132172df7e9f4c819fa9dbbc9a2425da2c0dd3c7c",
+      "private_recovery": true,
+      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
+      "resolution_version": "7.12.0"
     }
   ]
 }

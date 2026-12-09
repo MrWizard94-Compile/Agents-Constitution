@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STATUSES = {"pending", "incorporated", "covered", "superseded", "obsolete"}
+STATUSES = {"pending", "incorporated", "covered", "superseded", "obsolete", "rejected"}
 KINDS = {"public-patch", "local-proposal", "historical-pr"}
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")

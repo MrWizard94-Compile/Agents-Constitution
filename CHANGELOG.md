@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.12.0 — 2026-12-09
+
+- The proposal register gains a `rejected` disposition (`tools/check-proposals.py`, `GOV-ARCHIVE-001`); unknown dispositions still fail.
+- First decisions on the private queued batch (`evolution/proposals/README.md`, `manifest.json`): one item rejected as project work, two already covered, one deferred pending its source text, three pending Director review because they amend protected `DOC-SYNC-001`; items 12 and 13 recorded as missing.
+
 ## 7.11.0 — 2026-12-09
 
 - Record the Human Director's standing delegation of this repository to Keeper under `GOV-CHANGE-001` (`governance/EVOLUTION.md`): Keeper is the single maintainer and integrator and may merge, version, tag and release changes that weaken nothing. Anything that loosens safety, security, a protected rule, the Director's authority or the delegation's scope still needs the Director's explicit yes; step 6 is unchanged. `SOP.md` Stage 9 now points to this record for release approval of non-weakening Constitution changes only; every other separately approved item is unchanged. Guarded by `director_delegation_errors`.

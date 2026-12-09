@@ -113,7 +113,7 @@ The second audits main's existing PR/CI/history controls. These commands
 read GitHub and never modify settings or delete branches.
 
 The [proposal register](evolution/proposals/README.md) records the review and
-disposition of all 17 known proposal variants and historical closures. It
+disposition of every known proposal variant and historical closure. It
 retains the nine original public patches byte-for-byte in an archive outside
 the binding manifest. Archived patches are historical evidence; load active
 law from its canonical homes. A decision becomes effective only when its
