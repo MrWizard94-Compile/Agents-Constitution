@@ -1,6 +1,6 @@
 # Constitutional evolution and single source of truth
 
-**Version:** 7.11.0
+**Version:** 7.12.0
 
 **Authority:** `AGENTS.md`
 **Canonical repository:** `MrWizard94-Compile/Agents-Constitution`
@@ -168,7 +168,8 @@ instead of publishing private content. Historical text is not active law.
 
 Record each reviewed proposal's provenance, explicit disposition, rationale
 and current canonical home. Distinguish pending, incorporated, already covered,
-superseded and obsolete work. Preserve original patch hashes when archiving;
+superseded, obsolete and rejected work; a rejection names the rule that
+excludes it. Preserve original patch hashes when archiving;
 moving a file or closing a PR alone is not evidence of review or acceptance.
 Validate the proposal register before reporting an empty unresolved queue.
 

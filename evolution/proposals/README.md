@@ -42,3 +42,23 @@ root to validate this register, canonical homes and archive hashes and reject
 an unresolved queue. Ordinary validation allows explicitly pending entries.
 The checker and source mutation tests establish structural integrity, not
 proof that every future agent or product will comply with the rule.
+
+## 2026-12 review of the private queued batch
+
+A private batch of queued proposals (23 listed items plus 11 diff files,
+written against 6.16.x) is reviewed against current `main` from 7.12.0 on.
+The original text stays private; each entry records the SHA-256 of its exact
+private bytes, the reviewed commit and the resolving version. Versions named
+in the batch (6.16.5, 6.17.0, 6.17.1) are obsolete and were not reused.
+Items numbered 12 and 13 are referenced by the batch but absent from it; they
+have no recorded content and so no register entry. Rows are added as each
+decision lands on `main`.
+
+| Item | Disposition and canonical home |
+|---|---|
+| 2 (cross-OS determinism) | Pending: the full proposed text is in a private report that was not available to the reviewer; a summary is not adopted. `REL-DETERM-001` already covers lossless digest framing |
+| 5, 8 and an unlisted measurement-label diff | Pending Director review: they amend protected `DOC-SYNC-001` (`GOV-CHANGE-001` step 6) |
+| 7 (indivisible work units) | Already covered by `PERF-REASON-001`: measure the largest indivisible unit; yielding between units does not bound one unit |
+| Unlisted combined-suite-after-rebase diff | Already covered by `VCS-INTEG-001` (validate the combined changes, verify the merged result) and `TEST-REGRESSION-001` (retest affected and full suites) |
+| 18 (one project's CI workflow) | Rejected as law: project work, not a reusable rule (`GOV-RATCHET-001`, `GOV-EVOLVE-001`) |
+| 12, 13 | Missing: referenced but absent from the batch; nothing to review |
