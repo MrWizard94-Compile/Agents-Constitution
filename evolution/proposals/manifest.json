@@ -495,6 +495,202 @@
       "private_recovery": true,
       "reviewed_against": "389e98df95e24d6fe790dcc440e1edd5acd31482",
       "resolution_version": "7.14.0"
+    },
+    {
+      "id": "queued-2026-10-01",
+      "title": "Paired memory layouts agree field for field",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Adopted in TEST-DOMAIN-001 from the queued diff text; the diff itself targeted 6.16.4 and did not apply.",
+      "kind": "local-proposal",
+      "content_sha256": "f5c517824f1e82a00d8dc04568013cf7bf6dad88e50ce3fa5aeac3cd255b8e2c",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-diff-paired-layouts",
+      "title": "Paired layouts (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Same requirement as item 1; law text reused, version and validator hunks re-authored for current main.",
+      "kind": "local-proposal",
+      "content_sha256": "a640a8eb9cb63734a7c5b686e59c65fa70a4ccd38d7549a6639d0fe81b11441f",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-03",
+      "title": "State whether GPU validation ran",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Joined to the paired-layout clause in TEST-DOMAIN-001; a skipped GPU check stays an open gate.",
+      "kind": "local-proposal",
+      "content_sha256": "bee6f900172248e0c26c02f72bae38d3f1ce7837cc4d889d7b65ba6ac9dc5d87",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-06",
+      "title": "Composed production tick, not helper-level tests",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Extends the existing shipped-entry requirement in TEST-DOMAIN-001 with the production timestep.",
+      "kind": "local-proposal",
+      "content_sha256": "3e690da40efa7ed9dc56d638a1cdc4036d48b52601c324d75089261a8e1c467a",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-15",
+      "title": "Multi-axis substep motion through the real tick",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Proposed for TEST-QUALITY-001; placed in TEST-DOMAIN-001 with the other tick-loop clauses so the requirement has one home.",
+      "kind": "local-proposal",
+      "content_sha256": "aa395d10784e214f1b75065bbffcf5725d0a78bda2b996435731be7cbac71e0a",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-diff-substep-motion",
+      "title": "Substep motion (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Same requirement as item 15.",
+      "kind": "local-proposal",
+      "content_sha256": "119da104222d9824a57b0681d7e65e770b6981b4f3a3b156f797071118983f52",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-19",
+      "title": "Sweep the claimed input range",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Proposed for protected TEST-BEHAVIOR-001; placed in non-protected TEST-DOMAIN-001 where the physics and tick clauses live, which needs no protected-rule change.",
+      "kind": "local-proposal",
+      "content_sha256": "4f4b2c6f50b1be50a4e0c2c81884872611e7ac81e4e40ba83a11d52b0e397aa6",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-20",
+      "title": "Frame-loop testing through the shipped frame function",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Merged with item 21; the generic refresh-above, at, and hitch cases replace the fixed example rates.",
+      "kind": "local-proposal",
+      "content_sha256": "a0f7448dd3daec16d9064520fc2c68ed25de0f20e0ea9a44553439ede50050c3",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-21",
+      "title": "Fixed-tick frames above, at and with a hitch",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Merged with item 20 in TEST-DOMAIN-001.",
+      "kind": "local-proposal",
+      "content_sha256": "db98adc544f0592b0ddb9369f83fcb63a7d4eeb844b59081c5c3e00bedd4e95c",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-diff-fixed-tick-frames",
+      "title": "Fixed-tick frames (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Same requirement as item 21.",
+      "kind": "local-proposal",
+      "content_sha256": "a246bfe0556896ece4e8f32f6a7a7ab3c3b32feb088fdd8ea651f6be0fa03e2c",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-22",
+      "title": "Rare-band thresholds must be reachable",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-DOMAIN-001"
+      ],
+      "reason": "Generalized from one observed dead threshold into a measured-distribution requirement in TEST-DOMAIN-001.",
+      "kind": "local-proposal",
+      "content_sha256": "88fe1f01afc6f9336e7ac37d37ec6c481ed849d254590cec7f15ce1a987de313",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-17",
+      "title": "Loadable fixtures take live format versions",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-REGRESSION-001"
+      ],
+      "reason": "Adopted in TEST-REGRESSION-001 together with the unlisted compatibility-axis diff.",
+      "kind": "local-proposal",
+      "content_sha256": "11aec46d0d88b1a2193dd757b757032dd34271d5a92c72ddd12671aeaceaa6fb",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-diff-live-version-fixtures",
+      "title": "Live-version fixtures (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-REGRESSION-001"
+      ],
+      "reason": "Same requirement as item 17.",
+      "kind": "local-proposal",
+      "content_sha256": "97e770a8df0a1ca2cd5e44f0ef344f8f0a082d045fa40e904b883f8890c81ff7",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-diff-compat-axis-fixtures",
+      "title": "One fixture per compatibility axis",
+      "status": "incorporated",
+      "rule_ids": [
+        "TEST-REGRESSION-001"
+      ],
+      "reason": "Unlisted diff in the queued batch directory; appended to TEST-REGRESSION-001 rather than rewriting its opening sentence.",
+      "kind": "local-proposal",
+      "content_sha256": "6690ea9744e78e13cdd450de1221b3bffd70306636c6426b5b01e293806f3048",
+      "private_recovery": true,
+      "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
+      "resolution_version": "7.15.0"
     }
   ]
 }

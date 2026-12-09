@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-09 — Testing clauses from the queued batch (`TEST-DOMAIN-001`, `TEST-REGRESSION-001`)
+
+**Observed gap:** Queued proposals from game-project work described tests that passed while the shipped behavior was wrong or unproven: a CPU/shader layout checked only by size and compile; headless runs that skipped GPU validation; helper-level, single-axis or timer-only tests that never drove the shipped frame function, so a zero-tick frame above the tick rate could cancel state; a collision fixture placed in the only region that worked; a rare-band threshold above the measured maximum whose test passed through a broader clause; and fixtures with copied format-version literals or two changed compatibility axes.
+
+**Meaningful change:** `TEST-DOMAIN-001` gains the paired-layout and GPU-validation clause, the shipped-tick clause (production timestep; above, at and hitch frames; multi-axis substeps; swept input range) and the reachable-threshold clause. `TEST-REGRESSION-001` gains the live-version and one-axis-per-fixture clause. Item 19, proposed for protected `TEST-BEHAVIOR-001`, lives in `TEST-DOMAIN-001` so no protected rule changes.
+
+**Falsification:** Removing any of seventeen guarded phrases must fail `tools/validate-source.py` and `QueuedProposalSafeguardTests`. In review: a tick-loop claim tested only with a frame time equal to the tick, a layout accepted on size plus compile, or a loadable fixture with a literal format version fails.
+
+**Boundary:** authored from frozen `96429064bc168947f9abc5c5360f8f99a346c7e0` (skill 7.14.0) under the standing Director delegation. No protected rule changed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-09 — Pin provenance, release dry runs and release proof (`SEC-SUPPLY-001`, `REL-HARDEN-001`)
 
 **Observed gap:** Queued proposals described a project workflow pinned to an action SHA that did not correspond to the release it was meant to use, and warned that a token-permission readout or a pre-upload checksum does not prove a published release. Current law required pinning but not checking that a pin resolves to its named release, and had no release-proof standard.

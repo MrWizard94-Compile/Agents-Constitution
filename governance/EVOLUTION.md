@@ -1,6 +1,6 @@
 # Constitutional evolution and single source of truth
 
-**Version:** 7.14.0
+**Version:** 7.15.0
 
 **Authority:** `AGENTS.md`
 **Canonical repository:** `MrWizard94-Compile/Agents-Constitution`

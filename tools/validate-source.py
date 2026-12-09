@@ -315,6 +315,27 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
     These are structural guards, not proof of future agent compliance.
     """
     requirements = {
+        ("law/ENGINEERING.md", "TEST-REGRESSION-001"): (
+            "from the live constant or from a round trip through the production writer",
+            "keeps that old literal",
+            "prove each axis with its own fixture",
+            "a fixture that changes two axes at once does not prove",
+        ),
+        ("law/ENGINEERING.md", "TEST-DOMAIN-001"): (
+            "both ordered declarations",
+            "equal size with swapped fields is a failure",
+            "states whether gpu pipeline validation actually ran",
+            "is an open acceptance gate, not a pass",
+            "at the production timestep",
+            "does not satisfy a claim about the composed production tick",
+            "at a refresh rate above the tick rate, at the tick rate, and with a hitch",
+            "zero-tick frame",
+            "large on more than one axis at once",
+            "not at one hand-picked point",
+            "the threshold must fall inside that distribution",
+            "passes only because of the band clause",
+            "the clause is dead and its test is not evidence for it",
+        ),
         ("law/SECURITY.md", "SEC-SUPPLY-001"): (
             "resolves to the commit of that tag or release",
             "a pin that does not exist, or that resolves to a different commit, is a supply-chain defect",

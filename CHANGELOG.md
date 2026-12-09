@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.15.0 — 2026-12-09
+
+- `TEST-DOMAIN-001`: paired memory layouts need field-order evidence and GPU-facing changes state whether GPU validation ran; tick, timing and motion claims are tested through the shipped frame or tick function at the production timestep, above and at the tick rate and with a hitch, with multi-axis substep moves and across the claimed input range; rare-band thresholds must be reachable in the measured distribution.
+- `TEST-REGRESSION-001`: loadable fixtures take format versions from the live constant or production writer; each compatibility axis gets its own fixture.
+
 ## 7.14.0 — 2026-12-09
 
 - `SEC-SUPPLY-001`: each SHA-pinned action or dependency records the tag or release it stands for and is verified to resolve to that commit.
