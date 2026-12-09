@@ -466,6 +466,35 @@
       "private_recovery": true,
       "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
       "resolution_version": "7.13.0"
+    },
+    {
+      "id": "queued-2026-10-16",
+      "title": "Verify action pins and dry-run release workflows",
+      "status": "incorporated",
+      "rule_ids": [
+        "SEC-SUPPLY-001",
+        "REL-HARDEN-001"
+      ],
+      "reason": "Pin verification joins SEC-SUPPLY-001 (dependency provenance); the dry-run requirement joins REL-HARDEN-001 (pre-ship evidence).",
+      "kind": "local-proposal",
+      "content_sha256": "e6f6a0e42fa10c2e432aff02a36bfbf1900dd5c80ba3d19134c757a725cee0af",
+      "private_recovery": true,
+      "reviewed_against": "389e98df95e24d6fe790dcc440e1edd5acd31482",
+      "resolution_version": "7.14.0"
+    },
+    {
+      "id": "queued-2026-10-28-release-proof",
+      "title": "Release proof is an independently downloaded matching copy",
+      "status": "incorporated",
+      "rule_ids": [
+        "REL-HARDEN-001"
+      ],
+      "reason": "Folded into existing REL-HARDEN-001 instead of the proposed new REL-PROOF-001 (GOV-RATCHET-001).",
+      "kind": "local-proposal",
+      "content_sha256": "389faf6277fd636185d139870d69b8c3b63b01ff4b7f08e745876a0e5bbddfc3",
+      "private_recovery": true,
+      "reviewed_against": "389e98df95e24d6fe790dcc440e1edd5acd31482",
+      "resolution_version": "7.14.0"
     }
   ]
 }

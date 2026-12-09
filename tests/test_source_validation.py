@@ -760,6 +760,12 @@ class GovernanceMaintenanceTests(unittest.TestCase):
 
 
 QUEUED_PROPOSAL_SAFEGUARDS = [
+    ("law/SECURITY.md", "SEC-SUPPLY-001", "resolves to the commit of that tag or release"),
+    ("law/SECURITY.md", "SEC-SUPPLY-001", "a pin that does not exist, or that resolves to a different commit, is a supply-chain defect"),
+    ("law/OPERATIONS.md", "REL-HARDEN-001", "non-publishing dry run before the change that adds it merges"),
+    ("law/OPERATIONS.md", "REL-HARDEN-001", "the published remote object exists"),
+    ("law/OPERATIONS.md", "REL-HARDEN-001", "independently downloaded copy matches the built artifact"),
+    ("law/OPERATIONS.md", "REL-HARDEN-001", "a pre-upload checksum is not that proof"),
     ("law/OPERATIONS.md", "VCS-INTEG-001", "a ci workflow is not a merge barrier until the hosting branch rules require its checks"),
     ("law/OPERATIONS.md", "VCS-INTEG-001", "names the exact required check names"),
     ("law/OPERATIONS.md", "VCS-INTEG-001", "name the old and new check names"),

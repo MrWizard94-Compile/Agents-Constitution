@@ -66,3 +66,5 @@ decision lands on `main`.
 | 10 | Incorporated in `VCS-INTEG-001`: a stacked PR names and links its prerequisite |
 | 11, 14 and the rebase-cutoff diff | Incorporated in `VCS-HISTORY-001`: squash retarget only under director authorization; confirm the cutoff is an ancestor |
 | 2026-10-28 step-function note and its diff | Incorporated in `VCS-INTEG-001`: move every per-iteration action into the replacing step function |
+| 16 | Incorporated in `SEC-SUPPLY-001` (pins resolve to their named tag) and `REL-HARDEN-001` (dry run before a release workflow merges) |
+| 2026-10-28 release-proof note | Incorporated in `REL-HARDEN-001` (not a new `REL-PROOF-001`): independently downloaded copy must match |

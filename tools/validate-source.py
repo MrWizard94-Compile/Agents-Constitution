@@ -315,6 +315,10 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
     These are structural guards, not proof of future agent compliance.
     """
     requirements = {
+        ("law/SECURITY.md", "SEC-SUPPLY-001"): (
+            "resolves to the commit of that tag or release",
+            "a pin that does not exist, or that resolves to a different commit, is a supply-chain defect",
+        ),
         ("law/OPERATIONS.md", "VCS-HISTORY-001"): (
             "when the director has authorized rewriting a dependent branch",
             "pre-squash commits are not replayed",
@@ -379,6 +383,10 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "a displayed excerpt is not a complete replacement file", "complete workspace file",
             "including definitions and tests outside the edited region", "intentionally authorized deletion"),
         ("law/OPERATIONS.md", "REL-HARDEN-001"): (
+            "non-publishing dry run before the change that adds it merges",
+            "the published remote object exists",
+            "independently downloaded copy matches the built artifact",
+            "a pre-upload checksum is not that proof",
             "approver, the time and the source", "do not invent a trial",
             "do not treat the approval record as that observation",
             "do not treat an observed trial, demo or live-consumer result as the human approval"),
