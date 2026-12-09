@@ -1,6 +1,6 @@
 # WPAI delivery SOP
 
-**Version:** 3.5.0
+**Version:** 7.11.0
 
 **Authority:** `AGENTS.md`
 **Applies to:** Human-directed work under the WPAI Constitution
@@ -198,7 +198,7 @@ evidence before claiming the requested scope complete.
 
 Standing Director authorization requires publication of durable work in the authorized canonical project repository. This covers implementation, documentation, research, assessments, benchmarks, negative findings, evidence-backed blockers, operational handoffs, amendments and corrective work. A read-only investigation can yield a publishable assessment. An explicit narrower Director instruction can suspend publication. Conversation and inspection without a durable artifact require no commit.
 Record the publication disposition at intake. For durable Git work, run the workflow-record completion checker with the independently scoped repository and baseline. Record separate destination observations for operational delivery. Use direct commits and pushes on permitted branches where protections allow. Use a transient staging-to-main PR only for mandatory protected integration. Obtain any required Director decision in conversation, validate the combined result, merge and close within the same successful invocation. If blocked, close the PR and preserve the exact proposal on staging or in an approved recoverable artifact. Verify zero open PRs at successful closeout.
-Secrets, confidential disclosures, unrelated repositories, release, deployment, spending, destructive actions and external communications require separate approval. Verify that the Director authorized each such action and destination. Verify remote state after each
+Secrets, confidential disclosures, unrelated repositories, release, deployment, spending, destructive actions and external communications require separate approval. Verify that the Director authorized each such action and destination. For a change to the canonical Constitution repository that weakens nothing, the standing Director delegation recorded under `GOV-CHANGE-001` is that approval for merge, tag and release; every other item in this list still needs its own approval. Verify remote state after each
 external action. Protect shared history; never force-push to cover drift.
 Release tags and published versions are immutable.
 Before claiming a PR current or recommending a merge order, verify the

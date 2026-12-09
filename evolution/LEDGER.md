@@ -2,6 +2,26 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-09 — Record the standing Director delegation to Keeper (`GOV-CHANGE-001`, `SOP.md` Stage 9)
+
+**Observed gap:** The Human Director said he "will very rarely review it" and that "Keeper needs to manage it solo", but no canonical text named a maintainer. `SOP.md` Stage 9 reserved release for separate approval with no standing route, so each routine release either waited on a rare review or relied on an unrecorded instruction.
+
+**Meaningful change:** `GOV-CHANGE-001` records the delegation: who approved it (the Human Director, answering "YES." on 2026-12-09 at 11:51 AM America/New_York), what Keeper may do (review, merge, version, tag, release changes that weaken nothing under `GOV-RATCHET-001`), the boundary (loosening safety, security, protected rules, the Director's authority or the delegation's scope still needs the Director's explicit yes; step 6 unchanged; spending, destructive actions, secrets, disclosures, deployment, external communications and other repositories excluded), and a recheck trigger. Stage 9 points to it without changing any other item.
+
+**Falsification:** Remove any guarded boundary phrase (for example "Step 6 above is unchanged" or "still needs the Director's explicit yes in conversation before merge") or the Stage 9 sentence "every other item in this list still needs its own approval": `tools/validate-source.py` and `test_delegation_boundary_and_sop_pointer_are_guarded` must fail. A review that finds the note grants anything the Director did not approve also falsifies it.
+
+**Boundary:** authored from frozen `fa1dae237a2d6fd2229339f4bf7eca6c7e8855b5` (skill 7.10.0). Authority change approved by the Human Director in conversation before merge (`GOV-CHANGE-001` step 6). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
+## 2026-12-09 — Keep README, document headers and the registry consistent with shipped tools and history (`DOC-SYNC-001`, Versioning, `GOV-ARCHIVE-001`)
+
+**Observed gap:** The 2026-12-09 health baseline at `046e57b` found that `README.md` did not document `check-branch-names.py`, `check-branch-budget.py`, `--from-git` or `--verify-only` (shipped in 7.1.0–7.7.0); that the `**Version:**` headers read 7.0.0 (`AGENTS.md`), 3.5.0 (`SOP.md`) and 1.0.0 (`governance/EVOLUTION.md`) while Versioning defines one pack version; and that the never-adopted IDs `TEST-CULL-001`, `TEST-PAYLOAD-001` and `TEST-SAMPLE-001` in the proposal register were absent from the registry, so nothing stopped their reuse. No validator caught any of these.
+
+**Meaningful change:** README documents each tool and audit mode; the three headers state the pack version and Versioning says so; the registry lists the three IDs as never adopted. New checks `readme_tool_errors`, `document_version_errors` and `candidate_id_registry_errors` make each drift a validation failure.
+
+**Falsification:** Delete `check-branch-budget.py` or `--from-git` from README, set any one header back to an old version, or drop `TEST-CULL-001` from the registry: `tools/validate-source.py` and the matching `GovernanceMaintenanceTests` test must fail.
+
+**Boundary:** authored from frozen `fa1dae237a2d6fd2229339f4bf7eca6c7e8855b5` (skill 7.10.0). No rule text was weakened. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-08 — History-pinned checks run from a shallow checkout or fail closed naming the commit (`TEST-PARITY-001`)
 
 **Observed gap:** A hosted agent session attaches this repository as a depth-1 clone, yet the validation `GOV-CHANGE-001` mandates, `python -m unittest discover -s tests`, ended in `ERROR` in `test_current_register_and_original_git_archive_have_independent_provenance`. The test ran `git show c5331af55d3aadf30633c96ae2404845ec830723:evolution/pending/manifest.json`, and that commit is absent from a shallow checkout. CI uses `fetch-depth: 0`, so it never showed the failure. The raw `CalledProcessError` looked like a content regression, and Git worded the missing commit as a missing path (`path ... does not exist in '<sha>'`). Every shallow-checkout invocation therefore carried an unexplained red that had to be reclassified by judgment, or invited skipping or weakening the test.

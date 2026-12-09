@@ -467,6 +467,56 @@ def mirror_verify_contract_errors(evolution: str) -> list[str]:
     ]
 
 
+def director_delegation_errors(evolution: str, sop: str) -> list[str]:
+    """Guard the bounded standing Director delegation in GOV-CHANGE-001 and its SOP Stage 9 pointer."""
+    section = re.search(r"^## GOV-CHANGE-001\b.*?\n(.*?)(?=^## |\Z)", evolution, re.MULTILINE | re.DOTALL)
+    if section is None:
+        return ["GOV-CHANGE-001 section missing"]
+    normalized = " ".join(section.group(1).casefold().split())
+    required = (
+        "standing director delegation",
+        "the approval came from the human director; keeper did not grant it to itself",
+        "a change that weakens nothing",
+        "still needs the director's explicit yes in conversation before merge",
+        "step 6 above is unchanged",
+        "does not approve spending, destructive actions",
+        "recheck trigger",
+    )
+    errors = [f"GOV-CHANGE-001 delegation safeguard missing: {term}" for term in required if term not in normalized]
+    stage = re.search(r"^## 9\. [^\n]+\n(.*?)(?=^## |\Z)", sop, re.MULTILINE | re.DOTALL)
+    body = " ".join(stage.group(1).casefold().split()) if stage else ""
+    for term in ("standing director delegation recorded under gov-change-001",
+                 "every other item in this list still needs its own approval"):
+        if term not in body.replace('`', ""):
+            errors.append(f"SOP stage 9 delegation pointer missing: {term}")
+    return errors
+
+
+def document_version_errors(documents: dict[str, str], version: str) -> list[str]:
+    """Each governed document header states the single pack VERSION (Versioning)."""
+    errors = []
+    for name, body in documents.items():
+        found = re.findall(r"^\*\*Version:\*\* (\S+)$", body, re.MULTILINE)
+        if found != [version]:
+            errors.append(f"{name} Version header {found} does not equal VERSION {version}")
+    return errors
+
+
+def readme_tool_errors(readme: str, tools: list[str]) -> list[str]:
+    """DOC-SYNC-001: README documents every shipped tool and its audit modes."""
+    errors = [f"README.md does not document tools/{name}" for name in tools if name not in readme]
+    for flag in ("--from-git", "--verify-only", "--closeout"):
+        if flag not in readme:
+            errors.append(f"README.md does not document {flag}")
+    return errors
+
+
+def candidate_id_registry_errors(manifest: str, registry: str) -> list[str]:
+    """Every rule-shaped ID named in the proposal register is in the registry (active, retired or never adopted)."""
+    ids = sorted(set(re.findall(r"\b[A-Z]{2,7}(?:-[A-Z]{2,12})?-\d{3}\b", manifest)))
+    return [f"proposal register names unregistered ID: {rule}" for rule in ids if rule not in registry]
+
+
 def validate(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     required = MINIMUM_MIRROR | {"README.md", "CHANGELOG.md", "evolution/LEDGER.md", "docs/ARCHITECTURE.md", "docs/SOURCE-INVENTORY.md"}
@@ -539,6 +589,13 @@ def validate(root: Path = ROOT) -> list[str]:
     errors.extend(freeze_contract_errors(evolution, skill))
     errors.extend(review_slot_closeout_errors(evolution))
     errors.extend(mirror_verify_contract_errors(evolution))
+    errors.extend(director_delegation_errors(evolution, sop))
+    errors.extend(document_version_errors({"AGENTS.md": agents, "SOP.md": sop, "governance/EVOLUTION.md": evolution}, version))
+    errors.extend(readme_tool_errors((root / "README.md").read_text(encoding="utf-8-sig"),
+                                     sorted(p.name for p in (root / "tools").glob("*.py"))))
+    manifest_path = root / "evolution/proposals/manifest.json"
+    if manifest_path.is_file():
+        errors.extend(candidate_id_registry_errors(manifest_path.read_text(encoding="utf-8-sig"), registry))
     errors.extend(subprocess_env_contract_errors((root / "law/SECURITY.md").read_text(encoding="utf-8-sig")))
     errors.extend(unread_input_contract_errors((root / "law/COLLABORATION.md").read_text(encoding="utf-8-sig")))
     errors.extend(cache_link_contract_errors((root / "law/SPECIALIST.md").read_text(encoding="utf-8-sig")))
