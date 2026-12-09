@@ -46,6 +46,16 @@ No reset, rebase, force-push, squash, or replacement of shared or unrelated
 history without explicit direction. Preserve dirty worktrees and unpublished
 commits. Use the serial staging slot and recoverable checkpoints for large changes.
 
+When the director has authorized rewriting a dependent branch after its
+prerequisite PR was squash-merged, retarget it with
+`git rebase --onto <squash-commit> <previous-prerequisite-head>` so the
+pre-squash commits are not replayed. On a conflict inside prerequisite
+content, keep the squash result. Update only that dependent PR branch, with
+`--force-with-lease`. Before any `git rebase --onto <newbase> <cutoff>`,
+confirm the cutoff is an ancestor of the branch being moved; if it is not,
+rebase onto the new base directly. Do not fetch an unrelated cutoff and drop
+commits to make the rebase succeed.
+
 ### VCS-INTEG-001 — Current base and combined integration
 
 For direct push and protected PR integration alike, match the reviewed source and current remote base to the proposed result and validate the combined changes before integration. Recheck the accepted tree afterward.
@@ -66,6 +76,25 @@ on the fetched base without publishing that integration ref and run required
 checks. Report conflicts and failures appearing only in combination. This
 check does not authorize merge, approval, tagging, release or settings changes;
 those actions must be separately authorized.
+
+A CI workflow is not a merge barrier until the hosting branch rules require
+its checks. A handoff that relies on CI gating names the exact required check
+names, says whether they are required now and, if not, the human step that
+would require them. After a job rename, name the old and new check names
+until the rule is updated. Name any owner or organization setting that caps
+workflow token permissions. Do not claim that branch protection, a required
+check or publishing works without observing it.
+
+A PR cut from another unmerged PR names and links its prerequisite, states
+that it merges only after that prerequisite, and notes that its diff against
+the default base includes the prerequisite's commits until then.
+
+When a conflict resolution replaces an inline loop with one step function,
+move every per-iteration action from the old loop into that function in the
+same resolution; an action left beside the deleted loop is dropped without a
+compile error. Cover each moved action with a test that calls the step
+function, including a frame that drains zero ticks and a frame longer than
+the hitch cap.
 
 ## Refactor and migration
 

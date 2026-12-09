@@ -759,5 +759,43 @@ class GovernanceMaintenanceTests(unittest.TestCase):
                       VALIDATOR.candidate_id_registry_errors(manifest, registry.replace("TEST-CULL-001", "X")))
 
 
+QUEUED_PROPOSAL_SAFEGUARDS = [
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "a ci workflow is not a merge barrier until the hosting branch rules require its checks"),
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "names the exact required check names"),
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "name the old and new check names"),
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "caps workflow token permissions"),
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "names and links its prerequisite"),
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "merges only after that prerequisite"),
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "move every per-iteration action from the old loop into that function"),
+    ("law/OPERATIONS.md", "VCS-INTEG-001", "a frame that drains zero ticks"),
+    ("law/OPERATIONS.md", "VCS-HISTORY-001", "when the director has authorized rewriting a dependent branch"),
+    ("law/OPERATIONS.md", "VCS-HISTORY-001", "pre-squash commits are not replayed"),
+    ("law/OPERATIONS.md", "VCS-HISTORY-001", "keep the squash result"),
+    ("law/OPERATIONS.md", "VCS-HISTORY-001", "confirm the cutoff is an ancestor of the branch being moved"),
+    ("law/OPERATIONS.md", "VCS-HISTORY-001", "do not fetch an unrelated cutoff and drop commits"),
+]
+
+
+class QueuedProposalSafeguardTests(unittest.TestCase):
+    """Each clause adopted from the 2026-12 queued-proposal review fails validation when removed."""
+
+    def test_each_adopted_clause_is_guarded(self):
+        self.assertEqual(VALIDATOR.reviewed_evidence_contract_errors(ROOT), [])
+        for relative, rule, phrase in QUEUED_PROPOSAL_SAFEGUARDS:
+            with self.subTest(rule=rule, phrase=phrase):
+                with tempfile.TemporaryDirectory() as folder:
+                    root = Path(folder)
+                    shutil.copytree(ROOT / "law", root / "law")
+                    shutil.copy2(ROOT / "SOP.md", root / "SOP.md")
+                    target = root / relative
+                    text = target.read_text(encoding="utf-8")
+                    pattern = r"\s+".join(re.escape(word) for word in phrase.split())
+                    mutated, count = re.subn(pattern, "removed safeguard", text, flags=re.IGNORECASE)
+                    self.assertGreater(count, 0)
+                    target.write_text(mutated, encoding="utf-8")
+                    self.assertIn(f"{rule} reviewed safeguard missing: {phrase}",
+                                  VALIDATOR.reviewed_evidence_contract_errors(root))
+
+
 if __name__ == "__main__":
     unittest.main()

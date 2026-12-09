@@ -368,6 +368,104 @@
       "private_recovery": true,
       "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
       "resolution_version": "7.12.0"
+    },
+    {
+      "id": "queued-2026-10-09",
+      "title": "A CI workflow is not a merge barrier",
+      "status": "incorporated",
+      "rule_ids": [
+        "VCS-INTEG-001"
+      ],
+      "reason": "Folded into existing VCS-INTEG-001 instead of the proposed new VCS-GATE-001 (GOV-RATCHET-001: edit the existing home).",
+      "kind": "local-proposal",
+      "content_sha256": "a26628a8f74232f33353a85493f4390bc630289de2720e22effec6342b072eba",
+      "private_recovery": true,
+      "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
+      "resolution_version": "7.13.0"
+    },
+    {
+      "id": "queued-2026-10-10",
+      "title": "Stacked PR names its prerequisite",
+      "status": "incorporated",
+      "rule_ids": [
+        "VCS-INTEG-001"
+      ],
+      "reason": "Placed in VCS-INTEG-001, the base-and-integration rule, rather than VCS-ATOMIC-001 which governs commits.",
+      "kind": "local-proposal",
+      "content_sha256": "0675a188c598843f89b5756801ec9854a7dc1efdbb09863f3f0ada1b74a1bc6f",
+      "private_recovery": true,
+      "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
+      "resolution_version": "7.13.0"
+    },
+    {
+      "id": "queued-2026-10-11",
+      "title": "Retarget a dependent branch after a squash merge",
+      "status": "incorporated",
+      "rule_ids": [
+        "VCS-HISTORY-001"
+      ],
+      "reason": "Adopted only under explicit director authorization of the rewrite, so the existing VCS-HISTORY-001 prohibition is unchanged; force update limited to the dependent PR branch with force-with-lease.",
+      "kind": "local-proposal",
+      "content_sha256": "873d974ea15507df8ea1426478629dba5be34300be7e7253fffaf49ac74ba0a0",
+      "private_recovery": true,
+      "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
+      "resolution_version": "7.13.0"
+    },
+    {
+      "id": "queued-2026-10-14",
+      "title": "Confirm the rebase cutoff is an ancestor",
+      "status": "incorporated",
+      "rule_ids": [
+        "VCS-HISTORY-001"
+      ],
+      "reason": "Re-authored against current VCS-HISTORY-001 text; the queued diff targeted superseded wording and did not apply.",
+      "kind": "local-proposal",
+      "content_sha256": "0f58af916c39e12cc19483cbaa2c3ec6fc5bf057d72f32c212b59f8049114763",
+      "private_recovery": true,
+      "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
+      "resolution_version": "7.13.0"
+    },
+    {
+      "id": "queued-2026-10-28-step-function",
+      "title": "Move every per-tick action into a replacing step function",
+      "status": "incorporated",
+      "rule_ids": [
+        "VCS-INTEG-001"
+      ],
+      "reason": "A specific case of preserving both sides intended behavior during conflict resolution, so it joins VCS-INTEG-001 rather than a new collaboration clause.",
+      "kind": "local-proposal",
+      "content_sha256": "35d5e3e47a848382302648a37bd0614c7906c478fbf1e8c79352a96ec690710c",
+      "private_recovery": true,
+      "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
+      "resolution_version": "7.13.0"
+    },
+    {
+      "id": "queued-diff-rebase-cutoff",
+      "title": "Rebase cutoff ancestor check (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "VCS-HISTORY-001"
+      ],
+      "reason": "Same requirement as item 14; text adapted to current VCS-HISTORY-001.",
+      "kind": "local-proposal",
+      "content_sha256": "4c8f72eddeeb567ea41927f972b6e7cfb99e9161c0f8ab22ae780748ff88230f",
+      "private_recovery": true,
+      "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
+      "resolution_version": "7.13.0"
+    },
+    {
+      "id": "queued-diff-step-function",
+      "title": "Step-function rebase (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "VCS-INTEG-001"
+      ],
+      "reason": "Same requirement as the 2026-10-28 step-function note; placed in VCS-INTEG-001.",
+      "kind": "local-proposal",
+      "content_sha256": "1da0f52b329a8d7563d16974a4878bd6e57c03bee93380db0917ce19494f7c1e",
+      "private_recovery": true,
+      "reviewed_against": "5d07921f2ab2a62e9dbde40c27b90f663e72fed6",
+      "resolution_version": "7.13.0"
     }
   ]
 }

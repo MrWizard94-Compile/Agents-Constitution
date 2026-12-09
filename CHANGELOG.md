@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.13.0 — 2026-12-09
+
+- `VCS-INTEG-001`: a CI workflow is not a merge barrier until branch rules require its checks (exact check names, rename and permission caps, no unobserved protection claims); a stacked PR names its prerequisite; a conflict resolution that replaces a loop with a step function moves every per-iteration action and tests it.
+- `VCS-HISTORY-001`: director-authorized squash retargeting with `rebase --onto` and `--force-with-lease` on the dependent branch only; confirm a rebase cutoff is an ancestor first.
+
 ## 7.12.0 — 2026-12-09
 
 - The proposal register gains a `rejected` disposition (`tools/check-proposals.py`, `GOV-ARCHIVE-001`); unknown dispositions still fail.
