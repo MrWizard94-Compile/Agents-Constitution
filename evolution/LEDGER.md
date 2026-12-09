@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-08 — History-pinned checks run from a shallow checkout or fail closed naming the commit (`TEST-PARITY-001`)
+
+**Observed gap:** A hosted agent session attaches this repository as a depth-1 clone, yet the validation `GOV-CHANGE-001` mandates, `python -m unittest discover -s tests`, ended in `ERROR` in `test_current_register_and_original_git_archive_have_independent_provenance`. The test ran `git show c5331af55d3aadf30633c96ae2404845ec830723:evolution/pending/manifest.json`, and that commit is absent from a shallow checkout. CI uses `fetch-depth: 0`, so it never showed the failure. The raw `CalledProcessError` looked like a content regression, and Git worded the missing commit as a missing path (`path ... does not exist in '<sha>'`). Every shallow-checkout invocation therefore carried an unexplained red that had to be reclassified by judgment, or invited skipping or weakening the test.
+
+**Meaningful change:** Extended `TEST-PARITY-001` so a check whose oracle is a pinned historical Git object runs from a shallow checkout by a bounded fetch of exactly that full SHA into a disposable repository (the caller's clone, refs, and shallow boundary stay unchanged), performs no fetch in a full-history clone, and otherwise fails closed with a message naming the missing SHA and the remedy; a commit that is present but lacks the path stays a content failure. Implemented as `pinned_repository` in `tests/test_proposal_reviews.py` with the original provenance assertions unchanged, and guarded by six phrases in `tools/validate-source.py`.
+
+**Falsification:** (1) From a fresh `git clone --depth 1`, `python -X utf8 -W error -m unittest discover -s tests` must pass with the provenance test executed rather than skipped; an error or skip there means the change failed. (2) A remote that lacks the commit must raise `MissingPinnedCommit` naming the SHA, not skip and not a raw `CalledProcessError` (`test_unobtainable_commit_fails_closed_naming_the_sha_and_the_remedy`). (3) A full-history clone must fetch nothing (`test_full_history_checkout_reads_in_place_and_never_fetches`), and the caller's clone must be unchanged (`test_shallow_checkout_fetches_only_the_pinned_commit_and_stays_untouched`). (4) Drop any of the six new phrases from `law/ENGINEERING.md` and `test_test_parity_001_guards_shallow_checkout_pinned_history` and `tools/validate-source.py` must fail non-zero.
+
+**Boundary:** authored from frozen `046e57b33fc6d7e8a77df9f1e4da27a596481b1f` (skill 7.9.0). No protected rule text was removed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-08 — Require lossless length-prefixed framing for content-addressed digests (`REL-DETERM-001`)
 
 **Observed gap:** The initial Aether CGP package-tree bridge (`tools/stage0/cgp_host.py` and `platforms/cgp/packages.ae`) stripped `\r` and `\n` before hashing pipe-delimited text records rather than digesting raw lossless byte sequences with binary length prefixes (`CGP-PACKAGE-TREE\0v1`), causing distinct multi-line payloads (`"a\nb"` vs `"ab\n"`) to collide and blocking raw binary file digests.

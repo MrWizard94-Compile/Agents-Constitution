@@ -664,6 +664,30 @@ class SourceValidationTests(unittest.TestCase):
                     target.write_text(original, encoding="utf-8")
                 self.assertIn(f"TEST-PARITY-001 reviewed safeguard missing: {term}", errors)
 
+    def test_test_parity_001_guards_shallow_checkout_pinned_history(self):
+        engineering = (ROOT / "law" / "ENGINEERING.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.reviewed_evidence_contract_errors(ROOT), [])
+        for term in (
+            "pinned historical git object",
+            "shallow checkout",
+            "bounded fetch into a disposable repository",
+            "a full-history checkout performs no fetch",
+            "message naming the missing sha",
+            "do not report a missing commit as a missing path",
+        ):
+            with self.subTest(term=term):
+                pattern = r"\s+".join(re.escape(w) for w in term.split())
+                mutated, count = re.subn(pattern, "removed safeguard", engineering, flags=re.IGNORECASE)
+                self.assertGreater(count, 0)
+                target = ROOT / "law" / "ENGINEERING.md"
+                original = target.read_text(encoding="utf-8")
+                target.write_text(mutated, encoding="utf-8")
+                try:
+                    errors = VALIDATOR.reviewed_evidence_contract_errors(ROOT)
+                finally:
+                    target.write_text(original, encoding="utf-8")
+                self.assertIn(f"TEST-PARITY-001 reviewed safeguard missing: {term}", errors)
+
     def test_rel_determ_001_guards_lossless_length_prefixed_hashing(self):
         operations = (ROOT / "law" / "OPERATIONS.md").read_text(encoding="utf-8")
         self.assertEqual(VALIDATOR.reviewed_evidence_contract_errors(ROOT), [])
