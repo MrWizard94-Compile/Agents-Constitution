@@ -62,3 +62,7 @@ decision lands on `main`.
 | Unlisted combined-suite-after-rebase diff | Already covered by `VCS-INTEG-001` (validate the combined changes, verify the merged result) and `TEST-REGRESSION-001` (retest affected and full suites) |
 | 18 (one project's CI workflow) | Rejected as law: project work, not a reusable rule (`GOV-RATCHET-001`, `GOV-EVOLVE-001`) |
 | 12, 13 | Missing: referenced but absent from the batch; nothing to review |
+| 9 | Incorporated in `VCS-INTEG-001` (not a new `VCS-GATE-001`): CI is not a merge barrier until required; name exact checks |
+| 10 | Incorporated in `VCS-INTEG-001`: a stacked PR names and links its prerequisite |
+| 11, 14 and the rebase-cutoff diff | Incorporated in `VCS-HISTORY-001`: squash retarget only under director authorization; confirm the cutoff is an ancestor |
+| 2026-10-28 step-function note and its diff | Incorporated in `VCS-INTEG-001`: move every per-iteration action into the replacing step function |

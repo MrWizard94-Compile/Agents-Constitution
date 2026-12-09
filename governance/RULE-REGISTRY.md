@@ -75,3 +75,4 @@ active law, are not aliases, and must not be reused.
 | Candidate ID | Disposition |
 |---|---|
 | `TEST-CULL-001`, `TEST-PAYLOAD-001`, `TEST-SAMPLE-001` | Consolidated into `TEST-QUALITY-001` by the v6.23.0 proposal review; see `evolution/proposals/manifest.json` |
+| `VCS-GATE-001` | Proposed in the 2026-12 queued-batch review; folded into `VCS-INTEG-001` in 7.13.0 |

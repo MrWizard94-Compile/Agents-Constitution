@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-09 — Integration and history clauses from the queued batch (`VCS-INTEG-001`, `VCS-HISTORY-001`)
+
+**Observed gap:** Queued proposals recorded five failures in game-project integration work: a handoff called a CI workflow a gate while branch rules did not require it; a PR cut from an unmerged PR hid its prerequisite; a dependent branch replayed pre-squash commits after its prerequisite was squash-merged; a `rebase --onto` used a cutoff that was not in the branch; and a rebase that replaced an inline simulation loop with a step function silently dropped a per-tick action. Current law named none of these.
+
+**Meaningful change:** `VCS-INTEG-001` gains the CI-gate, stacked-PR and step-function clauses; `VCS-HISTORY-001` gains the squash-retarget procedure, which applies only after the director authorizes the rewrite, and the cutoff-ancestor check. The proposed new ID `VCS-GATE-001` was folded into `VCS-INTEG-001`. Thirteen phrases are guarded by `reviewed_evidence_contract_errors`.
+
+**Falsification:** Remove any guarded phrase and `tools/validate-source.py` plus `QueuedProposalSafeguardTests` must fail. In review: a handoff that names no required check while claiming CI gating fails; a dependent branch whose merge base is not the squash commit fails; a step-function refactor with no test that calls it fails.
+
+**Boundary:** authored from frozen `5d07921f2ab2a62e9dbde40c27b90f663e72fed6` (skill 7.12.0) under the standing Director delegation. No protected rule changed; the existing ban on unrequested rewrites is unchanged. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-09 — Record rejected proposals and the first queued-batch decisions (`GOV-ARCHIVE-001`)
 
 **Observed gap:** The proposal register allowed only pending, incorporated, covered, superseded and obsolete. A private batch of queued proposals contained an item that is project work rather than law; recording it as obsolete or covered would misstate the decision, and leaving it pending would hide it. The batch also held items already covered by current law, one whose source text was unavailable, and items that amend a protected rule.

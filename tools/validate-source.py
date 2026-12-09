@@ -315,6 +315,13 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
     These are structural guards, not proof of future agent compliance.
     """
     requirements = {
+        ("law/OPERATIONS.md", "VCS-HISTORY-001"): (
+            "when the director has authorized rewriting a dependent branch",
+            "pre-squash commits are not replayed",
+            "keep the squash result",
+            "confirm the cutoff is an ancestor of the branch being moved",
+            "do not fetch an unrelated cutoff and drop commits",
+        ),
         ("law/ENGINEERING.md", "ENG-STACK-001"): (
             "project-owned compile tasks", "configured task graph",
             "source ownership does not waive a relevant warning", "identical source and compiler inputs"),
@@ -348,6 +355,14 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "full authored tile", "without sliding", "every mesh producer",
             "independent outward-winding oracle", "back-face culled", "substitute mesh"),
         ("law/OPERATIONS.md", "VCS-INTEG-001"): (
+            "a ci workflow is not a merge barrier until the hosting branch rules require its checks",
+            "names the exact required check names",
+            "name the old and new check names",
+            "caps workflow token permissions",
+            "names and links its prerequisite",
+            "merges only after that prerequisite",
+            "move every per-iteration action from the old loop into that function",
+            "a frame that drains zero ticks",
             "hosting provider", "ahead/behind", "merge commit", "do not rebase",
             "without publishing", "only in combination", "separately authorized"),
         ("law/OPERATIONS.md", "MIG-VERIFY-001"): (
