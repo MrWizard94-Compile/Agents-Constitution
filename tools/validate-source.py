@@ -417,6 +417,12 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "lossy normalization before hashing",
             "newline, cr/lf, binary-byte, and delimiter-collision negative controls"),
         ("law/COLLABORATION.md", "AI-COORD-002"): (
+            "explicit default for each absent field",
+            "test a document written before the field existed",
+            "unknown fields stay rejected and the original bytes stay untouched",
+            "do not push to that shared branch",
+            "freeze it in one reviewed note before either side changes it",
+            "names the stable bytes, the migration for old data, and who may change it",
             "intentionally inherited uncommitted changes", "each worker's delta",
             "do not overwrite newer parent changes"),
         ("law/COLLABORATION.md", "AI-COORD-003"): (
