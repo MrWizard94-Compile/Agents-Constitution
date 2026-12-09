@@ -47,6 +47,21 @@ revision and any intentionally inherited uncommitted changes before launch.
 Integrate each worker's delta from that baseline; do not overwrite newer
 parent changes with a complete stale file or silently omit inherited work.
 
+When the director assigns concurrent work on one integration file or one
+versioned document anyway, keep the new behavior in its own unit and limit the
+shared file to call sites. Extend a deny-unknown schema only with an explicit
+default for each absent field, and test a document written before the field
+existed. Do not start accepting and discarding unknown fields so that a
+sibling branch's newer document will load: the next save would drop that
+sibling's data. Unknown fields stay rejected and the original bytes stay
+untouched. Bring a moved integration branch in under `VCS-INTEG-001`, and do
+not push to that shared branch.
+
+When two owners share a byte-level contract, such as a save schema, a golden
+digest, a GPU bitfield or an asset id, freeze it in one reviewed note before
+either side changes it. The note names the stable bytes, the migration for
+old data, and who may change it.
+
 ### AI-COORD-003 — One package
 
 Present one coherent result, not separate unintegrated agent fragments.

@@ -72,3 +72,5 @@ decision lands on `main`.
 | 6, 15, 19, 20, 21 and their diffs | Incorporated in `TEST-DOMAIN-001`: shipped tick at the production timestep, refresh above/at tick and a hitch, multi-axis substeps, swept input range |
 | 22 | Incorporated in `TEST-DOMAIN-001`: a rare-band threshold must be reachable in the measured distribution |
 | 17, the live-version diff and an unlisted compatibility-axis diff | Incorporated in `TEST-REGRESSION-001`: live format versions for loadable fixtures; one fixture per compatibility axis |
+| 4 and the parallel-schema diff | Incorporated in `AI-COORD-002`, without the proposed rebase step (it conflicted with `VCS-HISTORY-001` and `VCS-INTEG-001`) |
+| 2026-10-28 byte-contract note | Incorporated in `AI-COORD-002`: freeze a shared byte-level contract in one reviewed note |

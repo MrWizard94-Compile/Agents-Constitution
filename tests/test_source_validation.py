@@ -760,6 +760,12 @@ class GovernanceMaintenanceTests(unittest.TestCase):
 
 
 QUEUED_PROPOSAL_SAFEGUARDS = [
+    ("law/COLLABORATION.md", "AI-COORD-002", "explicit default for each absent field"),
+    ("law/COLLABORATION.md", "AI-COORD-002", "test a document written before the field existed"),
+    ("law/COLLABORATION.md", "AI-COORD-002", "unknown fields stay rejected and the original bytes stay untouched"),
+    ("law/COLLABORATION.md", "AI-COORD-002", "do not push to that shared branch"),
+    ("law/COLLABORATION.md", "AI-COORD-002", "freeze it in one reviewed note before either side changes it"),
+    ("law/COLLABORATION.md", "AI-COORD-002", "names the stable bytes, the migration for old data, and who may change it"),
     ("law/ENGINEERING.md", "TEST-DOMAIN-001", "both ordered declarations"),
     ("law/ENGINEERING.md", "TEST-DOMAIN-001", "equal size with swapped fields is a failure"),
     ("law/ENGINEERING.md", "TEST-DOMAIN-001", "states whether gpu pipeline validation actually ran"),

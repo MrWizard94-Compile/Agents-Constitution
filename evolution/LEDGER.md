@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-09 — Shared schema and byte-contract coordination (`AI-COORD-002`)
+
+**Observed gap:** Queued proposals described parallel branches that extended one deny-unknown schema, where loosening unknown-field handling so a sibling's newer document would load would drop that sibling's data on the next save, and two owners who disagreed about one bit of a shared byte-level format. The original proposal also told the worker to rebase onto a moved integration branch, which conflicts with `VCS-HISTORY-001` and `VCS-INTEG-001`.
+
+**Meaningful change:** `AI-COORD-002` gains the schema-writer clause (own unit, explicit defaults, pre-field document test, unknown fields stay rejected, no push to the shared branch, moved base integrated under `VCS-INTEG-001` rather than rebased) and the byte-contract freeze clause.
+
+**Falsification:** Removing any of six guarded phrases must fail `tools/validate-source.py` and `QueuedProposalSafeguardTests`. In review: a schema change that drops unknown fields on load, or a shared bitfield changed without a reviewed note naming stable bytes, migration and owner, fails.
+
+**Boundary:** authored from frozen `324ab764f9599a72618b12b4ae5303e226e7cdc1` (skill 7.15.0) under the standing Director delegation. No protected rule changed. The amendment does not govern the invocation that authored it.
+
 ## 2026-12-09 — Testing clauses from the queued batch (`TEST-DOMAIN-001`, `TEST-REGRESSION-001`)
 
 **Observed gap:** Queued proposals from game-project work described tests that passed while the shipped behavior was wrong or unproven: a CPU/shader layout checked only by size and compile; headless runs that skipped GPU validation; helper-level, single-axis or timer-only tests that never drove the shipped frame function, so a zero-tick frame above the tick rate could cancel state; a collision fixture placed in the only region that worked; a rare-band threshold above the measured maximum whose test passed through a broader clause; and fixtures with copied format-version literals or two changed compatibility axes.

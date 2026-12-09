@@ -691,6 +691,48 @@
       "private_recovery": true,
       "reviewed_against": "96429064bc168947f9abc5c5360f8f99a346c7e0",
       "resolution_version": "7.15.0"
+    },
+    {
+      "id": "queued-2026-10-04",
+      "title": "Parallel writers of one deny-unknown schema",
+      "status": "incorporated",
+      "rule_ids": [
+        "AI-COORD-002"
+      ],
+      "reason": "Adopted in AI-COORD-002 with one change: the proposed instruction to rebase onto a moved integration branch is replaced by bringing it in under VCS-INTEG-001, because VCS-HISTORY-001 bars unrequested rebases and VCS-INTEG-001 prefers a merge commit.",
+      "kind": "local-proposal",
+      "content_sha256": "4911472b908f0c5f6abb2a83f57d708091273ebb54051513edb6172304aff213",
+      "private_recovery": true,
+      "reviewed_against": "324ab764f9599a72618b12b4ae5303e226e7cdc1",
+      "resolution_version": "7.16.0"
+    },
+    {
+      "id": "queued-diff-parallel-schema-writers",
+      "title": "Parallel schema writers (diff)",
+      "status": "incorporated",
+      "rule_ids": [
+        "AI-COORD-002"
+      ],
+      "reason": "Same requirement as item 4, with the same rebase correction.",
+      "kind": "local-proposal",
+      "content_sha256": "15754b7282e5120c69647bb8a817f7f2e9f63f2936fee4f1a69e0dea2382f3eb",
+      "private_recovery": true,
+      "reviewed_against": "324ab764f9599a72618b12b4ae5303e226e7cdc1",
+      "resolution_version": "7.16.0"
+    },
+    {
+      "id": "queued-2026-10-28-byte-contract",
+      "title": "Freeze a shared byte-level contract in one reviewed note",
+      "status": "incorporated",
+      "rule_ids": [
+        "AI-COORD-002"
+      ],
+      "reason": "Adopted in AI-COORD-002 (shared interfaces); the triggering project disagreement is not published.",
+      "kind": "local-proposal",
+      "content_sha256": "837c736a17c255bb0fe739928eba7c72301adb203ede036540570cf7236866b2",
+      "private_recovery": true,
+      "reviewed_against": "324ab764f9599a72618b12b4ae5303e226e7cdc1",
+      "resolution_version": "7.16.0"
     }
   ]
 }

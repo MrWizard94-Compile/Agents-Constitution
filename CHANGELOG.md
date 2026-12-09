@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.16.0 — 2026-12-09
+
+- `AI-COORD-002`: concurrent writers of one deny-unknown schema add explicit defaults, keep unknown fields rejected and bring a moved integration branch in under `VCS-INTEG-001`; owners of a shared byte-level contract freeze it in one reviewed note naming stable bytes, migration and who may change it.
+
 ## 7.15.0 — 2026-12-09
 
 - `TEST-DOMAIN-001`: paired memory layouts need field-order evidence and GPU-facing changes state whether GPU validation ran; tick, timing and motion claims are tested through the shipped frame or tick function at the production timestep, above and at the tick rate and with a hitch, with multi-axis substep moves and across the claimed input range; rare-band thresholds must be reachable in the measured distribution.
