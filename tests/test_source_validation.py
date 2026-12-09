@@ -760,6 +760,23 @@ class GovernanceMaintenanceTests(unittest.TestCase):
 
 
 QUEUED_PROPOSAL_SAFEGUARDS = [
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "both ordered declarations"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "equal size with swapped fields is a failure"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "states whether gpu pipeline validation actually ran"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "is an open acceptance gate, not a pass"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "at the production timestep"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "does not satisfy a claim about the composed production tick"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "at a refresh rate above the tick rate, at the tick rate, and with a hitch"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "zero-tick frame"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "large on more than one axis at once"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "not at one hand-picked point"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "the threshold must fall inside that distribution"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "passes only because of the band clause"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "the clause is dead and its test is not evidence for it"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "from the live constant or from a round trip through the production writer"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "keeps that old literal"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "prove each axis with its own fixture"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "a fixture that changes two axes at once does not prove"),
     ("law/SECURITY.md", "SEC-SUPPLY-001", "resolves to the commit of that tag or release"),
     ("law/SECURITY.md", "SEC-SUPPLY-001", "a pin that does not exist, or that resolves to a different commit, is a supply-chain defect"),
     ("law/OPERATIONS.md", "REL-HARDEN-001", "non-publishing dry run before the change that adds it merges"),

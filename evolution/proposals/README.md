@@ -68,3 +68,7 @@ decision lands on `main`.
 | 2026-10-28 step-function note and its diff | Incorporated in `VCS-INTEG-001`: move every per-iteration action into the replacing step function |
 | 16 | Incorporated in `SEC-SUPPLY-001` (pins resolve to their named tag) and `REL-HARDEN-001` (dry run before a release workflow merges) |
 | 2026-10-28 release-proof note | Incorporated in `REL-HARDEN-001` (not a new `REL-PROOF-001`): independently downloaded copy must match |
+| 1, 3 and the paired-layout diff | Incorporated in `TEST-DOMAIN-001`: field-order acceptance for paired layouts; GPU validation stated, skips stay open |
+| 6, 15, 19, 20, 21 and their diffs | Incorporated in `TEST-DOMAIN-001`: shipped tick at the production timestep, refresh above/at tick and a hitch, multi-axis substeps, swept input range |
+| 22 | Incorporated in `TEST-DOMAIN-001`: a rare-band threshold must be reachable in the measured distribution |
+| 17, the live-version diff and an unlisted compatibility-axis diff | Incorporated in `TEST-REGRESSION-001`: live format versions for loadable fixtures; one fixture per compatibility axis |

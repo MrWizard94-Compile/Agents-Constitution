@@ -171,6 +171,38 @@ synthetic fixture outside the interactive entry is not runtime acceptance.
 
 On a shared desktop, installation and restart checks must preserve existing user sessions and data. Track the processes and temporary directories created by the check. Scope observation and cleanup to those instances, including on failure. When an existing instance prevents isolated execution, preserve it and report the conflict. Exercise the occupied-session and occupied-directory paths with disposable sentinels before relying on the check.
 
+For a paired memory layout, such as a CPU uniform and the shader or decoder
+that reads it, a size check on one side plus a successful compile of the
+other does not prove field order. Acceptance needs one test that reads both
+ordered declarations, or the same ordered field list locked on each side.
+Equal size with swapped fields is a failure even when both sides compile. A
+GPU-facing change, such as a shader or a uniform or vertex layout, states
+whether GPU pipeline validation actually ran; a skipped or unavailable GPU
+check is an open acceptance gate, not a pass.
+
+Test input-timing, tick-loop and motion behavior through the same per-frame
+or tick function the shipped program calls, at the production timestep. A
+single-axis or helper-level test, or a timer-only unit test, does not satisfy
+a claim about the composed production tick. When a fixed-tick simulation is
+presented on a variable frame, drive the shipped frame function at a refresh
+rate above the tick rate, at the tick rate, and with a hitch. A test that only
+passes a frame time equal to the tick never sees the zero-tick frame, which is
+the common case above the tick rate and can cancel state the tick would have
+kept. When motion is integrated per axis or in substeps, drive the production
+tick with a displacement that is large on more than one axis at once, aimed
+at a collider feature smaller than the full-step move; an assertion that also
+passes if integration does nothing, or a substep budget that never splits,
+does not cover that hazard. Test a collision or physics claim across the input
+range it covers, such as speeds, angles and frame phases, not at one
+hand-picked point.
+
+When a predicate selects a rare band with a numeric threshold, measure and
+record the distribution the threshold reads; the threshold must fall inside
+that distribution so the band can be reached. Include a test that passes only
+because of the band clause while the broader clause is false. If the measured
+maximum never reaches the threshold, the clause is dead and its test is not
+evidence for it.
+
 ### TEST-REGRESSION-001 — Preserve the safety net
 
 Do not delete or weaken a valid test to make a build green. Flakiness is a
@@ -182,6 +214,16 @@ overbroad mocks of the behavior under test; relaxed thresholds; and removed
 CI jobs are potential regressions. Explain each intentional change against
 the approved contract and use an independent oracle for critical behavior.
 An all-green suite with a weakened safety net is not a pass.
+
+A fixture that must load under the current format takes its schema,
+generator or other format version from the live constant or from a round trip
+through the production writer; a copied numeric literal stays green until a
+sibling change bumps that version and then stops testing the load path. A
+fixture whose job is to reject a historical version keeps that old literal.
+When a persisted record has more than one compatibility axis, such as a format
+version and an optional field, prove each axis with its own fixture; a fixture
+that changes two axes at once does not prove the default, migration or
+rejection of either axis.
 
 ### TEST-OBSERVE-001 — A later pass does not close an observed failure
 

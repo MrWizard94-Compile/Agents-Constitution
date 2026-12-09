@@ -1,6 +1,6 @@
 # WPAI delivery SOP
 
-**Version:** 7.14.0
+**Version:** 7.15.0
 
 **Authority:** `AGENTS.md`
 **Applies to:** Human-directed work under the WPAI Constitution
