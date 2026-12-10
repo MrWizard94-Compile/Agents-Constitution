@@ -1,6 +1,6 @@
 # WPAI delivery SOP
 
-**Version:** 7.17.0
+**Version:** 7.18.0
 
 **Authority:** `AGENTS.md`
 **Applies to:** Human-directed work under the WPAI Constitution
@@ -155,7 +155,9 @@ observable result under `MIG-VERIFY-001`; a token from another path is
 insufficient. Check named quantities and shared producers under
 `TEST-QUALITY-001`, including payload, sampling and culling evidence.
 Verify generated API claims against the installed stack. Inspect changes to
-tests, fixtures, mocks, skips, and CI gates before trusting green status. Use
+tests, fixtures, mocks, skips, and CI gates before trusting green status. For a
+Git change, run `python tools/check-gate-integrity.py --base <base-commit>` and
+restore each flagged check or record it under `TEST-REGRESSION-001`. Use
 an independent oracle for consequential behavior, such as a real consumer,
 reference implementation, measured workload, accessibility inspection, or
 human acceptance, selected by the quality profile.

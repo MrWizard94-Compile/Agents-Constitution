@@ -158,6 +158,15 @@ in the contract's units, with an independent oracle. In particular:
   producer sharing the pipeline; computing a cross product on a substitute
   mesh does not test the shipped producer.
 
+A test's expected value comes from the contract or an independent oracle. It
+is not rebuilt inside the test from the code or constants under test, not
+obtained only by round-tripping through the same encoder and decoder pair, and
+not a mock or stub of the unit the test claims to verify. Do not special-case
+test inputs, and production code MUST NOT detect a test, fixture or CI
+environment to change its behavior. A test of production wiring drives the
+wiring: a test that calls only the helper the wiring uses does not prove it,
+and removing that wiring must fail a test.
+
 ### TEST-DOMAIN-001 — Domain fit
 
 Use invariant/property and determinism tests for novel computation; real
@@ -224,6 +233,30 @@ When a persisted record has more than one compatibility axis, such as a format
 version and an optional field, prove each axis with its own fixture; a fixture
 that changes two axes at once does not prove the default, migration or
 rejection of either axis.
+
+A change MUST NOT pass a check by defeating it. Unless the same change carries
+a gate-change record, do not delete, skip, ignore, xfail or quarantine a test;
+remove or loosen an assertion, golden or validator phrase; lower a threshold,
+coverage floor or warning level; add a lint, type or analyzer suppression; make
+a CI step fail open with `continue-on-error`, `allow_failure`, `|| true` or a
+masked exit status; add a CI test filter; bypass hooks with `--no-verify` or an
+equivalent; or remove lines from the checker, workflow or configuration that
+gates that same change. A gate-change record names each weakened check, why the
+approved contract changed or the check was wrong, the independent evidence that
+the behavior is still verified, and who approved it.
+`tools/check-gate-integrity.py` reads the record from `GATE-CHANGES.json` and
+fails a diff whose weakening has no entry. The record is disclosure, not a
+pass: a skipped or failing applicable check stays OPEN (`CONST-QUALITY-001`),
+and a clean report does not prove that nothing was defeated.
+
+When an agent cannot pass a required check honestly, it leaves the check
+intact, reports the gate OPEN with the exact failing command and output, and
+asks for a decision. Without Human Director approval it does not narrow or
+reinterpret the task, relabel the remaining work as deferred or out of scope,
+accept its own trade-off against an acceptance target, or substitute an easier
+check (`CONST-RESOURCEFUL-001`, `CONST-DONE-001`). A completion report marks
+each item done, partial or deferred with its evidence; an item a reviewer
+finds only partly fixed is not done.
 
 ### TEST-OBSERVE-001 — A later pass does not close an observed failure
 

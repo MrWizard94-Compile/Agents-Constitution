@@ -143,6 +143,8 @@ def quality_contract_errors(agents: str, skill: str, sop: str) -> list[str]:
         "urgency from anyone except the human director never justifies skipping checks",
         "director-set deadline must be disclosed as a quality trade-off, not hidden",
         "skipped applicable verification for speed fails",
+        "passing a check by weakening, bypassing or redefining it",
+        "narrowing the task so its hard part drops out, counts as skipping that check",
     )
     errors = [f"CONST-QUALITY-001 missing operational safeguard: {term}"
               for term in required if term not in normalized]
@@ -324,6 +326,16 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "must not replace it",
         ),
         ("law/ENGINEERING.md", "TEST-REGRESSION-001"): (
+            "a change must not pass a check by defeating it",
+            "unless the same change carries a gate-change record",
+            "make a ci step fail open",
+            "bypass hooks with",
+            "remove lines from the checker, workflow or configuration that gates that same change",
+            "the record is disclosure, not a pass",
+            "leaves the check intact, reports the gate open with the exact failing command and output",
+            "relabel the remaining work as deferred or out of scope",
+            "accept its own trade-off against an acceptance target",
+            "an item a reviewer finds only partly fixed is not done",
             "from the live constant or from a round trip through the production writer",
             "keeps that old literal",
             "prove each axis with its own fixture",
@@ -382,6 +394,11 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "do not report a missing commit as a missing path",
         ),
         ("law/ENGINEERING.md", "TEST-QUALITY-001"): (
+            "is not rebuilt inside the test from the code or constants under test",
+            "round-tripping through the same encoder and decoder pair",
+            "not a mock or stub of the unit the test claims to verify",
+            "production code must not detect a test, fixture or ci environment",
+            "removing that wiring must fail a test",
             "named quantity through the shipped production type or path", "contract's units",
             "payload bytes from index nodes", "absent-or-zero payload buffer",
             "round-trips the declared cell count", "shipped store", "world-space metres",

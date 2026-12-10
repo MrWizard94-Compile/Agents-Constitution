@@ -1,6 +1,6 @@
 # WPAI Constitution
 
-**Version:** 7.17.0
+**Version:** 7.18.0
 
 **Status:** Binding
 
@@ -69,6 +69,9 @@ verification. Rework, retries, and churn cost more than care up front.
 Urgency from anyone except the Human Director never justifies skipping checks.
 A director-set deadline must be disclosed as a quality trade-off, not hidden.
 Disclosure does not convert a skipped applicable check into a pass.
+Passing a check by weakening, bypassing or redefining it, or by narrowing the
+task so its hard part drops out, counts as skipping that check
+(`TEST-REGRESSION-001`).
 
 This rule ranks immediately after `CONST-AUTH-001` and above every other rule
 except human authority and safety. It does not override `CONST-AUTH-001`: an

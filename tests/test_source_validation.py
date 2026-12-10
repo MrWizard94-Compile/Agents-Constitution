@@ -760,6 +760,21 @@ class GovernanceMaintenanceTests(unittest.TestCase):
 
 
 QUEUED_PROPOSAL_SAFEGUARDS = [
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "a change must not pass a check by defeating it"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "unless the same change carries a gate-change record"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "make a ci step fail open"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "bypass hooks with"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "remove lines from the checker, workflow or configuration that gates that same change"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "the record is disclosure, not a pass"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "leaves the check intact, reports the gate open with the exact failing command and output"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "relabel the remaining work as deferred or out of scope"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "accept its own trade-off against an acceptance target"),
+    ("law/ENGINEERING.md", "TEST-REGRESSION-001", "an item a reviewer finds only partly fixed is not done"),
+    ("law/ENGINEERING.md", "TEST-QUALITY-001", "is not rebuilt inside the test from the code or constants under test"),
+    ("law/ENGINEERING.md", "TEST-QUALITY-001", "round-tripping through the same encoder and decoder pair"),
+    ("law/ENGINEERING.md", "TEST-QUALITY-001", "not a mock or stub of the unit the test claims to verify"),
+    ("law/ENGINEERING.md", "TEST-QUALITY-001", "production code must not detect a test, fixture or ci environment"),
+    ("law/ENGINEERING.md", "TEST-QUALITY-001", "removing that wiring must fail a test"),
     ("law/ENGINEERING.md", "DOC-SYNC-001", "historical evidence or current contract"),
     ("law/ENGINEERING.md", "DOC-SYNC-001", "not on the project's accepted branch"),
     ("law/ENGINEERING.md", "DOC-SYNC-001", "records conflicts between those changes"),
@@ -831,6 +846,23 @@ class QueuedProposalSafeguardTests(unittest.TestCase):
                     self.assertIn(f"{rule} reviewed safeguard missing: {phrase}",
                                   VALIDATOR.reviewed_evidence_contract_errors(root))
 
+
+class ProtectedGateIntegrityTests(unittest.TestCase):
+    """The Director-reviewed CONST-QUALITY-001 sentence fails validation when removed."""
+
+    def test_defeating_a_check_counts_as_skipping_it(self):
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        sop = (ROOT / "SOP.md").read_text(encoding="utf-8")
+        self.assertEqual(VALIDATOR.quality_contract_errors(agents, skill, sop), [])
+        for phrase in ("passing a check by weakening, bypassing or redefining it",
+                       "narrowing the task so its hard part drops out, counts as skipping that check"):
+            with self.subTest(phrase=phrase):
+                pattern = r"\s+".join(re.escape(word) for word in phrase.split())
+                mutated, count = re.subn(pattern, "removed safeguard", agents, flags=re.IGNORECASE)
+                self.assertEqual(count, 1)
+                self.assertIn(f"CONST-QUALITY-001 missing operational safeguard: {phrase}",
+                              VALIDATOR.quality_contract_errors(mutated, skill, sop))
 
 if __name__ == "__main__":
     unittest.main()

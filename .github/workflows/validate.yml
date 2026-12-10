@@ -35,6 +35,9 @@ jobs:
       - name: Enforce meaningful evolution on pull requests
         if: github.event_name == 'pull_request'
         run: python tools/evolution-guard.py --base "${{ github.event.pull_request.base.sha }}"
+      - name: Screen the diff for unrecorded test and gate weakening
+        if: github.event_name == 'pull_request'
+        run: python tools/check-gate-integrity.py --base "${{ github.event.pull_request.base.sha }}" --gate-path "tools/*.py"
 
   validate:
     if: ${{ always() }}
