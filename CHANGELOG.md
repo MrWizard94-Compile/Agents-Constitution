@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.18.0 — 2026-12-09
+
+- `TEST-REGRESSION-001`: a change must not pass a check by defeating it. Weakening a test, assertion, validator phrase, threshold or CI step, adding a suppression, skip or test filter, making CI fail open, bypassing hooks, or removing lines from the checker that gates the same change needs a gate-change record in that change. An agent that cannot pass a check honestly leaves it intact, reports it OPEN and asks; it does not narrow the task, relabel work as deferred, accept its own trade-off or substitute an easier check without Director approval.
+- `TEST-QUALITY-001`: expected values come from the contract or an independent oracle, not from the code under test or the same encoder/decoder pair; no mocks of the unit under test, no special-cased inputs, no production test-environment detection; wiring tests drive the wiring.
+- Protected `CONST-QUALITY-001` (Director-reviewed, approved 2026-12-10 under `GOV-CHANGE-001` step 6): passing a check by weakening, bypassing or redefining it, or by narrowing the task so its hard part drops out, counts as skipping that check.
+- New `tools/check-gate-integrity.py` (mirrored) screens a diff for unrecorded weakening against `GATE-CHANGES.json`; this repository runs it on pull requests. SOP stage 6 points to it.
+
 ## 7.17.0 — 2026-12-09
 
 - Protected `DOC-SYNC-001` (Director-reviewed): status documents label historical evidence versus current contract and update current claims in the same change; documents about unmerged combinations name each change, record conflicts and never present the combination as accepted; measurements copied back by others keep the exact command, hardware and output label.

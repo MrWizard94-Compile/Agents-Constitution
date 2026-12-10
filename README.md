@@ -102,10 +102,21 @@ names, and at closeout require that only `main` remains, with:
 python tools/check-branch-names.py --repo OWNER/NAME
 python tools/check-branch-names.py --repo OWNER/NAME --closeout
 python tools/check-branch-budget.py --repo OWNER/NAME
+python tools/check-gate-integrity.py --base <base-commit> [--gate-path GLOB]
 ```
 
 `check-branch-budget.py` fails when automatic head-branch deletion is off or no
 active creation ruleset limits branches to `main` and `staging` without bypass.
+
+`check-gate-integrity.py` compares a base commit with HEAD and fails when the
+diff weakens a test or gate (removed assertions or tests, added skip or ignore
+markers, lint or type suppressions, fail-open CI such as `continue-on-error` or
+`|| true`, `--no-verify`, CI test filters, changed thresholds, lines removed
+from CI, lint configuration or any `--gate-path` file, or production code that
+detects a test or CI environment) without a matching entry added to
+`GATE-CHANGES.json` in the same diff. Each entry gives `path`, `kinds`,
+`reason`, `evidence` and `approved_by`. It is a structural screen under
+`TEST-REGRESSION-001`; reviewers still judge each record.
 
 The first command exits 0 only for the branch budget, automatic deletion,
 and effective creation restriction; 1 reports drift and 2 means unverified.
