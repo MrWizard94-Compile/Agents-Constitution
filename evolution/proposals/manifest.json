@@ -270,17 +270,17 @@
     {
       "id": "queued-2026-10-02",
       "title": "Cross-OS determinism pinning",
-      "status": "pending",
+      "status": "incorporated",
       "rule_ids": [
         "ENG-REPRO-001",
         "TEST-DOMAIN-001"
       ],
-      "reason": "Deferred pending source: the batch says the full proposed text is in a separate private report that the reviewer could not locate; adopting a summary would invent rule text. REL-DETERM-001 already covers lossless length-prefixed digest framing.",
+      "reason": "Source text located on 2026-12-19 in the proposing agent's own transcript (cloud-agent report of 2026-10-21, 12:44 AM UTC-4), which contains the apply-ready paragraph. Adopted in ENG-REPRO-001 with its proposed TEST-DOMAIN-001 cross-reference; wording unchanged except 'library `floor` / `round`' written as 'library `floor` and `round`'. Candidate version 6.16.5 is obsolete.",
       "kind": "local-proposal",
       "content_sha256": "ca6ca319283f72f34496eea2c28e65d673a81fdd046ce01361a098c3265fd418",
       "private_recovery": true,
-      "reviewed_against": "99d46778fa4665b152509bf87d671bf9e2e059eb",
-      "resolution_version": "7.12.0"
+      "reviewed_against": "0b9c52ee9026bee33aa4a01c5e61c6c2723455d6",
+      "resolution_version": "7.19.0"
     },
     {
       "id": "queued-2026-10-05",
