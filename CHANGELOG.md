@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.19.0 — 2026-12-19
+
+- `ENG-REPRO-001`: queued proposal 2 (cross-OS determinism pinning), whose full source text was located on 2026-12-19. A procedural or numeric result claimed to be identical across operating systems or CPUs is pinned with a platform-independent digest over a documented canonical serialization, never a hasher whose key changes per process such as Rust `DefaultHasher`. Libm transcendentals, library `floor` and `round`, and fused multiply-add contraction count as known nondeterminism unless replaced with explicit IEEE-754 arithmetic or proven to match. A golden mismatch must say whether it means an intentional algorithm change or cross-platform drift and document how to update the pins after a reviewed change; refreshing goldens only to make a divergent platform pass is not allowed. `REL-DETERM-001` still covers release-artifact rebuilds.
+- `TEST-DOMAIN-001`: a cross-platform determinism claim uses the golden-hash controls in `ENG-REPRO-001`.
+- Proposal register: `queued-2026-10-02` moves from pending to incorporated, so `tools/check-proposals.py --require-resolved` passes. Six guarded phrases make `tools/validate-source.py` fail if an adopted clause is removed.
+
 ## 7.18.0 — 2026-12-09
 
 - `TEST-REGRESSION-001`: a change must not pass a check by defeating it. Weakening a test, assertion, validator phrase, threshold or CI step, adding a suppression, skip or test filter, making CI fail open, bypassing hooks, or removing lines from the checker that gates the same change needs a gate-change record in that change. An agent that cannot pass a check honestly leaves it intact, reports it OPEN and asks; it does not narrow the task, relabel work as deferred, accept its own trade-off or substitute an easier check without Director approval.

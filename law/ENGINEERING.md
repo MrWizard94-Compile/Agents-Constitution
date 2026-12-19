@@ -121,6 +121,19 @@ SHOULD produce identical artifacts from identical source, environment, and
 instructions. Record known nondeterminism and its controls. Prefer offline
 verification after initial setup where feasible.
 
+When a procedural or numeric result is claimed to be identical across operating
+systems or CPUs, pin it with a platform-independent digest over a documented
+canonical serialization. Do not use a hasher whose key changes per process,
+such as Rust `std` `DefaultHasher`. Treat libm transcendentals (`sin`, `cos`,
+`exp`, `log`, `pow`), library `floor` and `round`, and fused multiply-add
+contraction as known nondeterminism unless the implementation replaces them
+with explicit IEEE-754 arithmetic or proves that the results match. A golden
+mismatch must say that it means an intentional algorithm change or
+cross-platform drift, and must document how to update the pins after a
+reviewed change. Do not refresh goldens only to make a divergent platform
+pass. `REL-DETERM-001` still covers release-artifact rebuilds; this paragraph
+covers generated domain data.
+
 ## Testing
 
 ### TEST-BEHAVIOR-001 — Intended behavior
@@ -211,6 +224,9 @@ that distribution so the band can be reached. Include a test that passes only
 because of the band clause while the broader clause is false. If the measured
 maximum never reaches the threshold, the clause is dead and its test is not
 evidence for it.
+
+A cross-platform determinism claim uses the golden-hash controls in
+`ENG-REPRO-001`.
 
 ### TEST-REGRESSION-001 — Preserve the safety net
 

@@ -317,6 +317,13 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
     These are structural guards, not proof of future agent compliance.
     """
     requirements = {
+        ("law/ENGINEERING.md", "ENG-REPRO-001"): (
+            "platform-independent digest over a documented canonical serialization",
+            "hasher whose key changes per process",
+            "fused multiply-add contraction as known nondeterminism",
+            "must document how to update the pins after a reviewed change",
+            "do not refresh goldens only to make a divergent platform pass",
+        ),
         ("law/ENGINEERING.md", "DOC-SYNC-001"): (
             "historical evidence or current contract",
             "not on the project's accepted branch",
@@ -355,6 +362,7 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "the threshold must fall inside that distribution",
             "passes only because of the band clause",
             "the clause is dead and its test is not evidence for it",
+            "cross-platform determinism claim uses the golden-hash controls",
         ),
         ("law/SECURITY.md", "SEC-SUPPLY-001"): (
             "resolves to the commit of that tag or release",

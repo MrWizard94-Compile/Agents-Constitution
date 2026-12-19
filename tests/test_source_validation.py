@@ -760,6 +760,12 @@ class GovernanceMaintenanceTests(unittest.TestCase):
 
 
 QUEUED_PROPOSAL_SAFEGUARDS = [
+    ("law/ENGINEERING.md", "ENG-REPRO-001", "platform-independent digest over a documented canonical serialization"),
+    ("law/ENGINEERING.md", "ENG-REPRO-001", "hasher whose key changes per process"),
+    ("law/ENGINEERING.md", "ENG-REPRO-001", "fused multiply-add contraction as known nondeterminism"),
+    ("law/ENGINEERING.md", "ENG-REPRO-001", "must document how to update the pins after a reviewed change"),
+    ("law/ENGINEERING.md", "ENG-REPRO-001", "do not refresh goldens only to make a divergent platform pass"),
+    ("law/ENGINEERING.md", "TEST-DOMAIN-001", "cross-platform determinism claim uses the golden-hash controls"),
     ("law/ENGINEERING.md", "TEST-REGRESSION-001", "a change must not pass a check by defeating it"),
     ("law/ENGINEERING.md", "TEST-REGRESSION-001", "unless the same change carries a gate-change record"),
     ("law/ENGINEERING.md", "TEST-REGRESSION-001", "make a ci step fail open"),
