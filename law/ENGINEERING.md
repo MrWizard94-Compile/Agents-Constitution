@@ -134,6 +134,17 @@ reviewed change. Do not refresh goldens only to make a divergent platform
 pass. `REL-DETERM-001` still covers release-artifact rebuilds; this paragraph
 covers generated domain data.
 
+When a cross-OS determinism claim covers a rendered, compressed, or
+containerized artifact (such as PNG or WebP images, compressed archives, or
+packaged media), separate canonical decoded-payload verification from
+committed container-file integrity. Pin the cross-OS determinism oracle over
+a documented decoded payload representation (for example, dimensions, pixel
+format, and raw decoded pixel bytes) rather than compressor- or
+encoder-dependent container bytes (such as zlib/deflate stream layout or
+encoder metadata), while continuing to pin committed container file digests
+for tamper detection. Do not silently drop container tamper checks when
+separating decoded-payload verification.
+
 ## Testing
 
 ### TEST-BEHAVIOR-001 — Intended behavior

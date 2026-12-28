@@ -2,6 +2,16 @@
 
 The ledger is evidence of evolution. A ledger entry, version bump, changelog edit, or formatting-only diff never counts as the meaningful improvement by itself.
 
+## 2026-12-28 — Separate cross-OS decoded-payload determinism from container integrity (`ENG-REPRO-001`)
+
+**Observed gap:** Cross-OS verification of rendered diagnostic PNG captures across Linux and Windows produced 100% bit-exact identical decoded RGB pixel buffers (`960x540`) while emitting different compressed PNG file bytes due to OS/library zlib compression differences. Pinning raw PNG file bytes as the cross-OS determinism oracle caused false failures on the alternate OS, while dropping container file hashes altogether would have silently weakened tamper detection on committed artifacts. `ENG-REPRO-001` required platform-independent digests over canonical serializations for numeric/procedural data but did not distinguish decoded payload determinism from compressor-dependent container bytes for rendered or compressed artifacts.
+
+**Meaningful change:** Add an operational paragraph to `ENG-REPRO-001` in `law/ENGINEERING.md` requiring cross-OS determinism checks over rendered, compressed, or containerized artifacts to separate canonical decoded-payload verification (e.g., dimensions, pixel format, and raw decoded pixel bytes) from committed container-file integrity, forbidding reliance on compressor/encoder-dependent container bytes as a cross-OS determinism oracle while prohibiting silently dropping committed container tamper hashes. Guard four phrases in `tools/validate-source.py` and `tests/test_source_validation.py`.
+
+**Falsification:** Mutating or deleting any of the four guarded phrases in `ENG-REPRO-001`, or relocating them out of `ENG-REPRO-001`, fails `tools/validate-source.py` and `tests/test_source_validation.py` (`QueuedProposalSafeguardTests`) while line-wrap reflow continues to pass. In review, a verifier that fails solely on zlib PNG container drift across OSes despite bit-identical decoded pixels fails the rule, as does a verifier that verifies decoded pixels while omitting committed file-container tamper checks; a verifier that checks both canonical decoded pixel SHA-256 and committed container SHA-256 passes.
+
+**Boundary:** authored from frozen `6c4995cc6e5c786c3df5f0835832c4bac46f7868` (skill 7.19.0) during Milestone M6 delivery verification. `ENG-REPRO-001` is not a protected rule; the amendment adds requirements without weakening any rule and integrates via transient `staging` PR under the standing Director delegation in `governance/EVOLUTION.md`. It does not govern the invocation that authored it.
+
 ## 2026-12-19 — Cross-OS determinism pinning (`ENG-REPRO-001`, `TEST-DOMAIN-001`)
 
 **Observed gap:** Queued proposal 2 (2026-10-21, from world-generation work on a game project) found that `ENG-REPRO-001` said to record nondeterminism and `TEST-DOMAIN-001` asked for determinism tests, but neither said how to pin generated output across operating systems. That task had to reject `DefaultHasher` and replace libm `floor`/`round` without a rule that said so. The proposal stayed pending from 7.12.0 because its full text was in a separate report the reviewer could not locate, and adopting the batch summary would have invented rule text.

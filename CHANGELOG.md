@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.20.0 — 2026-12-28
+
+- `ENG-REPRO-001`: separate canonical decoded-payload verification from committed container-file integrity when cross-OS determinism claims cover rendered, compressed, or containerized artifacts (such as PNG/WebP images or compressed archives). Cross-OS determinism oracles pin a documented decoded payload representation rather than compressor- or encoder-dependent container bytes (e.g. zlib/deflate stream layout), while committed container file digests remain pinned for tamper detection. Four guarded phrases added to `tools/validate-source.py` and `tests/test_source_validation.py`.
+
 ## 7.19.0 — 2026-12-19
 
 - `ENG-REPRO-001`: queued proposal 2 (cross-OS determinism pinning), whose full source text was located on 2026-12-19. A procedural or numeric result claimed to be identical across operating systems or CPUs is pinned with a platform-independent digest over a documented canonical serialization, never a hasher whose key changes per process such as Rust `DefaultHasher`. Libm transcendentals, library `floor` and `round`, and fused multiply-add contraction count as known nondeterminism unless replaced with explicit IEEE-754 arithmetic or proven to match. A golden mismatch must say whether it means an intentional algorithm change or cross-platform drift and document how to update the pins after a reviewed change; refreshing goldens only to make a divergent platform pass is not allowed. `REL-DETERM-001` still covers release-artifact rebuilds.
