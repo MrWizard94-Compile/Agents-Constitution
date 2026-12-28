@@ -323,6 +323,10 @@ def reviewed_evidence_contract_errors(root: Path) -> list[str]:
             "fused multiply-add contraction as known nondeterminism",
             "must document how to update the pins after a reviewed change",
             "do not refresh goldens only to make a divergent platform pass",
+            "separate canonical decoded-payload verification from committed container-file integrity",
+            "documented decoded payload representation",
+            "rather than compressor- or encoder-dependent container bytes",
+            "do not silently drop container tamper checks",
         ),
         ("law/ENGINEERING.md", "DOC-SYNC-001"): (
             "historical evidence or current contract",
